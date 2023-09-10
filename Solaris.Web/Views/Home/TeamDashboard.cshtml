@@ -1,0 +1,1542 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.TeamDashboardViewModel
+@{
+    ViewBag.Title = "TeamDashboard";
+    var localAuthority = UserSession.Current;
+
+}
+
+<section>
+    @*<div class="main-banner">
+            <div class="container">
+                <h1>Dashboard</h1>
+            </div>
+        </div>*@
+    <div class="main-banner1">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;">Child profile dashboard</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(localAuthority.Logo) ? " " : "/Content/Images/localAuthorityLogo/" + localAuthority.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@localAuthority.Name</h1><br />
+                </div>
+                <div class="right">
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(localAuthority.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + localAuthority.Photo) " class="img-responsive" alt="" />
+                    </div>
+                </div>
+                @*<div style="text-align: center;margin-top: 40px;font-size: 32px;font-weight: 700;font-family: Arial;">Child Profile Dashboard</div>*@
+            </div>
+        </div>
+    </div>
+    <div class="myraw inner-content team">
+        <div class="container">
+
+            <div class="row">
+                @*<span class="seprator float"></span>*@
+                <div class="col-sm-12 col-xs-12">
+                    <h2>Child dashboard</h2>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Child profile</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a class="b-btn-link" href="@Url.Action("ProfileCreator", "Home" , new { localAuthorityID=Model.LocalAuthorityID })"> Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a class="b-btn-link" href="@Url.Action("ProfileCreator", "Home" , new { localAuthorityID=Model.LocalAuthorityID, localAuthorityCareID=Model.NewID })"> Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsView == true).Count() > 0)
+                            {
+                                <a class="b-btn-link" href="@Url.Action("ViewProfile", "Home" , new { localAuthorityCareID=Model.NewID })"> View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img src="~/Content/Images/member.svg" alt="" width="100" height="100" />
+                        </div>
+                        <div class="b-upload-btn">
+                            @*@if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsExternalReportAdd == true).Count() > 0)
+        {
+            <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDailog();">Upload Images</a>
+        }
+        <a href="javascript:void(0);" class="b-&quot;btn-link" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>*@
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(101,1);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(101, 1, this);"> View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Daily logs</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("ViewLog", "DailyLog" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link"> Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("ViewLog", "DailyLog" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link"> Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 2 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("ViewLog", "DailyLog" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link"> View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/daily-logs.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 2 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(1,2);">Upload external document</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 2 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(1, 2, this);"> View external document</a>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Weekly reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 3 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "WeeklyReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 3 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "WeeklyReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 3 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "WeeklyReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="view" })" class="b-btn-link"> View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/weekly-report.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 3 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(2,3);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 3 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(2, 3, this);"> View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Weekly key work & activity planner</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 31 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "KeyworkActivityPlanner" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 31 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "KeyworkActivityPlanner" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 31 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "KeyworkActivityPlanner" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="view" })" class="b-btn-link"> View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/activities_icon.jpg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 31 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(31,31);">Upload external document</a>
+                            }
+                            else
+                            {
+                        <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 31 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(31, 31, this);"> View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Monthly Reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 9 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "MonthlyReportNew" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 9 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "MonthlyReportNew" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 9 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "MonthlyReportNew" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="view" })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/risk-impact.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 9 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(3,9);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 9 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(3, 9, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Missing/Absent Log</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 26 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "MissingAbsentLog" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-tn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 26 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "MissingAbsentLog" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 26 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "MissingAbsentLog" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/icon-missingbsentlog.png" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(26,27);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(26, 26, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Appointments</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "Appointments" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" cla class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "Appointments" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="edit" })" cla class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "Appointments" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="view" })" cla class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/appointments.png" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(27,27);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(27, 27, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Care/support plan</h4>
+                        <div class="b-line-link">
+                            @*@if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsAdd == true).Count() > 0)
+        {
+            <a href="@Url.Action("Add", "CareSupportPlan" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+        }
+        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsEdit == true).Count() > 0)
+        {
+            <a href="@Url.Action("List", "CareSupportPlan" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+        }
+        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsView == true).Count() > 0)
+        {
+            <a href="@Url.Action("List", "CareSupportPlan" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="view" })" class="b-btn-link">View</a>
+        }*@
+
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0)" onclick="ManageSupportPlan(1);" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0)" onclick="ManageSupportPlan(2);" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0)" onclick="ManageSupportPlan(3);" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/social-care.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(5,5);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 5 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(5, 5, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>LAC Reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 6 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "LacReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 6 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "LacReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 6 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "LacReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewtype="view" })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/LAC-report.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 6 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(6,6);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 6 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(6, 6, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>LAC notes</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 7 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "LacNotes" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="add" })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 7 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "LacNotes" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 7 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "LacNotes" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="view" })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/LAC-note.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 7 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(7,7);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 7 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(7, 7, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Risk Assessment</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 8 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "RiskAssessment" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="add" })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 8 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "RiskAssessment" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 8 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "RiskAssessment" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="view" })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/risk-assesment.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 8 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(8,8);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 8 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(8, 8, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Incident reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 10 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "IncidentReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 10 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "IncidentReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 10 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "IncidentReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/incident-report.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 10 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(9,10);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 10 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(9, 10, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Accident reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 28 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "AccidentReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 28 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "AccidentReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 28 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "AccidentReport" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/incident-report.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 28 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(28,28);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 28 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(28, 28, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Missing-Child Resources</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 11 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "MissingChildResources" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewType="add" })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 11 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "MissingChildResources" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewType="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 11 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "MissingChildResources" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID, viewType="view" })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/missing-resources.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 11 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(10,11);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 11 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(10, 11, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>safety plan</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 12 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "SafetyPlan" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="add" })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 12 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "SafetyPlan" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="edit" })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List", "SafetyPlan" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="view" })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/safety-plan.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 12 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(11,12);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 12 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(11, 12, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Independent living skills assessment</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 23 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Index", "Assessment" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 23 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Index", "Assessment" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 23 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Index", "Assessment" , new { @area="TeamDashboard" , LocalAuthorityCareID=Model.NewID,viewType ="view" ,Mode=0 })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/CAN-Reports.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 23 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(12,23);"> Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 23 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(12, 23, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Miscellaneous Reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 13 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add","MiscellanousDetails",new {@area="TeamDashboard" ,LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 13 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List","MiscellanousDetails",new {@area="TeamDashboard" ,LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 13 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List","MiscellanousDetails",new {@area="TeamDashboard" ,LocalAuthorityCareID=Model.NewID })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/miscellenous-reports.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 13 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(13,13);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 13 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(13, 13, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Personal Education Plan(PEP) Reports</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 14 && c.IsAdd == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add","PEPReportDetails",new {@area="TeamDashboard" ,LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Create</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 14 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List","PEPReportDetails",new {@area="TeamDashboard" ,LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 14 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("List","PEPReportDetails",new {@area="TeamDashboard" ,LocalAuthorityCareID=Model.NewID })" class="b-btn-link">View</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/pep-reports.svg" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 14 && c.IsExternalReportAdd == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-btn-link b-upload" onclick="openDocumentDailog(14,14);">Upload external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 14 && c.IsExternalReport == true).Count() > 0)
+                            {
+                                <a href="javascript:void(0);" class="b-&quot;btn-link" onclick="GetDocuments(14, 14, this);">View external document</a>
+                            }
+                            else
+                            {
+                                <a style="visibility:hidden" class="b-btn-link b-upload">&nbsp;</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 b-team-list">
+                    <div class="b-box float">
+                        <h4>Assigned Task</h4>
+                        <div class="b-line-link">
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 15 && c.IsEdit == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "AssignedTask" , new { @area="Administration" , LocalAuthorityCareID=Model.NewID })" class="b-btn-link">Edit</a>
+                            }
+                            @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 15 && c.IsView == true).Count() > 0)
+                            {
+                                <a href="@Url.Action("Add", "AssignedTask" , new { @area="Administration" , LocalAuthorityCareID=Model.NewID, viewType="view" })" class="b-btn-link">View</a>
+                            }
+                        </div>
+                        <div class="b-img-box float">
+                            <img class="b-img-responsive" src="~/Content/Images/icon-Assigned Task.png" alt="" width="100" height="100">
+                        </div>
+                        <div class="b-upload-btn">
+                            <a href="javascript:void(0);" class="b-btn-link b-upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                            <a href="javascript:void(0);" class="b-&quot;btn-link" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@if (ViewBag.IsEndedPlacement != null)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Upload gallery images</h4>
+            </div>
+            @using (Ajax.BeginForm("SaveLocalAuthorityImage", "Home", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }, new
+            {
+                @id = "frmUploadImages"
+            }))
+            {
+                <input type="hidden" id="hdnLocalAuthorityCareID" value="@Model.LocalAuthorityCareID" name="LocalAuthorityCareID" />
+                <input type="hidden" id="hdnLogo" value="" name="FileName" />
+                <div class="modal-body">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label>Report Period</label>
+                                    <select class="form-control required" id="ddlMonth" name="Month">
+                                        <option value="">Select Month</option>
+                                        <option value="1">January</option>
+                                        <option value="2">February</option>
+                                        <option value="3">March</option>
+                                        <option value="4">April</option>
+                                        <option value="5">May</option>
+                                        <option value="6">June</option>
+                                        <option value="7">July</option>
+                                        <option value="8">August</option>
+                                        <option value="9">September</option>
+                                        <option value="10">October</option>
+                                        <option value="11">November</option>
+                                        <option value="12">December</option>
+                                    </select>
+                                    @Html.ValidationMessageFor(c => c.imageDetails.Month)
+                                </div>
+                            </div>
+                            <div class="col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <select class="form-control required" id="ddlYear" name="Year">
+                                        <option value="">Select Year</option>
+                                        <option value="2018">2018</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2022">2022</option>
+                                    </select>
+                                    @Html.ValidationMessageFor(c => c.imageDetails.Year)
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-xs-12">
+                                <div class="form-group" id="drpDropZone">
+                                    <label>Image</label>
+                                    @*<div id="LogoFileDropzone" class="dropzone text-center" tabindex="5">
+                                            <div id="ImageFilePreview" class="dropzone-previews"></div>
+                                            <div class="dz-message" data-dz-message><span>Upload file here</span></div>
+                                        </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" onclick="UploadImage();">Upload</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="documentModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Upload external document</h4>
+            </div>
+            @using (Ajax.BeginForm("SaveExternalDocument", "Home", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseDocumentDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input type="hidden" id="hdnLocalAuthorityID" value="@Model.LocalAuthorityCareID" name="LocalAuthorityCareID" />
+                <input type="hidden" id="hdnTypeID" name="DocumentType" />
+                <input type="hidden" id="hdnModuleID" name="ModuleID" />
+                <input type="hidden" id="hdnDocumentLogo" value="" name="FileName" />
+                <div class="modal-body">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>Document name</label>
+                                    <input type="text" class="form-control required" id="txtDocumentName" name="DocumentName" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>Document date</label>
+                                    <input type="text" class="form-control required" id="txtDocumentDate" name="DocumentDate" />
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-xs-12">
+                                <div class="form-group" id="drpDocumentDropZone">
+                                    <label>Document file</label>
+                                    @*<div id="DocumentFileDropzone" class="dropzone text-center" tabindex="5">
+                                            <div id="ImageFilePreview" class="dropzone-previews"></div>
+                                            <div class="dz-message" data-dz-message><span>Upload file here</span></div>
+                                        </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" onclick="UploadDocument();">Upload</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="careSupportPlanModal" role="dialog">
+    <div class="modal-dialog" style="width:450px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Support plan access</h4>
+            </div>
+            <div class="modal-body" style="height:200px;">
+                <div class="col-sm-12 col-xs-12 left">
+                    @if (!Model.IsPlanCreated)
+                    {
+                        <div class="row support-add">
+                            <div class="col-sm-2 col-xs-12"></div>
+                            <div class="col-sm-8 col-xs-12">
+                                <div class="form-group">
+                                    <div class="b-upload-btn">
+                                        <button onclick="window.location.href='@Url.Action("Add", "CareSupportPlan", new { area = "TeamDashboard", LocalAuthorityCareID = Model.NewID })'" class="btn-primary float">Create initial support plan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="row support-add">
+                        <div class="col-sm-2 col-xs-12"></div>
+                        <div class="col-sm-8 col-xs-12">
+                            <div class="form-group">
+                                <div class="b-upload-btn">
+                                    <button class="btn-primary float" onclick="window.location.href='@Url.Action("Add","UpdatedSupportPlan",new {area="TeamDashboard",LocalAuthorityCareID=Model.NewID })'">Create updated support plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row support-edit">
+                        <div class="col-sm-2 col-xs-12"></div>
+                        <div class="col-sm-8 col-xs-12">
+                            <div class="form-group">
+                                <div class="b-upload-btn">
+                                    <button onclick="window.location.href='@Url.Action("List","CareSupportPlan",new {area="TeamDashboard",LocalAuthorityCareID=Model.NewID })'" class="btn-primary float">Edit initial support plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row support-edit">
+                        <div class="col-sm-2 col-xs-12"></div>
+                        <div class="col-sm-8 col-xs-12">
+                            <div class="form-group">
+                                <div class="b-upload-btn">
+                                    <button class="btn-primary float" onclick="window.location.href='@Url.Action("List","UpdatedSupportPlan",new {area="TeamDashboard",LocalAuthorityCareID=Model.NewID })'">Edit updated support plans</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row support-view">
+                        <div class="col-sm-2 col-xs-12"></div>
+                        <div class="col-sm-8 col-xs-12">
+                            <div class="form-group">
+                                <div class="b-upload-btn">
+                                    <button onclick="window.location.href='@Url.Action("List","CareSupportPlan",new {area="TeamDashboard",LocalAuthorityCareID=Model.NewID })'" class="btn-primary float">View initial support plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row support-view">
+                        <div class="col-sm-2 col-xs-12"></div>
+                        <div class="col-sm-8 col-xs-12">
+                            <div class="form-group">
+                                <div class="b-upload-btn">
+                                    <button class="btn-primary float" onclick="window.location.href='@Url.Action("List","UpdatedSupportPlan",new {area="TeamDashboard",LocalAuthorityCareID=Model.NewID })'">View updated support plans</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="viewDocumentModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title col-sm-6">External documents</h4>
+                <a id="btnExtEmail" href="javascript:void(0);" class="btn-primary" style="float:right;margin-top: 0px;margin-right: 20px;"><i class="fa fa-envelope"></i> Email</a>
+            </div>
+            <div class="modal-body">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_ExterDocumentEmail")
+@section Styles {
+    <link href="~/Content/App/dropzone/basic.css" rel="stylesheet" />
+    <link href="~/Content/App/dropzone/dropzone.css" rel="stylesheet" />
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <link href="~/Content/App/b-style.css" rel="stylesheet" />
+    <style type="text/css">
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            margin-top: 150px;
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .left {
+                margin-top: 10px;
+            }
+
+
+            .banner-conn .right .btn-primary {
+                top: -20px;
+                position: relative;
+                margin-right: 15px;
+            }
+
+            .banner-conn .my-pro {
+                width: 150px;
+                /*height: auto;*/
+                margin: 0;
+                position: relative;
+                bottom: -15px;
+            }
+
+        .my-pro {
+            width: 150px;
+            height: 150px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn .my-pro img {
+            height: 100%;
+            width: 100%;
+            padding: 0px;
+            object-fit: cover;
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: none;
+            color: #333333;
+        }
+
+        .modal-body {
+            height: 300px;
+            overflow: auto;
+        }
+
+        .box {
+            min-height: 290px;
+        }
+    </style>
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @*@Scripts.Render("~/plugins/Component")*@
+    <script src="~/Scripts/Plugins/Component/gnmenu.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        Dropzone.autoDiscover = false;
+        var dropzone;
+        var imageIDs = [];
+
+        var localAuthorityCareID='@Model.NewID';
+        var moduleId=null;
+        $(document).ready(function () {
+            $("#txtDocumentDate").datetimepicker({ format: dateFormat, timepicker: false });
+            $("#btnExtEmail").click(function(){
+                if($("#viewDocumentModal").find("tbody input[type='checkbox']:checked").length>0)
+                {
+                    $("#viewDocumentModal").modal("hide");
+                    $("#ExternalDocumentEmailModal").modal("show");
+                }
+                else
+                {
+                    showAlert("error","Please select atleast one document to send.");
+                }
+            });
+            $(".btnExternalClose").click(function(){
+                $("#viewDocumentModal").modal("show");
+                $("#ExternalDocumentEmailModal").modal("hide");
+            });
+
+
+            $("#btnExternalSend").click(function(){
+                var files=[];
+                $("#viewDocumentModal").find("tbody input[type='checkbox']:checked").each(function(){
+                    files.push($(this).attr("data-filename"));
+                });
+                if($("#frmExternalDocuments").valid())
+                {
+                    if(ValidateEmail($("#txtExtEmail").val()))
+                    {
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Action("SendExternalDocument", "Home",new {area="" })",
+                            data:{EmailID:$("#txtExtEmail").val(),ModulesID:$("#hdnDocumentModuleID").val(),ExternalFiles:files},
+                            cache: false,
+                            success: function (responce) {
+                                if(responce=="True")
+                                {
+                                    $("#ExternalDocumentEmailModal").modal("hide");
+                                    showAlert("success","Documents sent successfully!");
+                                    $("#txtExtEmail").val("");
+                                    $("#viewDocumentModal").find("tbody input[type='checkbox']:checked").each(function(){
+                                        $(this).prop('checked',false);
+                                    });
+                                }
+                                else
+                                    showAlert("error","Some error occured while send documents.please contact administrator");
+                            }
+                        });
+                    }
+                    else
+                    {
+                        showAlert("error","Please enter valid EmailID.");
+                    }
+                }
+            });
+        });
+
+        function bindDropZone() {
+            $('#LogoFileDropzone').dropzone({
+                url: "@Url.Action("UploadGalleryImage", "File")",
+                autoProcessQueue: true,
+                addRemoveLinks: true,
+                maxFiles: 1,
+                maxFilesize: 100, // Unit : MB
+                parallelUploads: 1,
+                uploadMultiple: false,
+                dictRemoveFile: 'Remove File',
+                dictCancelUpload: 'Cancel Upload',
+                dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+                init: function () {
+                    attachmentDropzone = this;
+                    this.on("addedfile", function (file) {
+                        if (this.files.length) {
+                            var _i, _len, _ref = this.files.slice();
+                            for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                            {
+                                if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                    this.removeFile(_ref[_i]);
+                                }
+                            }
+                        }
+
+                        if (this.files.length > this.options.maxFiles) {
+                            this.removeFile(file);
+                            return false;
+                        }
+                        // check for size
+                        var filecount = this.files.length - 1;
+                        var ext = this.files[filecount].name.split('.').pop();
+                        if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                            alert('Please upload valid file.');
+                            this.removeFile(file);
+                            return false;
+                        }
+                        else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                            alert('File size in increased.' + file.name);
+                            this.removeFile(file);
+                            return false;
+                        }
+
+                    });
+                    this.on("removedfile", function (file) {
+                        $("#hdnLogo").val("");
+                    });
+                    //this.on("complete", function (file) {
+                    //    this.removeAllFiles(true);
+                    //})
+                    this.on('resetFiles', function () {
+                        if (this.files.length != 0) {
+                            for (i = 0; i < this.files.length; i++) {
+                                this.files[i].previewElement.remove();
+                            }
+                            this.files.length = 0;
+                        }
+                    });
+                },
+                success: function (file, response) {
+                    $(".disabledbtn").prop("disabled", false);
+                    file.previewElement.classList.add("dz-success");
+                    $("#hdnLogo").val(response);
+                }
+            });
+        }
+
+        function bindDocumentDropZone() {
+            $('#DocumentFileDropzone').dropzone({
+                url: "@Url.Action("UploadExternalDocument", "File")",
+                autoProcessQueue: true,
+                addRemoveLinks: true,
+                maxFiles: 1,
+                maxFilesize: 100, // Unit : MB
+                parallelUploads: 1,
+                uploadMultiple: false,
+                dictRemoveFile: 'Remove File',
+                dictCancelUpload: 'Cancel Upload',
+                dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+                init: function () {
+                    attachmentDropzone = this;
+                    this.on("addedfile", function (file) {
+                        if (this.files.length) {
+                            var _i, _len, _ref = this.files.slice();
+                            for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                            {
+                                if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                    this.removeFile(_ref[_i]);
+                                }
+                            }
+                        }
+
+                        if (this.files.length > this.options.maxFiles) {
+                            this.removeFile(file);
+                            return false;
+                        }
+                        // check for size
+                        var filecount = this.files.length - 1;
+                        var ext = this.files[filecount].name.split('.').pop();
+                        if (ext.trim().toLowerCase() != "doc" && ext.trim().toLowerCase() != "docx" && ext.trim().toLowerCase() != "xls" && ext.trim().toLowerCase() != "xlsx" && ext.trim().toLowerCase() != "pdf" && ext.trim().toLowerCase() != "txt" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "jpeg" && ext.trim().toLowerCase() != "gif" && ext.trim().toLowerCase() != "psd") {
+                            alert('Please upload valid file.');
+                            this.removeFile(file);
+                            return false;
+                        }
+                        else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                            alert('File size in increased.' + file.name);
+                            this.removeFile(file);
+                            return false;
+                        }
+
+                    });
+                    this.on("removedfile", function (file) {
+                        $("#hdnDocumentLogo").val("");
+                    });
+                    //this.on("complete", function (file) {
+                    //    this.removeAllFiles(true);
+                    //})
+                    this.on('resetFiles', function () {
+                        if (this.files.length != 0) {
+                            for (i = 0; i < this.files.length; i++) {
+                                this.files[i].previewElement.remove();
+                            }
+                            this.files.length = 0;
+                        }
+                    });
+                },
+                success: function (file, response) {
+                    $(".disabledbtn").prop("disabled", false);
+                    file.previewElement.classList.add("dz-success");
+                    $("#hdnDocumentLogo").val(response);
+                }
+            });
+        }
+        dropzone.on("complete", function (file) {
+            this.removeAllFiles(true);
+        })
+        function openDailog() {
+            $("#drpDropZone").find("#LogoFileDropzone").remove();
+            $("#drpDropZone").append('<div id="LogoFileDropzone" class="dropzone text-center" tabindex="5"><div id="ImageFilePreview" class="dropzone-previews"></div><div class="dz-message" data-dz-message><span>Upload file here</span></div></div>');
+            bindDropZone();
+            $("#myModal").modal("show");
+        }
+
+        function openDocumentDailog(type,moduleID) {
+            $("#drpDocumentDropZone").find("#DocumentFileDropzone").remove();
+            $("#drpDocumentDropZone").append('<div id="DocumentFileDropzone" class="dropzone text-center" tabindex="5"><div id="ImageFilePreview" class="dropzone-previews"></div><div class="dz-message" data-dz-message><span>Upload file here</span></div></div>');
+            bindDocumentDropZone();
+            $("#hdnTypeID").val(type);
+            $("#hdnModuleID").val(moduleID);
+            $("#documentModal").modal("show");
+        }
+
+        function CloseDailog(data) {
+            if (data.status) {
+                showAlert("success", "Image uploaded successfully");
+                $("#myModal").modal("hide");
+                $("#ddlMonth").val("");
+                $("#ddlYear").val("");
+            }
+            else {
+                showAlert("warning", data.message);
+            }
+
+            //
+        }
+
+        function UploadImage() {
+            if ($("#frmUploadImages").valid()) {
+                if (!$("#hdnLogo").val()) {
+                    showAlert("warning", "Upload atleast one image file");
+                }
+                else {
+                    $("#frmUploadImages").submit();
+                }
+            }
+        }
+
+        function UploadDocument() {
+            if ($("#form1").valid()) {
+                if (!$("#hdnDocumentLogo").val()) {
+                    showAlert("warning", "Upload atleast one document file");
+                }
+                else {
+                    $("#form1").submit();
+                }
+            }
+        }
+
+
+        function CloseDocumentDailog(data) {
+            if (data.status) {
+                showAlert("success", "Document uploaded successfully");
+                $("#documentModal").modal("hide");
+                $("#txtDocumentName").val("");
+                $("#txtDocumentDate").val("");
+            }
+            else {
+                showAlert("warning", data.message);
+            }
+
+            //
+        }
+
+        function GetDocuments(type, module, e) {
+            moduleId=module;
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("ExternalDocumentGet", "Home",new {area="" })",
+                data: { "LocalAuthorityCareID": @Model.LocalAuthorityCareID, DocumentTypeID: type, ModuleID: module },
+                cache: false,
+                success: function (responce) {
+                    if (responce != "") {
+                        $("#viewDocumentModal").find(".modal-body").html(responce);
+                        $("#viewDocumentModal").modal("show");
+                        $("#hdnDocumentModuleID").val(module);
+                        //$("#weekly-reports").append(responce);
+                        //loadGallery(true, 'a.thumbnail');
+                    }
+                    else {
+                        showAlert("error", "You don't have permission to access this report.Please contact administrator");
+                    }
+                }
+            });
+        }
+
+        function DownloadDocument(id,filename) {
+            var url='@Url.Action("DownloadFile", "Home",new {area="" })' + "?ID=" + id + "&LocalAuthorityCareID=" + localAuthorityCareID + "&FileName=" + filename + "&ModuleID="+moduleId;
+            //window.open(url, 'Download');
+            $("#DownloadFile").attr('href',url);
+            $("#DownloadFile")[0].click();
+        }
+
+        function DeleteExternalDocument(id,e)
+        {
+            if (confirm("Are you sure you want to delete this file?")) {
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("DeleteExternalDocument", "Home",new {area="" })",
+                    data:{"ID" :id,"ModuleID" : $("#hdnDocumentModuleID").val() },
+                    cache: false,
+                    success: function (responce) {
+                        if(responce.status==true)
+                        {
+                            showAlert("success", "Document deleted successfully!");
+                            $(e).closest("tr").remove();
+                        }
+                        else
+                            showAlert("error", "There is some error while delete document");
+                    }
+                });
+            }
+        }
+
+        function ManageSupportPlan(ctype)
+        {
+            $(".support-add").hide();
+            $(".support-edit").hide();
+            $(".support-view").hide();
+            if(ctype==1)
+                $(".support-add").show();
+            else if(ctype==2)
+                $(".support-edit").show();
+            else if(ctype==3)
+                $(".support-view").show();
+            $("#careSupportPlanModal").modal("show");
+        }
+    </script>
+
+}

@@ -1,0 +1,492 @@
+﻿@model Solaris.Modal.Models.MonthlyReportViewModels
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Monthly Report(@Html.Raw(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.monthlyReportDetails.Month) + "-" + Model.monthlyReportDetails.Year)) </h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content" style="padding-top:0px;">
+        <div class="container weekly-report">
+            <div class="right" style="padding-bottom:10px;">               
+                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                <a href="#" class="btn-primary shadownone" onclick="print();"><i class="fa fa-print"></i>Print</a>
+            </div>
+            <div class="inner-forms float">
+                <div class="col-sm-12 col-xs-12">
+                    <div class="float">
+                        <h3>Monthly Overview</h3>
+                        <div class="border-box">
+                            <p>@Model.monthlyReportDetails.Overview</p>
+                        </div>
+                    </div>
+                    <div class="float">
+                        <h3>Achievements</h3>
+                        <div class="border-box">
+                            <p>@Model.monthlyReportDetails.Achievements</p>
+                        </div>
+                    </div>
+                    <div class="float">
+                        <h3>Skills in need of support</h3>
+                        <div class="border-box">
+                            <p>@Model.monthlyReportDetails.SkillInNeedOfSupport</p>
+                        </div>
+                    </div>
+                    <div class="float">
+                        <h3>Planned action for improvement</h3>
+                        <div class="border-box">
+                            <p>@Model.monthlyReportDetails.PlanedActionForImprovements</p>
+                        </div>
+                    </div>
+                    <div class="float">
+                        <h3>SKILLS DEVELOPMENT PROGRESS (LATEST MONTH)</h3>
+                        <div class="table-responsive" style="overflow:unset    ">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr valign="midle">
+                                        <th>Skill Development</th>
+                                        <th>Start of Placement</th>
+                                        <th>Agreed 3 Month Target</th>
+                                        <th>Achieved Targets</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Self-Care/Personal Hygiene</td>
+                                        <td>@Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 1).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td>@Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 1).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.PersonalHygiene%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cooking/Budgeting</td>
+                                        <td>@Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 2).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td>@Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 2).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.Cooking%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Emotional Wellbeing</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 3).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td>@Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 2).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.EmotionalWelbeing%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Social Interaction/ Relationship</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 4).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 4).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.SocialInteraction%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Physical Health</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 5).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 5).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.PhysicalHealth%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employement</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 6).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 6).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.Employement%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Education/Training</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 8).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 8).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td>@Model.lstMonthlyProgression.EducationTraining%</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Education / Training Attendance</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 9).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 9).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td> @Html.Raw(Model.lstMonthAttendanceProgression.Where(c => c.AttendanceType == 1).FirstOrDefault().Score)%</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td>Appointments Attendance</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 10).FirstOrDefault().ScoreAtPlacement * 10)%</td>
+                                        <td> @Html.Raw(Model.lstProgressionTarget.Where(c => c.TypeID == 10).FirstOrDefault().ThreeMonthTarget * 10)%</td>
+                                        <td> @Html.Raw(Model.lstMonthAttendanceProgression.Where(c => c.AttendanceType == 2).FirstOrDefault().Score)%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="chart-raw float">
+                            @*<img class="img-responsive" src="~/Content/Images/weekly-report.jpg" alt="" />*@
+                            @*<canvas id="myChart" width="100" height="100" style="width:100%;height:500px !important;"></canvas>*@
+                            <div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>
+                        </div>
+                        <h3>Behaviour Statistics</h3>
+                        <div class="chart-raw float">
+                            <div id="pieChart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>
+                        </div>
+                    </div>
+                    @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email Report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "MonthlyReport", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="NewID" type="hidden" value="@Model.monthlyReportDetails.ID" />
+
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                <input name="ToEmail" type="text" class="form-control required" />
+                                @Html.ValidationMessage("ToEmail")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@*<div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>*@
+<style type="text/css">
+    /*-------weekly report start------*/
+    .care-sts h6 sup {
+        font-size: 12px;
+    }
+
+    .weekly-report tr th {
+        background: #fee6c5;
+        color: #444444;
+    }
+
+    .table-striped > tbody > tr:nth-of-type(2n+2) {
+        background-color: #fff6d5;
+    }
+
+    .chart-raw {
+        margin-bottom: 10px;
+    }
+
+    .weekly-report .table tr td {
+        font-size: 16px;
+        color: #444444;
+        vertical-align: middle !important;
+    }
+
+    .score {
+        color: #f29051;
+        font-weight: 600;
+        display: inline-block;
+        border: 2px solid #f29051;
+        padding: 10px 15px;
+    }
+
+    .sec-col {
+        margin-top: 25px;
+    }
+
+    .score strong {
+        font-size: 18px;
+        font-weight: 900;
+    }
+
+    .keywork-session-raw,
+    .attendance-raw {
+        margin-top: 40px;
+    }
+
+    .table > thead > tr > th {
+        vertical-align: middle !important;
+        padding-top: 10px;
+        font-size: 18px;
+        padding-bottom: 10px;
+    }
+
+    .table tr td b {
+        font-weight: 600 !important;
+        color: #222222;
+    }
+
+    .ic-tick {
+        width: 34px;
+        display: inline-block;
+    }
+
+    .attendance-raw tr td span {
+        display: inline-block;
+        margin-right: 15px;
+    }
+
+    .mark-show {
+        display: inline-block;
+        margin: 15px 20px 15px 0;
+    }
+
+    .attendance-raw h4,
+    .attendance-raw h3 {
+        margin-top: 15px;
+        display: block;
+    }
+    /*-------weekly report end------*/
+    .border-box {
+        border: 1px solid #327e83;
+        border-radius: 5px;
+        padding: 10px 15px;
+        /*margin-top: 20px;*/
+        float: left;
+        width: 100%;
+    }
+
+    h3 {
+        margin-bottom: 0px !important;
+    }
+
+    .note-error {
+        background: no-repeat;
+        color: #E21C21;
+        font-size: 13px;
+        border-top: 1px dashed rgba(0, 0, 0, 0.35);
+        margin-top: 30px;
+        padding: 10px 0 0;
+        font-style: italic;
+    }
+
+        .note-error h6 {
+            font-size: 13px;
+            color: #4e4e4e;
+            float: left;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+</style>
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.default.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.common.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.common-bootstrap.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.bootstrap.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/App/style.css")" rel="stylesheet" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.common-material.min.css" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.min.css" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.mobile.min.css" />
+<script src="https://kendo.cdn.telerik.com/2018.3.911/js/jquery.min.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+@section scripts{
+    <script src="@Url.Content("~/Scripts/Plugins/Kendo/kendo.all.min.js")"></script>
+    <script type="text/javascript">
+        var commentType = "MonthlyReport";
+        var reportLink = window.location.href;
+        var reportContent = "@Html.Raw(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.monthlyReportDetails.Month) + " - " + Model.monthlyReportDetails.Year)";
+        function createChart() {
+            $("#chart").kendoChart({
+                chartArea: {
+                    height: 500
+                },
+                title: {
+                    text: "Monthly Progression(%)"
+                },
+                legend: {
+                    position: "top",
+                    visible: true
+                },
+                seriesDefaults: {
+                    type: "column",
+                    labels: {
+                        visible: false,
+                        background: "transparent",
+                        format: "{0:n2}%",
+                       rotation: "auto"
+                    }
+                    //stack: {
+                    //    type: "100%"
+                    //}
+                },
+                series: [
+                    {
+                        name: "Score Of Placement",
+                        data: [@{
+                            foreach (var data in Model.lstProgressionTarget.Where(c=>c.TypeID!=7  && c.TypeID != 11))
+                            {
+                                <text>@Html.Raw(data.ScoreAtPlacement*10),</text>
+                            }
+                        }]
+                    },
+                    {
+                        name: "Agreed 3 Month Target",
+                        data: [@{
+                            foreach (var data in Model.lstProgressionTarget.Where(c=>c.TypeID!=7  && c.TypeID != 11))
+                                {
+                                    <text>@Html.Raw(data.ThreeMonthTarget*10),</text>
+                                }
+                            }]
+                    },
+                    {
+                        name: "Achieved Target",
+                        data: [
+                            @Model.lstMonthlyProgression.PersonalHygiene,@Model.lstMonthlyProgression.Cooking,@Model.lstMonthlyProgression.EmotionalWelbeing,@Model.lstMonthlyProgression.SocialInteraction,@Model.lstMonthlyProgression.PhysicalHealth,@Model.lstMonthlyProgression.Employement,@Model.lstMonthlyProgression.EducationTraining, @Model.lstMonthAttendanceProgression.Where(c=>c.AttendanceType == 1).FirstOrDefault().Score, @Model.lstMonthAttendanceProgression.Where(c=>c.AttendanceType == 2).FirstOrDefault().Score]
+                    }
+                ],
+                valueAxis: {
+                    line: {
+                        visible: true
+                    },
+                    minorGridLines: {
+                        visible: true
+                    }
+                },
+                categoryAxis: {
+                    categories: ['Self-Care/\nPersonal \nHygiene', 'Cooking/\nBudgeting', 'Emotional\nWellbeing', 'Social\nInteraction/\nRelationship', 'Physical\nHealth', 'Employement', 'Education/\nTraining', 'Education\n/Training\nAttendance ', 'Appointments/\nAttendance'],
+                    majorGridLines: {
+                        visible: false
+                    },
+                    labels: {
+                        font: "13px Arial,Helvetica,sans-serif"
+                    }
+                },
+                tooltip: {
+                    visible: true,
+                    template: "#= series.name #: #= value #%"
+                }
+            });
+        }
+
+        function createPieChart() {
+            $("#pieChart").kendoChart({
+                title: {
+                    position: "bottom",
+                    text: "Behaviour Statistics"
+                },
+                legend: {
+                    visible: false
+                },
+                chartArea: {
+                    background: ""
+                },
+                seriesDefaults: {
+                    labels: {
+                        visible: true,
+                        background: "transparent",
+                        template: "#= category #: \n #= value#%"
+                    }
+                },
+                series: [{
+                    type: "pie",
+                    startAngle: 150,
+                    data: [{
+                        category: "Bullying",
+                        value: 5,
+                        color: "#9de219"
+                    }, {
+                        category: "Fire Setting",
+                        value: 5,
+                        color: "#90cc38"
+                    }, {
+                        category: "Criminal Damage",
+                        value: 5,
+                        color: "#068c35"
+                    }, {
+                        category: "Property Damage",
+                        value: 5,
+                        color: "#006634"
+                    }, {
+                        category: "Indore Damage",
+                        value: 5,
+                        color: "#004d38"
+                    }, {
+                        category: "Grug Dealing",
+                        value: 5,
+                        color: "#033939"
+                    },
+                    {
+                        category: "Racial Abuse",
+                        value: 5,
+                        color: "#90cc38"
+                    }, {
+                        category: "Verbal Abuse",
+                        value: 5,
+                        color: "#068c35"
+                    }, {
+                        category: "Arguement or altercation",
+                        value: 5,
+                        color: "#006634"
+                    }, {
+                        category: "Assault",
+                        value: 5,
+                        color: "#004d38"
+                    },
+                    {
+                        category: "Non - cooperation or compliance",
+                        value: 5,
+                        color: "#90cc38"
+                    }, {
+                        category: "Un - authorised absence",
+                        value: 5,
+                        color: "#068c35"
+                    }, {
+                        category: "Sexualised behaviour",
+                        value: 5,
+                        color: "#006634"
+                    }, {
+                        category: "Inciting terrorist acts",
+                        value: 5,
+                        color: "#004d38"
+                    }, {
+                        category: "Self harm",
+                        value: 5,
+                        color: "#068c35"
+                    }, {
+                        category: "Suicidal ideation",
+                        value: 5,
+                        color: "#006634"
+                    }, {
+                        category: "Theft",
+                        value: 5,
+                        color: "#004d38"
+                    }]
+                }],
+                tooltip: {
+                    visible: true,
+                    format: "{0}%"
+                }
+            });
+        }
+
+        $(document).ready(createChart);
+        $(document).ready(createPieChart);
+        $(document).bind("kendo:skinChange", createChart);
+        $(document).bind("kendo:skinChange", createPieChart);
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+        }
+
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "MonthlyReport", new {area= "TeamDashboard", ID=Model.monthlyReportDetails.ID,LocalAuthorityCareID=Model.LocalAuthorityCareID, viewType="print"}))', '_blank');
+            win.focus();
+        }
+    </script>
+}

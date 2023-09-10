@@ -1,0 +1,61 @@
+﻿@using Solaris.Web.Helpers;
+@model  List<Solaris.DAL.LocalAuthorityGet_Result>
+@{
+    ViewBag.Title = "Home Page";
+}
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>CLIENT REPORTS</h1>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <p>The client documents are all subject to authorised access through secure password which is regularly changed as part of company policy and data protection compliance. Stakeholders may request permission to access the database as and when needed.</p>
+            <p>Documents can also be sent to management through the portal. We also receive comments and recommendations through the document portal.</p>
+            @*<a href="#Authorised data access policy" class="btn-primary left">Authorised data access policy</a>*@
+            @if (UserSession.userDetails != null && UserSession.userDetails.ID != Guid.Empty && (UserSession.userDetails.UserType.Value == Convert.ToInt32(Solaris.Modal.Models.enumUserRoles.Administrator) || UserSession.userDetails.UserType == Convert.ToInt32(Solaris.Modal.Models.enumUserRoles.SuperAdmin)))
+            {
+
+                <a href="@Url.Action("LocalAuthorityCareList","Home",new { IsShowAll=true })" class="btn-primary right">Staff short cut</a>
+
+            }
+            <div class="our-access-block float">
+                <div class="row">
+                    @foreach (var localAuthorities in Model)
+                    {
+                        <div class="col-sm-3 col-xs-6 our-access">
+                            <div class="box float">
+                                <div class="access-img">
+                                    <img class="img-responsive" src="@Url.Content("~/Content/Images/LocalAuthoritiesLogo/" + localAuthorities.Logo)" alt="">
+                                </div>
+                                <a href="@Url.Action("LocalAuthorityCareList", "Home", new { localAuthorityID = localAuthorities.NewID })" class="btn-primary">Access child list</a>
+                                @if ((UserSession.userDetails != null && UserSession.userDetails.IsSuperAdmin) || Convert.ToBoolean(ViewBag.AccessCommandCenter))
+                                {
+                                    @*<a href="@Url.Action("Index", "View", new { area = "CommandCenter", localAuthorityID = localAuthorities.NewID })" class="btn-primary">Access Command Center</a>*@
+                                    <a href="javascript:void(0);" onclick="showAlert('error','This function is in under development');" class="btn-primary">Access Command Center</a>
+                                }
+                            </div>
+                        </div>
+                    }
+                    @if (UserSession.userDetails != null && UserSession.userDetails.IsSuperAdmin)
+                    {
+                        <div class="col-sm-3 col-xs-6 our-access">
+                            <div class="box float">
+                                <div class="access-img">
+                                    <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-viewall.png")" alt="">
+                                </div>
+                                <a style="margin-bottom:55px;" href="@Url.Action("LocalAuthorityCareList", "Home", new {IsShowAll=true  })" class="btn-primary">Show All Child Profiles</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style type="text/css">
+    .access-img .img-responsive {
+        max-height: 150px;
+    }
+</style>

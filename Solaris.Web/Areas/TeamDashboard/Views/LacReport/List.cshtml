@@ -1,0 +1,108 @@
+﻿@model Solaris.Modal.Models.LacReprotViewModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string url = "";
+    if (Model.ViewType == "view")
+    {
+        url = Url.Action("Edit", "LacReport", new { @area = "TeamDashboard" });
+    }
+    else
+    { url = Url.Action("Edit", "LacReport", new { @area = "TeamDashboard" }); }
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Lac report list</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-10" style="padding-top:25px;"><span class="note-red">Note : please tick all reports required, to send in a single email</span></div>
+                <div class="col-sm-2 text-right"><a href="javascript:void(0);" class="btn-primary right" onclick="OpenEmailModel(true);">Email</a></div>
+            </div>
+            <div class="row">
+                @{
+                    foreach (var year in Model.lstYears)
+                    {
+                        <div class="col-sm-4 col-xs-12">
+                            <label class="control-label text-center col-sm-12 dz-size"><h2>@year.Value</h2></label>
+                            <div class="table-responsive" style="overflow-x:initial">
+                                <table class="table">
+
+                                    @{
+                                        foreach (var data in Model.lstLacReports.Where(c => c.CreatedDate.Year == year.Value))
+                                        {
+                                            <tr>
+                                                <td style="width:10px;">
+                                                    <input type="checkbox" style="margin-top:11px;" class="chkSelect" data-val="@data.ID" />
+                                                </td>
+                                                <td>
+                                                    <div class="form-group margin-5x" style="@Html.Raw((data.IsPublish==null || data.IsPublish==false)?"color:red":"")">
+                                                        <u> <a style="@Html.Raw((data.IsPublish==null || data.IsPublish==false)?"color:red":"")" href="@Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID +"&viewType="+Model.ViewType)">@Html.Raw(string.Format("{0:MMMM,dd}", data.CreatedDate))</a></u>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+
+                                </table>
+                            </div>
+                        </div>
+                                        }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+@Html.Partial("~/Views/shared/_Email.cshtml", new Solaris.Modal.Models.EmailSendModel())
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<style type="text/css">
+    td, th {
+        /*height: 50px;*/
+        padding: 10px;
+    }
+
+    table {
+        border: 2px solid rgba(48, 117, 88, 1);
+        border-radius: 5px;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .margin-5x {
+        margin-top: 5px;
+    }
+</style>
+<script type="text/javascript">
+    function SendEmail() {
+        if ($("#frmSendEmail").valid()) {
+            var data = [];
+            $(".chkSelect:checked").each(function () {
+                data.push({ ID: $(this).data("val"), ToEmail: $("#ToEmail").val() })
+            });
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("SendReport", "LacReport", new {area= "TeamDashboard" })",
+                data: { ModelList: data },
+            cache: false,
+            success: function (responce) {
+                if (responce == "True") {
+                    showAlert("success", "Email sent successfully!");
+                    $("#emailSendModal").modal("hide");
+                }
+                else {
+                    showAlert("error", "Email sending failed!");
+                }
+            }
+        });
+    }
+    }
+</script>

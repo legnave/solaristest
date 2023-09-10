@@ -1,0 +1,191 @@
+/*-------------------contact form start-----------------------------*/
+.contact_main{
+	float:left;
+	width:100%;
+}
+.gform_wrapper{
+	width:78% !important;
+	margin:0 auto !important;
+}
+.gform_wrapper form{
+	float:left;
+	width:100%;
+	height:auto;
+}
+form .ginput_container input,
+.ginput_container textarea, .form-control {
+    float: left;
+    width: 100%!important;
+    height:52px;
+    font-family: 'Raleway', sans-serif!important;
+    font-size: 14px!important;
+    color:#333!important;
+    background-color: #FFF!important;
+    border: 1px solid #CCCCCC!important;
+    margin:0 4% 0 0!important;
+    padding: 0 15px!important;
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius:4px;
+    behavior: url(PIE.htc);
+    position: relative;
+	transition: all 0.25s ease 0s;
+	-webkit-transition: all 0.25s ease 0s;
+    -moz-transition: all 0.25s ease 0s;
+	
+}
+form .ginput_container input:focus,
+form .ginput_container textarea:focus, .form-control:focus {
+    border: 1px solid #79B826!important;
+	-moz-box-shadow:0px 0px 10px 2px rgba(124,185,40,0.25);
+	-webkit-box-shadow:0px 0px 10px 2px rgba(124,185,40,0.25);
+	box-shadow:0px 0px 10px 2px rgba(124,185,40,0.25);
+}
+form .ginput_container textarea {
+    height:141px!important;
+    padding: 10px 15px!important;
+    width: 100%!important;
+}
+form .gform_footer {
+    float: right;
+}
+form .gform_button {
+    background:#7CB928;
+	width:auto;
+	height:auto;
+	min-height:inherit !important;
+	line-height:inherit !important;
+	-moz-border-radius:25px;
+	-webkit-border-radius:25px;
+	border-radius:25px;
+	font-family: 'Raleway', sans-serif;
+	font-size:16px;
+	font-weight:600;
+	color:#FFFFFF;
+	position:relative;
+	padding:16px 35px 14px;
+	text-decoration:none;
+	text-transform:uppercase;
+	transition: all 0.25s ease 0s;
+	-webkit-transition: all 0.25s ease 0s;
+    -moz-transition: all 0.25s ease 0s;
+	text-shadow:none;
+	-webkit-text-shadow:none;
+	-moz-text-shadow:none;
+	z-index:1;
+	margin:20px 0 0 0 !important;
+	border:none;
+	overflow:hidden;
+    box-shadow: none!important;
+    -webkit-box-shadow: none!important;
+    -moz-box-shadow: none!important;
+}
+.gfield_select.form-control {
+    padding-right: 30px !important;
+	background:url(../images/sort-down.svg) right 10px center no-repeat;
+	background-size:16px;
+}
+form .gform_button:hover, form .gform_button:focus{
+	background:#7CB928;
+	color:#FFFFFF;
+}
+form .validation_error,
+.gform_wrapper .validation_message {
+    font-size: 13px!important;
+   font-family: 'Raleway', sans-serif!important;
+}
+.gform_wrapper form .gform_footer {
+	float:left;
+    width: auto!important;
+    height: auto;
+    padding: 0!important;
+}
+form .validation_error {
+    width: 100%!important;
+    background-color: #ebdada;
+    border: 1px solid #dbbcc1!important;
+    margin: 0!important;
+    padding: 15px!important;
+    font-weight: 600!important;
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    behavior: url(PIE.htc);
+    position: relative;
+}
+.gform_wrapper form li.gfield.gfield_error,
+.gform_wrapper form li.gfield.gfield_error.gfield_contains_required.gfield_creditcard_warning {
+    background: 0 0!important;
+    border: none!important;
+}
+.gform_wrapper form ul.gform_fields li.gfield {
+    float: left;
+    width: 48%!important;
+    margin: 0 4% 0 0!important;
+    padding: 0!important;
+    clear: inherit!important;
+}
+.gform_wrapper .validation_message {
+    font-weight: 400!important;
+    color: #ce1010!important;
+    padding:5px 0 0 3px !important;
+}
+.gform_confirmation_wrapper {
+    width:100%!important;
+    background-color: #dff0d8;
+    border: 1px solid #c6d9b6!important;
+    margin-bottom: 0!important;
+    padding: 15px!important;
+    font-family: 'Raleway', sans-serif!important;
+    font-size: 14px!important;
+    font-weight: 600!important;
+    color: #3c763d!important;
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    behavior: url(PIE.htc);
+    position: relative;
+    text-align: center;
+}
+.contact_bg .gform_confirmation_wrapper {
+    margin-top: 20px!important;
+    width: 100%!important;
+}
+.gform_wrapper label.gfield_label{
+	float:left !important;
+	width:100% !important;
+	font-family: 'Raleway', sans-serif !important;
+	font-size:14px !important;
+	font-weight:400 !important;
+	color:#666666 !important;
+	line-height:120% !important;
+	margin-top:12px;
+	text-transform:capitalize;
+}
+form div.ginput_container_name span{
+	padding-right:0;
+}
+.gform_wrapper .top_label div.ginput_complex.ginput_container.gf_name_has_1, .gform_wrapper .top_label div.ginput_complex.ginput_container.gf_name_has_2, .gform_wrapper .top_label div.ginput_complex.ginput_container.gf_name_has_3{
+	width:100% !important;
+}
+body .gform_wrapper .top_label div.ginput_container{
+	float:left;
+	width:100%;
+	margin-top:5px !important;
+}
+form #field_1_5 {
+    width: 100%!important;
+    margin: 0!important;
+	max-width:100% !important;
+}
+form #field_1_2,
+form #field_1_4 {
+    margin: 0!important;
+}
+.name_first label{
+	display:none !important;
+}
+/*-------------------contact form end-----------------------------*/

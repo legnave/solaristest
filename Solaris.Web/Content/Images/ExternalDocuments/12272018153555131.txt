@@ -1,0 +1,14 @@
+>> Care status color tick box
+>> Apply word size to 40 charecters in form area in profile creator page.
+>> Added daily log creator button in log view page and display log creator page in popup.
+>> Word limit 160 in weekly report
+>> Added cooperation and comilance in care support plan
+>> Set word limit in care suport plan - 160 
+>> Added gallary images in profile page.
+>> redesign weekly report view page
+>> redesign view profile page
+
+
+
+
+font-family: arial;font-size: 32px;font-weight: 700;

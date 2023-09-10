@@ -1,0 +1,492 @@
+﻿
+@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.LacReprotAddModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>LAC Reports</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;"><b> Name Of Child  </b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Date</b></td>
+                <td>@Html.Raw(Model.lacReportDetails.CreatedDate.ToString("d"))</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b> Report created by</b></td>
+                <td>@Html.Raw(Model.lacReportDetails.CreatedBy)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="padding:10px;"><b>Allocated key worker</b></td>
+                <td>@Html.Raw(Model.lacReportDetails.AllocatedKeyWorker)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Date of next review</b></td>
+                <td>@Html.Raw(Model.lacReportDetails.DateOfNextReview.ToString("d"))</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Preparation between carer and young person for LAC review</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.LacReview).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Progress in placement</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.PregressInPlacement).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Stability of placement</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.StabilityOfPlacement).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Young person's thoughts and feedback about their present care provision?</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.YoungPersonsThroughtAndFeedback).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>What are the known risks associated with the young person?</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.KnowRiskAssociatesWithYoungPerson).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Current standard of compliance and cooperation</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.CurrentStandardOfCompilations).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr>
+                <td style="padding-left:10px;width :300px;font-weight:bold;" colspan="3">Has the young person gone missing over the last 3 months?</td>
+                <td style="padding-left:10px;">
+                    @Html.Raw(Model.lacReportDetails.IsYoungPersonMissing==true?"Yes" :"No")
+                </td>
+            </tr>
+            <tr>
+                <td style="width :300px" colspan="4">
+                    <div style="border-bottom:solid black 1px;padding-left:10px;font-weight:bold">Dates child was reported missing</div>
+                </td>
+            </tr>
+            @{
+                for (int i = 0; i < Model.lstMissingChildDates.Count(); i++)
+                {
+            <tr>
+                <td style="padding-left:10px;width :250px;font-weight:bold">From Date</td>
+                <td style="padding-left:10px;width :250px">
+                    @Html.Raw(Model.lstMissingChildDates[i].FromDate.HasValue ? Model.lstMissingChildDates[i].FromDate.Value.ToString("d") : "")
+                </td>
+                <td style="padding-left:10px;width :250px;font-weight:bold">To Date</td>
+                <td style="padding-left:10px;">
+                    @Html.Raw(Model.lstMissingChildDates[i].ToDate.HasValue ? Model.lstMissingChildDates[i].ToDate.Value.ToString("d") : "")
+                </td>
+            </tr>
+                }
+
+            }
+
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Relationship with others at the unit</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.RelationshipWithOtherUnit).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Behaviours in and out of the placement</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.BehaiourAtPlacement).Replace("\n", "<br />"))
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Views from key sessions with young person</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.ViewsFromKeyworkSession).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Knowledge of community resources</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.KnowledgeOfCommunityResources).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:50px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr>
+                <td style="padding-left:10px;font-weight:bold">
+                    Has any action been taken against the young person's health plan?
+                </td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.IsHealthPlanActionTaken==true ?"Yes" : "No")
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>General state of physical health</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.GeneralStateOfPhysicalHealth).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr>
+                <td style="width:400px;padding:10px;font-weight:bold">Last date of dental appointment</td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.LastDateOfDentalAppointment.HasValue ? Model.lacReportDetails.LastDateOfDentalAppointment.Value.ToString("d") : "")
+                </td>
+
+            </tr>
+            <tr>
+                <td style="width:400px;padding:10px;font-weight:bold"> Last date of hospital appointment </td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.LastDateOfHospitalAppointment.HasValue ? Model.lacReportDetails.LastDateOfHospitalAppointment.Value.ToString("d") : "")
+                </td>
+
+            </tr>
+            <tr>
+                <td style="width:400px;padding:10px;font-weight:bold"> Last date of optical appointment </td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.LastDateOfOpticalAppointment.HasValue ? Model.lacReportDetails.LastDateOfOpticalAppointment.Value.ToString("d") : "")
+                </td>
+
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Emotional wellbeing </td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.EmotionalWellbeing).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="2"><b>Education</b> </th>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Latest PEP Date</td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.LatestPepDate.HasValue? Model.lacReportDetails.LatestPepDate.Value.ToString("d"):"")
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Have the PEP targets been reached?</td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.IsPEPtargetReached==true?"Yes":"No")
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:10px;font-weight:bold;border-bottom:solid black 1px;" colspan="2">If no, what are the barriers preventing this?</td>
+            </tr>
+            <tr>
+                <td style="padding:10px" colspan="2">
+                    @Html.Raw(Model.lacReportDetails.BarriersPreventing)
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:10px;font-weight:bold;border-bottom:solid black 1px;" colspan="2">
+                    what actions were taken ?
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px" colspan="2">
+                    @Html.Raw(Model.lacReportDetails.WhatActionWereTaken)
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:10px;font-weight:bold;border-bottom:solid black 1px;" colspan="2">
+                    If the PEP target were reached, list them
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px" colspan="2">
+                    @Html.Raw(Model.lacReportDetails.PEPTargetReachedList)
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Dates of last parent evening</td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.LastParentEveningDate.HasValue? Model.lacReportDetails.LastParentEveningDate.Value.ToString("d"):"")
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Education / Training attendance record</td>
+                <td style="padding-left:10px">
+                    @Html.Raw("")
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Who attended ?</td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.WhoAttended)
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Has there been any internal or fixed term exclusions, if 'yes' provide date/s and reason/s</td>
+                <td style="padding-left:10px">
+                    @Html.Raw(Model.lacReportDetails.IsAnyInternalOrFixedOfEducation==true?"Yes":"No")
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>What are the contact arrangements and with whom?</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.ContactArrangement).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Independent Skills</b> </th>
+            </tr>
+            <tr style="text-align:left;">
+                <th style="padding:10px;border-bottom:solid black 1px;"><b>Work undertaken with young person in relation to independent skills</b> </th>
+            </tr>
+            <tr>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.WorkUndertakenWithYoungPerson).Replace("\n", "<br />"))
+                </td>
+            </tr>
+            <tr style="text-align:left;">
+                <th style="padding:10px;border-bottom:solid black 1px;"><b>Progress being made on independent skills</b> </th>
+            </tr>
+            <tr>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.ProgressMadeOfIndependantSkill).Replace("\n", "<br />"))
+                </td>
+            </tr>
+            <tr style="text-align:left;">
+                <th style="padding:10px;border-bottom:solid black 1px;"><b>Action for independent skills requiring extra support</b> </th>
+            </tr>
+            <tr>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.WorkUndertakenWithYoungPerson).Replace("\n", "<br />"))
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="2"><b>Achieved actions from last review</b> </th>
+            </tr>
+            <tr>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.AchievedActions).Replace("\n", "<br />"))
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="2"><b>Savings</b> </th>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Where are the savings held ?</td>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.WhereSavingHeld).Replace("\n", "<br />"))
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold"> How often has money been paid into the account?</td>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.MoneyPaid).Replace("\n", "<br />"))
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Total amount paid into the account?</td>
+                <td style="padding:10px">
+                    @Html.Raw(Html.Encode(Model.lacReportDetails.TotalMoneyPaid).Replace("\n", "<br />"))
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="2"><b>Holidays / Breaks</b> </th>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Is the child booked for a holiday?</td>
+                <td style="padding:10px">
+                    @Html.Raw(Model.lacReportDetails.IsBookedHoliday)
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Who with?</td>
+                <td style="padding:10px">
+                    @Html.Raw(Model.lacReportDetails.WhoWith)
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Holiday destination</td>
+                <td style="padding:10px">
+                    @Html.Raw(Model.lacReportDetails.HolidayDestination)
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold">Return date</td>
+                <td style="padding:10px">
+                    @Html.Raw(Model.lacReportDetails.ReturnDate.HasValue?Model.lacReportDetails.ReturnDate.Value.ToString("d"):"")
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold"> Depature date </td>
+                <td style="padding:10px">
+                    @Html.Raw(Model.lacReportDetails.DepartureDate.HasValue ? Model.lacReportDetails.DepartureDate.Value.ToString("d") : "")
+                </td>
+            </tr>
+            <tr>
+                <td style="width:300px;padding:10px;font-weight:bold"> Supervising social workers </td>
+                <td style="padding:10px">
+                    @Html.Raw(Model.lacReportDetails.SupervisingSocialWorker)
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

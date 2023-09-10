@@ -1,0 +1,172 @@
+﻿@model Solaris.Modal.Models.MissingAbsentLogAddModel
+@using Solaris.Web.Helpers;
+
+@using (Ajax.BeginForm("Add", "MissingAbsentLog", new AjaxOptions
+{
+    InsertionMode = InsertionMode.ReplaceWith,
+    OnSuccess = "onSuccessCallBack(data);"
+}, new { @id = "frmAddLog" }))
+{
+    @Html.HiddenFor(c => c.logDetails.ID, new { @id = "hdnId" })
+    @Html.HiddenFor(c => c.logDetails.LocalAuthorityCareID)
+    @Html.HiddenFor(c => c.logDetails.IsPublish, new { @id = "hdnIsPublish" })
+    @Html.HiddenFor(c => c.logDetails.IsReturned, new { @id = "hdnIsReturned" })
+    @Html.HiddenFor(c => c.logDetails.ReturnTime, new { @id = "hdnReturnTime" })
+    @Html.HiddenFor(c => c.logDetails.IsFit, new { @id = "hdnIsFit" })
+    <h3>Missing  or absent status</h3>
+    <div class="border-box">
+        <div class="col-sm-6 col-xs-12">
+            <div class="form-group">
+                @Html.TextBoxFor(c => c.logDetails.LogDate, "{0:d}", new { @class = "form-control required", @id = "txtLogDate" })
+                @Html.ValidationMessageFor(c => c.logDetails.LogDate)
+            </div>
+        </div>
+        <div class="col-sm-5 col-xs-5 chkPadding" style="text-align:right">
+            <div class="form-group">
+                <label>Click absent or missing status below</label>
+            </div>
+        </div>
+        <div class="col-sm-1 col-xs-1">
+            <div class="form-group" style="float:left;">
+                @Html.CheckBoxFor(c => c.logDetails.Status, new { @class = "form-control" })
+            </div>
+        </div>
+    </div>
+    <div class="border-box margin-top">
+        <div class="row" style="border-bottom: 1px solid #327e83;">
+            <div class="col-sm-2 col-xs-2 padding25">
+                <div class="form-group">
+                    <label class="control-label">Missing</label>
+                </div>
+            </div>
+            <div class="col-sm-1 col-xs-1 padding10" style="">
+                <div class="form-group funkyradio">
+                    <div style="display:inline-block;">
+                        @Html.RadioButtonFor(c => c.logDetails.MissingType, 1, new { @class = "form-control", @id = "rdoIsMissing" })
+                        <label for="rdoIsMissing" style="border:none;">&nbsp;</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3 col-xs-3">
+                <div class="form-group">
+                    <label>EDT reference number</label>
+                    @Html.TextBoxFor(c => c.logDetails.MissingReference, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.logDetails.MissingReference)
+                </div>
+            </div>
+            <div class="col-sm-3 col-xs-3">
+                <div class="form-group">
+                    <label>Police CAD number</label>
+                    @Html.TextBoxFor(c => c.logDetails.MissingPoliceCADNumber, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.logDetails.MissingPoliceCADNumber)
+                </div>
+            </div>
+            <div class="col-sm-3 col-xs-3">
+                <div class="form-group funkyradio">
+                    <span class="col-sm-12 col-xs-12" style="padding-left:0px;">Slept at the unit</span>
+                    <div style="display:inline-block;">
+                        @Html.RadioButtonFor(c => c.logDetails.IsSleptAtUnit, true, new { @id = "radio1" }) <label for="radio1">Yes</label>
+                    </div>
+                    <div style="display:inline-block;">
+                        @Html.RadioButtonFor(c => c.logDetails.IsSleptAtUnit, false, new { @id = "radio2" }) <label for="radio2">No</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="border-bottom: 1px solid #327e83;padding-top:10px;">
+            <div class="col-sm-2 col-xs-2 padding25">
+                <div class="form-group">
+                    <label class="control-label"> Un-authorised absence </label>
+                </div>
+            </div>
+            <div class="col-sm-1 col-xs-1 padding10" style="">
+                <div class="form-group funkyradio">
+                    <div style="display:inline-block;">
+                        @Html.RadioButtonFor(c => c.logDetails.MissingType, 2, new { @class = "form-control", @id = "rdoIsUnAuthorisded" })
+                        <label for="rdoIsUnAuthorisded" style="border:none;">&nbsp;</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3 col-xs-3">
+                <div class="form-group">
+                    <label>EDT reference number</label>
+                    @Html.TextBoxFor(c => c.logDetails.UnAuthoriseAbsenceReference, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.logDetails.UnAuthoriseAbsenceReference)
+                </div>
+            </div>
+            <div class="col-sm-3 col-xs-3">
+                <div class="form-group">
+                    <label>Police CAD number</label>
+                    @Html.TextBoxFor(c => c.logDetails.UnAuthoriseAbsencePoliceCAD, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.logDetails.MissingPoliceCADNumber)
+                </div>
+            </div>
+        </div>
+        <div class="row" style="padding-top:10px;">
+            <div class="col-sm-2 col-xs-2 padding25">
+                <div class="form-group">
+                    <label class="control-label">Authorised absence</label>
+                </div>
+            </div>
+            <div class="col-sm-1 col-xs-1 padding10" style="">
+                <div class="form-group funkyradio">
+                    <div style="display:inline-block;">
+                        @Html.RadioButtonFor(c => c.logDetails.MissingType, 3, new { @class = "form-control", @id = "rdoIsAuthorisded" })
+                        <label for="rdoIsAuthorisded" style="border:none;">&nbsp;</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xs-6">
+                <div class="form-group">
+                    <label>Expected return date</label>
+                    @Html.TextBoxFor(c => c.logDetails.ReturnDate, "{0:d}", new { @class = "form-control", @id = "txtReturnDate" })
+                    @Html.ValidationMessageFor(c => c.logDetails.ReturnDate)
+                </div>
+            </div>
+            <div class="col-sm-3 col-xs-3">
+                <div class="form-group ">
+                    <label>Authorised by who?</label>
+                    @Html.TextBoxFor(c => c.logDetails.AuthorisedBy, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+    </div>
+    if (Model.logDetails.IsReturned == true)
+    {
+        <h3>RETURNED STATUS</h3>
+        <div class="border-box">
+            <div class="row">
+                <div class="col-sm-6 col-xs-6">
+                    <div class="form-group">
+                        <label class="control-label">What time did the young person return : </label>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xs-6" style="">
+                    <div class="form-group">
+                        <label>@Model.logDetails.ReturnTime</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-xs-6">
+                    <div class="form-group">
+                        <label class="control-label">Fit and well? : </label>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xs-6" style="">
+                    <div class="form-group">
+                        <label>@Html.Raw(Model.logDetails.IsFit == true ? "Yes" : "No")</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="note-error float">
+        <strong>Staff guide:</strong><br />
+        <b>Missing</b> - When a young person has not returned to the unit and their curfew has passed. There is no response or no responsible persons confirmation about their whereabouts.<br />
+        <b>Un-authorised Absence</b> - When a young person is absent from the unit without prior arrangement or permission but their whereabouts can be verified. The young person is also keeping in communication over their phone.<br />
+        <b>Authorised absence</b> - When the young person has prior permission or arrangement to spend the night or a number of days
+        away from the unit.
+    </div>
+}
+

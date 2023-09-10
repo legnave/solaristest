@@ -1,0 +1,74 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.AppointmentAddModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>Appointments</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Child Name </b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Appointment Date</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.Date.ToString("d"))</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Appointment Time</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.Date.ToString("HH:mm"))</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Title</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.Title)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Appintment Status</b></td>
+                <td>
+                    @if (Model.AppointmentDetails.Type == 2)
+                    {
+                        @Html.Raw("Attended")
+                    }
+                    else if (Model.AppointmentDetails.Type == 3)
+                    {
+                        @Html.Raw("Missed")
+                    }
+                    else if (Model.AppointmentDetails.Type == 4)
+                    {
+                        @Html.Raw("Deliberately Missed")
+                    }
+                    else
+                    {
+                        @Html.Raw("Booked")
+                    }
+                </td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Name of staff making entry</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.StaffName)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px;"><b>Appointment with who?</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.AppointmentWithWho)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px;"><b>Appointment Address</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.Address)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px;"><b>Accompanied by who?</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.AccompaniedByWho)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px;"><b>Additional appointment notes</b></td>
+                <td>@Html.Raw(Model.AppointmentDetails.Notes)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

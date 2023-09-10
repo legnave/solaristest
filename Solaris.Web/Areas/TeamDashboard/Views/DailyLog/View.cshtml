@@ -1,0 +1,1158 @@
+﻿@model Solaris.Modal.Models.DailyLogAddModel
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "View Log";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+    var localAuthority = UserSession.Current;
+}
+<section class="">
+    @*<div class="main-banner">
+            <div class="container">
+                <h1>DAILY LOG : <span id="lblDate">@Model.logDate</span></h1>
+                <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+
+            </div>
+        </div>*@
+    <div class="main-banner1" style="padding:10px;margin-top:20px;">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial">DAILY LOG : <span id="lblDate">@Model.logDate</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(Model.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + Model.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@Model.Name</h1>
+                </div>
+                <div class="right">
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(Model.Photo)?"":"/content/images/LocalAuthorityPhoto/" + Model.Photo) " class="img-responsive" alt="" />
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="daily-log-raw float">
+        <div class="container">
+            <div class="row" style="margin-bottom:20px;">
+                <div class="col-sm-9 col-xs-12">
+                    <div class="funkyradio care-sts">
+                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 2 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="#" class="btn-primary shadownone" onclick="OpenEditModel(0);"><i class="fa fa-envelope"></i>Create Log</a>
+                        }
+                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 10 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "IncidentReport", new { @area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary shadownone"><i class="fa fa-envelope"></i>Create Incident Report</a>
+                        }
+                        <a href="#" class="btn-primary shadownone" onclick="SetLogData('','true')"><i class="fa fa-envelope"></i> Email Daily Log</a>
+                        <a href="#" class="btn-primary shadownone" onclick="printlogs();"><i class="fa fa-print"></i> Print log</a>
+                        <a href="#" class="btn-primary shadownone" onclick="DownloadLog();"><i class="fa fa-print"></i> Download log</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 lef">
+                    <div class="search-form">
+                        <input type="text" placeholder="Search logs" name="search2" id="txtSearchLogs" autocomplete="off" readonly>
+                        <button type="button" id="btnSearch" onclick="SearchLogs();"><i class="fa fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+            @*<div class="daily-log-content">
+                    <div class="col-sm-12 col-xs-12">
+                        <div class="form-group col-sm-6">
+                            <label class="col-sm-3 control-label">Unit Name:</label>
+                            <label class="control-label">@Model.UnitName</label>
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="col-sm-3">Staff On Duty:</label>
+                            <label>@Model.StaffOnDuty</label>
+                        </div>
+                    </div>
+                </div>*@
+            @*<div class="row">
+                <div class="col-sm-12 col-xs-12 left">
+                    <div class="form-group">
+                        <label>Click to update primary outcomes</label>
+                        <div class="authority-logo">
+                            <div class="col-sm-12 col-xs-12">
+                                <div class="funkyradio care-sts">
+                                    <a id="MedicalRegistration" href="javascript:void(0);" class="btn-primary redbackground shadownone @Html.Raw(Model.LocalAuthorityDetails.MedicalRegistration==1?"greenbackground":"")" onclick="SetPrimaryOutComes('#MedicalRegistration');" style="display:inline-block"><i class="fa @Html.Raw(Model.LocalAuthorityDetails.MedicalRegistration==1?"fa-check":"fa-times")" style="font-size:13px;"></i>&nbsp;&nbsp;Medical registration</a>
+                                    <a id="InEducation" href="javascript:void(0);" class="btn-primary redbackground shadownone @Html.Raw(Model.LocalAuthorityDetails.InEducationTraining==1?"greenbackground":"")" onclick="SetPrimaryOutComes('#InEducation');" style="display:inline-block"><i class="fa @Html.Raw(Model.LocalAuthorityDetails.InEducationTraining==1?"fa-check":"fa-times")" style="font-size:13px;"></i>&nbsp;&nbsp;In education</a>
+                                    <a id="JobReady" href="javascript:void(0);" class="btn-primary redbackground shadownone  @Html.Raw(Model.LocalAuthorityDetails.JobReady==1?"greenbackground":"")" onclick="SetPrimaryOutComes('#JobReady');" style="display:inline-block"><i class="fa @Html.Raw(Model.LocalAuthorityDetails.JobReady==1?"fa-check":"fa-times")" style="font-size:13px;"></i>&nbsp;&nbsp;Job ready</a>
+                                    <a id="FullySelfDependent" href="javascript:void(0);" class="btn-primary redbackground shadownone  @Html.Raw(Model.LocalAuthorityDetails.FullIndependence==1?"greenbackground":"")" onclick="SetPrimaryOutComes('#FullySelfDependent');" style="display:inline-block"><i class="fa @Html.Raw(Model.LocalAuthorityDetails.FullIndependence==1?"fa-check":"fa-times")" style="font-size:13px;"></i>&nbsp;&nbsp;Fully self-dependent</a>
+                                    <a id="RiskAssessed" href="javascript:void(0);" class="btn-primary redbackground shadownone  @Html.Raw(Model.LocalAuthorityDetails.Employed==1?"greenbackground":"")" onclick="SetPrimaryOutComes('#RiskAssessed');" style="display:inline-block"><i class="fa @Html.Raw(Model.LocalAuthorityDetails.Employed==1?"fa-check":"fa-times")" style="font-size:13px;"></i>&nbsp;&nbsp;Risk assessed</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+            <div class="row" id="view-log">
+                @Html.Partial("~/Areas/TeamDashboard/Views/DailyLog/_View.cshtml", Model)
+            </div>
+            @*<div class="daily-log-content">
+                    <div class="headsec float">
+                        <div class="time-stamp">Time stamp : 08.05</div>
+                        <a href="#" class="btn-primary">Edit section</a>
+                        <a href="#" class="btn-primary">Email section</a>
+                        <label class="chkbox">
+                            <input type="checkbox" />
+                            <span>Relevant to weekly report</span>
+                        </label>
+                    </div>
+                    <div class="consec float">
+                        <h6><i>Add information</i></h6>
+                        <h6 class="con-name"><strong>Name:</strong> College classes at Havering</h6>
+                        <p>
+                            At 07.45 staff woke up NP to get him ready for his college classes at Havering. NP was not
+                            happy about being woken up and shouted at staff to leave him alone as he didn't feel like
+                            attending class today. staff rang NP's tutor to inform him that NP would not be attending
+                            class today. the tutor expressed concern about NPs attendance record and set a meeting next
+                            week (16th November 2018) to discuss ways to address the increase in non - attendance.
+                    </div>
+                </div>*@
+
+        </div>
+    </div>
+    @*<div class="myraw inner-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-9 col-xs-12">
+                        <div class="funkyradio care-sts">
+                            <a href="#" class="btn-primary shadownone" onclick="OpenEditModel(0);"><i class="fa fa-envelope"></i>Create Log</a>
+                            <a href="#" class="btn-primary shadownone"><i class="fa fa-envelope"></i> Email Daily Log</a>
+                            <a href="#" class="btn-primary shadownone"><i class="fa fa-print"></i> Print log</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-12 lef">
+                        <div class="search-form">
+                            <input type="text" placeholder="Search Logs" name="search2" id="txtSearchLogs" readonly>
+                            <button type="button" id="btnSearch" onclick="SearchLogs();"><i class="fa fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="view-log">
+                    @Html.Partial("~/Areas/TeamDashboard/Views/DailyLog/_View.cshtml", Model)
+                </div>
+                @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+            </div>
+        </div>*@
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Edit Log</h4>
+            </div>
+            @using (Ajax.BeginForm("Update", "DailyLog", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }, new { @id = "frmUpdate" }))
+            {
+                <div class="modal-body" style="height:400px;">
+                    @{ Html.RenderPartial("~/Areas/TeamDashboard/Views/DailyLog/_Add.cshtml", Model);}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" onclick="SaveForm()">Save</button>
+                    @*@if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish))
+                        {
+                            <button type="button" class="btn btn-default" onclick="PublishForm();">Publish</button>
+                        }*@
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+                        }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email Log</h4>
+            </div>
+            @using (Ajax.BeginForm("SendLog", "DailyLog", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                @Html.HiddenFor(c => c.LocalAuthorityCareID)
+                @Html.HiddenFor(c => c.ID, new { @ID = "hdnDailyLogID" })
+                @Html.HiddenFor(c => c.IsDaySearch, new { @ID = "hdnIsDaySearch" })
+                @*@Html.HiddenFor(c => c.logDate, new { @ID = "hdnSearchDate" })*@
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                @Html.TextBoxFor(c => c.ToEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.ToEmail)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">View Images</h4>
+            </div>
+            <div class="modal-body" style="height:400px;">
+                <img id="image-gallery-image" class="img-responsive" src="~/Content/images/image2.jpg">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary float-left" id="show-previous-image">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <button type="button" id="show-next-image" class="btn btn-secondary float-right">
+                    <i class="fa fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="returnContentModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Returned Content</h4>
+            </div>
+
+            @using (Ajax.BeginForm("UpdateContent", "DailyLog", new AjaxOptions
+            {
+                InsertionMode = InsertionMode.ReplaceWith,
+                OnSuccess = "CloseContentDailog(data);"
+            }))
+            {
+                <div class="modal-body">
+                    <table class="table">
+                        <tr>
+                            <td style="border:none;">
+                                @Html.HiddenFor(c => c.dailyLog.ID, new { @id = "hdnLogID1" })
+                                @Html.HiddenFor(c => c.dailyLog.LocalAuthorityCareID, new { @id = "hdnLocalAuthorityCareID1" })
+                                @Html.TextAreaFor(c => c.dailyLog.ReturnContent, new { @id = "txtReturnContent", @class = "form-control required" })
+                                @Html.ValidationMessageFor(c => c.dailyLog.ReturnContent)
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Save</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    <link href="@Url.Content("~/Content/App/dropzone/dropzone.css")" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" media="print" href="~/Content/App/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Patrick+Hand" rel="stylesheet">
+    <style type="text/css">
+        .font13 {
+            font-size: 13px;
+        }
+
+        .daily-log-raw {
+            padding-top: 20px;
+        }
+
+        .daily-log-content:first-child {
+            margin-top: 20px !important;
+        }
+
+        .time-report h3 {
+            display: inline-block;
+        }
+
+        .form-check {
+            float: right;
+        }
+
+        .daily-log-page {
+            margin-top: 30px;
+            border-top: 1px solid #327e83;
+            padding-top: 30px;
+        }
+
+        .label-text {
+            font-size: 18px;
+        }
+
+        .modal-footer {
+            border-top: 0px;
+        }
+
+        .border-box {
+            border: 1px solid #327e83;
+            border-radius: 5px;
+            padding: 10px 15px;
+            float: left;
+            width: 100%;
+        }
+
+        h3 {
+            margin-bottom: 0px !important;
+        }
+
+        .note-error {
+            background: no-repeat;
+            color: #E21C21;
+            font-size: 13px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.35);
+            margin-top: 30px;
+            padding: 10px 0 0;
+            font-style: italic;
+        }
+
+            .note-error h6 {
+                font-size: 13px;
+                color: #4e4e4e;
+                float: left;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            margin-top: 150px;
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .left {
+                margin-top: 10px;
+            }
+
+
+            .banner-conn .right .btn-primary {
+                top: -20px;
+                position: relative;
+                margin-right: 15px;
+            }
+
+            .banner-conn .my-pro {
+                width: 150px;
+                /*height: auto;*/
+                margin: 0;
+                position: relative;
+                bottom: -15px;
+            }
+
+        .my-pro {
+            width: 150px;
+            height: 150px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn .my-pro img {
+            height: 100%;
+            width: 100%;
+            padding: 0px;
+            object-fit: cover;
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: capitalize;
+            color: #333333;
+        }
+
+        #image-gallery-image {
+            margin: 0 auto;
+            height: 100%;
+        }
+
+        div.gallery {
+            border: 1px solid #ccc;
+        }
+
+            div.gallery:hover {
+                border: 1px solid #777;
+            }
+
+            div.gallery img {
+                width: 100%;
+                height: 250px;
+                border-bottom: 1px solid #ccc;
+                padding: 10px;
+            }
+
+        div.desc {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .btnyello {
+            background: none !important;
+            background-color: #E9B779 !important;
+            color: black !important;
+            -webkit-box-shadow: none !important;
+            box-shadow: none !important;
+        }
+
+        /*.btnred {
+                background: none !important;
+                background-color: red !important;
+                color: white !important;
+                border-color: white !important;
+                -webkit-box-shadow: none !important;
+                box-shadow: none !important;
+            }*/
+
+        /*.btnred {
+                background: none !important;
+                background-color: red !important;
+                color: white !important;
+                border-color: white !important;
+                -webkit-box-shadow: none !important;
+                box-shadow: none !important;
+                color: #fff;
+                animation-name: flash;
+                animation-duration: 1s;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+                //Firefox 1+ -webkit-animation-name: flash;
+                -webkit-animation-duration: 1s;
+                -webkit-animation-timing-function: linear;
+                -webkit-animation-iteration-count: infinite;
+                //Safari 3-4 -moz-animation-name: flash;
+                -moz-animation-duration: 1s;
+                -moz-animation-timing-function: linear;
+                -moz-animation-iteration-count: infinite;
+            }
+
+            @@keyframes flash {
+                0% {
+                    opacity: 1.0;
+                }
+
+                50% {
+                    opacity: 0.5;
+                }
+
+                100% {
+                    opacity: 1.0;
+                }
+            }
+
+
+            @@-webkit-keyframes flash {
+                0% {
+                    opacity: 1.0;
+                }
+
+                50% {
+                    opacity: 0.5;
+                }
+
+                100% {
+                    opacity: 1.0;
+                }
+            }
+
+
+            @@-moz-keyframes flash {
+                0% {
+                    opacity: 1.0;
+                }
+
+                50% {
+                    opacity: 0.5;
+                }
+
+                100% {
+                    opacity: 1.0;
+                }
+            }*/
+        .btnred {
+            /*background-color: #004A7F !important;*/
+            /*-webkit-border-radius: 10px;*/
+            /*border-radius: 10px;*/
+            height: 40px;
+            vertical-align: bottom;
+            border-radius: 5px;
+            padding: 13px;
+            border: none;
+            color: #FFFFFF;
+            cursor: pointer;
+            text-transform: uppercase;
+            display: inline-block;
+            font-family: 'Roboto', sans-serif;
+            font-weight: bolder;
+            font-size: 12px;
+            /*padding: 5px 10px;*/
+            text-align: center;
+            text-decoration: none;
+            -webkit-animation: glowing 1500ms infinite;
+            -moz-animation: glowing 1500ms infinite;
+            -o-animation: glowing 1500ms infinite;
+            animation: glowing 1500ms infinite;
+        }
+
+        #Log_Description {
+            white-space: pre-wrap;
+        }
+
+        @@-webkit-keyframes glowing {
+            0% {
+                background-color: #B20000;
+                -webkit-box-shadow: 0 0 3px #B20000;
+            }
+
+            50% {
+                background-color: #FF0000;
+                -webkit-box-shadow: 0 0 40px #FF0000;
+            }
+
+            100% {
+                background-color: #B20000;
+                -webkit-box-shadow: 0 0 3px #B20000;
+            }
+        }
+
+        @@-moz-keyframes glowing {
+            0% {
+                background-color: #B20000;
+                -moz-box-shadow: 0 0 3px #B20000;
+            }
+
+            50% {
+                background-color: #FF0000;
+                -moz-box-shadow: 0 0 40px #FF0000;
+            }
+
+            100% {
+                background-color: #B20000;
+                -moz-box-shadow: 0 0 3px #B20000;
+            }
+        }
+
+        @@-o-keyframes glowing {
+            0% {
+                background-color: #B20000;
+                box-shadow: 0 0 3px #B20000;
+            }
+
+            50% {
+                background-color: #FF0000;
+                box-shadow: 0 0 40px #FF0000;
+            }
+
+            100% {
+                background-color: #B20000;
+                box-shadow: 0 0 3px #B20000;
+            }
+        }
+
+        @@keyframes glowing {
+            0% {
+                background-color: #B20000;
+                box-shadow: 0 0 3px #B20000;
+            }
+
+            50% {
+                background-color: #FF0000;
+                box-shadow: 0 0 40px #FF0000;
+            }
+
+            100% {
+                background-color: #B20000;
+                box-shadow: 0 0 3px #B20000;
+            }
+        }
+
+          .redbackground, .redbackground :hover {
+            background: linear-gradient(to bottom, red 5%, red 100%) !important;
+            -webkit-box-shadow:none !important;
+            box-shadow:none !important;
+        }
+        .greenbackground, .greenbackground :hover {
+            background: linear-gradient(to bottom, green 5%, green 100%) !important;
+            -webkit-box-shadow:none !important;
+            box-shadow:none !important;
+        }
+    </style>
+}
+
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts/jquery-ui.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/iCheck")
+    @Scripts.Render("~/plugins/dropZone")
+    <script type="text/javascript">
+        var commentType = "DailyLogs";
+        var reportLink = window.location.href;
+        var reportContent = "", IsSearch = false, logDate = '@DateTime.UtcNow.ToString("d")';
+        Dropzone.autoDiscover = false;
+        IsEnableRemove = true;
+        @*if ('@Model.type' == "view") {
+            IsEnableRemove = false;
+        }*@
+        var attachmentDropzone;
+        function OpenEditModel(ID) {
+            $("#txtLogDate").datetimepicker({ format: 'H:i', datepicker: false, scrollMonth: false });
+            $("#hdnLocalAuthorityCareID").val('@Model.LocalAuthorityCareID');
+            $("#hdnFileName1").val("");
+            $("#hdnOriginalFileName1").val("");
+            $("#hdnFileName2").val("");
+            $("#hdnOriginalFileName2").val("");
+            InitiliseDropzone(ID);
+            //Dropzone.forElement('#LogoFileDropzone').removeAllFiles(true);
+            //attachmentDropzone.emit("addedfile", { name: "03242019113207763.png", size: 11 }, "/Content/ClientLogo/");
+            //attachmentDropzone.emit("thumbnail", { name: "03242019113207763.png", size: 11 }, "/Content/ClientLogo/");
+            //attachmentDropzone.emit("complete", { name: "03242019113207763.png", size: 11 });
+            $("#hdnLogID").val(ID);
+            if (ID > 0) {
+                $("#txtLogDate").val($("#log_" + ID).find("#LogDate").text().trim());
+                $("#txtDescription").val($("#log_" + ID).find("#Log_Description").text());
+                $("#dailyLog_IsRelevent").prop("checked", $("#log_" + ID).find("#chkIsRelevent").prop("checked"));
+                $("#dailyLog_IsRelevent").iCheck('update');
+                $("#myModal .modal-title").text("EDIT DAILY LOG");
+                $("#txtLogName").val($("#log_" + ID).find("#LogName").text());
+                $("#txtStaffOnDuty").val($("#log_" + ID).find("#StaffOnDuty").text())
+                $("#txtUserName").val($("#log_" + ID).find("#hdnCreatedUserName").val());
+                $("#txtReportCreatedDate").val($("#log_" + ID).find("#hdnCreatedDate").val())
+                $("#dailyLog_IsMedicalRegistration").prop("checked", $("#log_" + ID).find("#chkIsMedicalRegistration").prop("checked"));
+                $("#dailyLog_IsMedicalRegistration").iCheck('update');
+                $("#dailyLog_IsInEducatiion").prop("checked", $("#log_" + ID).find("#chkIsInEducatiion").prop("checked"));
+                $("#dailyLog_IsInEducatiion").iCheck('update');
+                $("#dailyLog_IsJobReady").prop("checked", $("#log_" + ID).find("#chkIsJobReady").prop("checked"));
+                $("#dailyLog_IsJobReady").iCheck('update');
+                $("#dailyLog_IsSelfDependent").prop("checked", $("#log_" + ID).find("#chkIsSelfDependent").prop("checked"));
+                $("#dailyLog_IsSelfDependent").iCheck('update');
+                $("#dailyLog_IsRiskAccessed").prop("checked", $("#log_" + ID).find("#chkIsRiskAccessed").prop("checked"));
+                $("#dailyLog_IsRiskAccessed").iCheck('update');
+            }
+            else {
+                $("#hdnIsPublish").val("false");
+                $("#txtLogName").val("");
+                $("#txtLogDate").val("");
+                $("#txtDescription").val("");
+                $("#dailyLog_IsRelevent").prop("checked", false);
+                $("#dailyLog_IsRelevent").iCheck('update');
+                $("#txtStaffOnDuty").val("");
+                $("#myModal .modal-title").text("ADD DAILY LOG");
+                $("#txtUserName").val('@UserSession.userDetails.FullName');
+                $("#txtReportCreatedDate").val('@DateTime.UtcNow.ToString("d")');
+                $("#dailyLog_IsMedicalRegistration").prop("checked", false);
+                $("#dailyLog_IsMedicalRegistration").iCheck('update');
+                $("#dailyLog_IsInEducatiion").prop("checked", false);
+                $("#dailyLog_IsInEducatiion").iCheck('update');
+                $("#dailyLog_IsJobReady").prop("checked", false);
+                $("#dailyLog_IsJobReady").iCheck('update');
+                $("#dailyLog_IsSelfDependent").prop("checked", false);
+                $("#dailyLog_IsSelfDependent").iCheck('update');
+                $("#dailyLog_IsRiskAccessed").prop("checked",false);
+                $("#dailyLog_IsRiskAccessed").iCheck('update');
+            }
+            $('#myModal').modal('show');
+            $("#btnSave").hide();
+            $("#btnPublish").hide();
+            $("#btnCancel").hide();
+        }
+
+        function InitiliseDropzone(e) {
+            $("#div-upload1").html('<div id="LogoFileDropzone1" class="dropzone text-center dz-clickable" tabindex="5"><div id="ImageFilePreview" class="dropzone-previews"></div><div class="dz-message" data-dz-message=""><span>Upload file here</span></div></div>');
+            $("#div-upload2").html('<div id="LogoFileDropzone2" class="dropzone text-center dz-clickable" tabindex="5"><div id="ImageFilePreview" class="dropzone-previews"></div><div class="dz-message" data-dz-message=""><span>Upload file here</span></div></div>');
+            $('#LogoFileDropzone1').dropzone({
+                url: "@Url.Action("UploadPhotos", "File", new { type = 7, area="" })",
+                autoProcessQueue: true,
+                addRemoveLinks: IsEnableRemove,
+                maxFiles: 1,
+                maxFilesize: 100, // Unit : MB
+                parallelUploads: 1,
+                uploadMultiple: true,
+                dictRemoveFile: 'Remove File',
+                dictCancelUpload: 'Cancel Upload',
+                dictRemoveFileConfirmation: 'Are you sure you want to delete this file?',
+                dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+                //previewTemplate: document.getElementById('preview-template').innerHTML,
+                init: function () {
+                    if (e > 0) {
+                        var mockFile;
+                        var file1 = $("#log_" + e).find(".img1").attr("src");
+                        if (file1) {
+                            mockFile = { name: $("#log_" + e).find(".img1").attr("fname"), type: 'image/png', serverID: 0, accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                            this.emit("addedfile", mockFile);
+                            this.createThumbnailFromUrl(mockFile, file1);
+                            this.emit("success", mockFile);
+                            this.emit("complete", mockFile);
+                            this.files.push(mockFile);
+                            $("#hdnFileName1").val($("#log_" + e).find(".img1").attr("fname"));
+                            $("#hdnOriginalFileName1").val($("#log_" + e).find(".img2").attr("oname"));
+
+                        }
+                        //var file2 = $("#log_" + e).find(".img2").attr("src");
+                        //if (file2) {
+                        //    var mockFile = { name: $("#log_" + e).find(".img2").attr("fname"), type: 'image/png', serverID: 0, accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                        //    this.emit("addedfile", mockFile);
+                        //    this.createThumbnailFromUrl(mockFile, file2);
+                        //    this.emit("success", mockFile);
+                        //    this.emit("complete", mockFile);
+                        //    this.files.push(mockFile);
+                        //    $("#hdnFileName2").val($("#log_" + e).find(".img2").attr("fname"));
+                        //    $("#hdnOriginalFileName2").val($("#log_" + e).find(".img2").attr("oname"));
+                        //}
+                    }
+                    attachmentDropzone = this;
+                    this.on("addedfile", function (file) {
+                        if (this.files.length) {
+                            var _i, _len, _ref = this.files.slice();
+                            for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                            {
+                                if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                    this.removeFile(_ref[_i]);
+                                }
+                            }
+                        }
+
+                        if (this.files.length > this.options.maxFiles) {
+                            this.removeFile(file);
+                            return false;
+                        }
+                        // check for size
+                        var filecount = this.files.length - 1;
+                        if (this.files.length > 0) {
+                            var ext = this.files[filecount].name.split('.').pop();
+                            if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                                alert('Please upload valid file.');
+                                this.removeFile(file);
+                                return false;
+                            }
+                            else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                                alert('File size in increased.' + file.name);
+                                this.removeFile(file);
+                                return false;
+                            }
+                        }
+                    });
+                    this.on("removedfile", function (file) {
+                        //console.log(file.name.trim());
+                        if (($("#hdnFileName1").val() && $("#hdnFileName1").val().trim().toLowerCase() === file.name.trim().toLowerCase()) || ($("#hdnOriginalFileName1").val() && $("#hdnOriginalFileName1").val().trim().toLowerCase() === file.name.trim().toLowerCase())) {
+                            $("#hdnFileName1").val("");
+                            $("#hdnOriginalFileName1").val("");
+                        }
+                        //else if (($("#hdnFileName2").val() && $("#hdnFileName2").val().trim().toLowerCase() === file.name.trim().toLowerCase()) || ($("#hdnOriginalFileName2").val() && $("#hdnOriginalFileName2").val().trim().toLowerCase() === file.name.trim().toLowerCase())) {
+                        //    $("#hdnFileName2").val("");
+                        //    $("#hdnOriginalFileName2").val("");
+                        //}
+                    });
+                },
+                success: function (file, response) {
+                    $(".disabledbtn").prop("disabled", false);
+                    file.previewElement.classList.add("dz-success");
+                    if (response) {
+                        $("#hdnFileName1").val(response.data[0].FileName);
+                        $("#hdnOriginalFileName1").val(response.data[0].OriginalFileName);
+
+                        //$("#hdnFileName2").val(response.data[0].FileName);
+                        //$("#hdnOriginalFileName2").val(response.data[0].OriginalFileName);
+                        //    if ($("#hdnFileName1").val()) {
+                        //}
+                        //else {
+                        //    $("#hdnFileName1").val(response.data[0].FileName);
+                        //    $("#hdnOriginalFileName1").val(response.data[0].OriginalFileName);
+                        //}
+                    }
+                }
+            });
+
+            $('#LogoFileDropzone2').dropzone({
+                url: "@Url.Action("UploadPhotos", "File", new { type = 7, area="" })",
+                autoProcessQueue: true,
+                addRemoveLinks: IsEnableRemove,
+                maxFiles: 1,
+                maxFilesize: 100, // Unit : MB
+                parallelUploads: 1,
+                uploadMultiple: true,
+                dictRemoveFile: 'Remove File',
+                dictCancelUpload: 'Cancel Upload',
+                dictRemoveFileConfirmation: 'Are you sure you want to delete this file?',
+                dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+                //previewTemplate: document.getElementById('preview-template').innerHTML,
+                init: function () {
+                    if (e > 0) {
+                        var mockFile;
+                        //var file1 = $("#log_" + e).find(".img1").attr("src");
+                        //if (file1) {
+                        //    mockFile = { name: $("#log_" + e).find(".img1").attr("fname"), type: 'image/png', serverID: 0, accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                        //    this.emit("addedfile", mockFile);
+                        //    this.createThumbnailFromUrl(mockFile, file1);
+                        //    this.emit("success", mockFile);
+                        //    this.emit("complete", mockFile);
+                        //    this.files.push(mockFile);
+                        //    $("#hdnFileName1").val($("#log_" + e).find(".img1").attr("fname"));
+                        //    $("#hdnOriginalFileName1").val($("#log_" + e).find(".img2").attr("oname"));
+
+                        //}
+                        var file2 = $("#log_" + e).find(".img2").attr("src");
+                        if (file2) {
+                            var mockFile = { name: $("#log_" + e).find(".img2").attr("fname"), type: 'image/png', serverID: 0, accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                            this.emit("addedfile", mockFile);
+                            this.createThumbnailFromUrl(mockFile, file2);
+                            this.emit("success", mockFile);
+                            this.emit("complete", mockFile);
+                            this.files.push(mockFile);
+                            $("#hdnFileName2").val($("#log_" + e).find(".img2").attr("fname"));
+                            $("#hdnOriginalFileName2").val($("#log_" + e).find(".img2").attr("oname"));
+                        }
+                    }
+                    attachmentDropzone = this;
+                    this.on("addedfile", function (file) {
+                        if (this.files.length) {
+                            var _i, _len, _ref = this.files.slice();
+                            for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                            {
+                                if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                    this.removeFile(_ref[_i]);
+                                }
+                            }
+                        }
+
+                        if (this.files.length > this.options.maxFiles) {
+                            this.removeFile(file);
+                            return false;
+                        }
+                        // check for size
+                        var filecount = this.files.length - 1;
+                        if (this.files.length > 0) {
+                            var ext = this.files[filecount].name.split('.').pop();
+                            if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                                alert('Please upload valid file.');
+                                this.removeFile(file);
+                                return false;
+                            }
+                            else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                                alert('File size in increased.' + file.name);
+                                this.removeFile(file);
+                                return false;
+                            }
+                        }
+                    });
+                    this.on("removedfile", function (file) {
+                        //console.log(file.name.trim());
+                        if (($("#hdnFileName2").val() && $("#hdnFileName2").val().trim().toLowerCase() === file.name.trim().toLowerCase()) || ($("#hdnOriginalFileName2").val() && $("#hdnOriginalFileName2").val().trim().toLowerCase() === file.name.trim().toLowerCase())) {
+                            $("#hdnFileName2").val("");
+                            $("#hdnOriginalFileName2").val("");
+                        }
+                    });
+                },
+                success: function (file, response) {
+                    $(".disabledbtn").prop("disabled", false);
+                    file.previewElement.classList.add("dz-success");
+                    if (response) {
+
+                        $("#hdnFileName2").val(response.data[0].FileName);
+                        $("#hdnOriginalFileName2").val(response.data[0].OriginalFileName);
+                        //    if ($("#hdnFileName1").val()) {
+                        //}
+                        //else {
+                        //    $("#hdnFileName1").val(response.data[0].FileName);
+                        //    $("#hdnOriginalFileName1").val(response.data[0].OriginalFileName);
+                        //}
+                    }
+                }
+            });
+        }
+
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+
+            $("#txtSearchLogs").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+
+            SaveDataWithInterval();
+        });
+
+        function CloseDailog(responce) {
+            if (responce.status && $("#hdnIsAutoSave").val() == "false") {
+                $("#view-log").empty().html(responce.html);
+                $('#myModal').modal('hide');
+                showAlert("success", "Record saved sucessfully");
+                $('.i-checks').iCheck({
+                    checkboxClass: 'icheckbox_square-blue'
+                });
+                loadGallery(true, 'a.thumbnails');
+            }
+            else {
+                $('#myModal').find("#hdnLogID").val(responce.ID);
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Log sent successfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        function PublishForm() {
+            if ($("#frmUpdate").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#frmUpdate").submit();
+            }
+        }
+
+        function SearchLogs() {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GetLogs", "DailyLog", new {area= "TeamDashboard" })",
+                data: { LocalAuthorityCareID: '@Model.LocalAuthorityCareID', logDate: $("#txtSearchLogs").val() },
+                cache: false,
+                success: function (responce) {
+                    logDate = $("#txtSearchLogs").val();
+                    $("#view-log").empty().html(responce.html);
+                    $('.i-checks').iCheck({
+                        checkboxClass: 'icheckbox_square-blue'
+                    });
+                    $("#lblDate").text($("#txtSearchLogs").val());
+                    //$("#hdnSearchDate").val($("#txtSearchLogs").val());
+                    IsSearch = true;
+                    loadGallery(true, 'a.thumbnails');
+                }
+            });
+        }
+
+        function SetLogData(ID, IsDaySearch) {
+            $("#hdnDailyLogID").val(ID);
+            $("#hdnIsDaySearch").val(IsDaySearch);
+            $("#emailModal").modal("show");
+            if ($("#txtSearchLogs").val() && IsSearch == true) {
+                $("#hdnSearchDatess").val($("#txtSearchLogs").val());
+            }
+        }
+
+        function printlogs() {
+            var win = window.open('@Url.Action("PrintLog", "DailyLog", new {area= "TeamDashboard", LocalAuthorityCareID=Model.LocalAuthorityCareID})' + "&logDate=" + logDate, '_blank');
+            win.focus();
+        }
+        function DownloadLog() {
+            window.location.href = '@Url.Action("GeneratePDF", "Print", new {area= "", LocalAuthorityCareID = Model.LocalAuthorityCareID})' + "&LogDate=" + logDate + "&type=@Convert.ToInt32(enumReportType.DailyLog)";
+        }
+
+        let modalId = $('#image-gallery');
+        $(document)
+          .ready(function () {
+              loadGallery(true, 'a.thumbnails');
+          });
+        //This function disables buttons when needed
+        function disableButtons(counter_max, counter_current) {
+            $('#show-previous-image, #show-next-image')
+              .show();
+            if (counter_max === counter_current) {
+                $('#show-next-image')
+                  .hide();
+            } else if (counter_current === 1) {
+                $('#show-previous-image')
+                  .hide();
+            }
+        }
+
+
+
+        function loadGallery(setIDs, setClickAttr) {
+            let current_image,
+              selector,
+              counter = 0;
+
+            $('#show-next-image, #show-previous-image')
+              .click(function () {
+                  if ($(this)
+                    .attr('id') === 'show-previous-image') {
+                      current_image--;
+                  } else {
+                      current_image++;
+                  }
+
+                  selector = $('[data-image-id="' + current_image + '"]');
+                  updateGallery(selector);
+              });
+
+            function updateGallery(selector) {
+                let $sel = selector;
+                current_image = $sel.data('image-id');
+                $('#image-gallery-title')
+                  .text($sel.data('title'));
+                $('#image-gallery-image')
+                  .attr('src', $sel.data('image'));
+                disableButtons(counter, $sel.data('image-id'));
+            }
+
+            if (setIDs == true) {
+                $('[data-image-id]')
+                  .each(function () {
+                      counter++;
+                      $(this)
+                        .attr('data-image-id', counter);
+                  });
+            }
+            $(setClickAttr)
+              .on('click', function () {
+                  updateGallery($(this));
+              });
+        }
+        //});
+
+        // build key actions
+        $(document)
+          .keydown(function (e) {
+              switch (e.which) {
+                  case 37: // left
+                      if ((modalId.data('bs.modal') || {})._isShown && $('#show-previous-image').is(":visible")) {
+                          $('#show-previous-image')
+                            .click();
+                      }
+                      break;
+
+                  case 39: // right
+                      if ((modalId.data('bs.modal') || {})._isShown && $('#show-next-image').is(":visible")) {
+                          $('#show-next-image')
+                            .click();
+                      }
+                      break;
+
+                  default:
+                      return; // exit this handler for other keys
+              }
+              e.preventDefault(); // prevent the default action (scroll / move caret)
+          });
+        var btnAction;
+        function showcontent(e) {
+            btnAction = e;
+            $('#returnContentModal').modal('show');
+            $("#hdnLogID1").val($(e).attr("data-id"));
+            $("#hdnLocalAuthorityCareID1").val($(e).attr("data-careid"));
+            var text = $(e).closest(".consec").find("#log_content").text();
+            var regex = /<br\s*[\/]?>/gi;
+            $("#txtReturnContent").val(text);
+        }
+
+        function CloseContentDailog(responce) {
+            if (responce.status) {
+                $('#returnContentModal').modal('hide');
+                showAlert("success", responce.message);
+                var text = $("#txtReturnContent").val();
+                $(btnAction).closest(".consec").find("#divContent").show();
+                $(btnAction).closest(".consec").find("#log_content").html(text);
+            }
+            else {
+                showAlert("error", responce.message);
+            }
+        }
+
+        function SubmitAutoSaveForm() {
+            if ($('#myModal').hasClass('in')) {
+                $("#frmUpdate").submit();
+            }
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+
+        function SaveForm() {
+            $("#hdnIsAutoSave").val("false");
+            $("#frmUpdate").submit();
+        }
+
+        function SetPrimaryOutComes(e)
+        {
+            $(e).toggleClass("greenbackground");
+            var updatedValue=0;
+            if($(e).hasClass('greenbackground'))
+            {
+                $(e).find('i').removeClass('fa-times');
+                $(e).find('i').addClass('fa-check');
+                updatedValue=1;
+            }
+            else
+            {
+                $(e).find('i').removeClass('fa-checl');
+                $(e).find('i').addClass('fa-times');
+                updatedValue=0;
+            }
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("UpdatePrimaryOutcomes", "DailyLog", new {area= "TeamDashboard" })",
+                data: { LocalAuthorityCareID: '@Model.LocalAuthorityCareID', UpdateTypes: e,UpdatedValue: updatedValue},
+                cache: false,
+                success: function (responce) {
+                    if (responce.status) {
+                        showAlert("success", responce.message);
+                    }
+                    else {
+                        showAlert("error", responce.message);
+                    }
+                }
+            });
+        }
+    </script>
+}

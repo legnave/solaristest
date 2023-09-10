@@ -1,0 +1,1417 @@
+﻿@model Solaris.DAL.RiskAssessmentGet_Result
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var viewType = Convert.ToString(ViewBag.viewType);
+
+}
+
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Risk assessment</h1>
+            <a href="@Url.Action("List", "RiskAssessment", new { @area = "TeamDashboard", LocalAuthorityCareID = Model.LocalCareAuthorityID })" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to List</a>
+            @*<a href="#" class="btn-primary shadownone right"><i class="fa fa-floppy-o"></i> Save</a>*@
+        </div>
+    </div>
+    <div class="inner-content">
+        <div class="container">
+            <div class="row">
+
+
+                <div class="right">
+                    <a href="#" class="btn-primary clear email" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                    <a href="@Url.Action("GeneratePDF", "Print", new {area="", @NewID = Model.ID, LocalAuthorityCareID = Model.LocalCareAuthorityID,type=Convert.ToInt32(enumReportType.RiskAssessment)})" class="btn-primary clear"><i class="fa fa-download"></i> Download</a>
+                    @if (Model.ID>0)
+                    {                        
+                        if (viewType == "view")
+                        {
+                            <a href="#" class="btn-primary print" onclick="print();"><i class="fa fa-print"></i> Print</a>
+                        }
+                    }
+                    <button type="button" class="btn-primary clear save" onclick="SaveForm();">Save</button>
+                    @if ((UserSession.userDetails.IsSuperAdmin || Convert.ToBoolean(ViewBag.IsPublish) == true))
+                    {
+                        <button type="button" class="btn-primary clear publish" onclick="PublishForm();">Publish</button>
+                    }
+                </div>
+
+                <div class="profile-creator float lac-report inner-forms" style="margin-top:10px;">
+                    @*@using (Html.BeginForm("Add", "RiskAssessment", FormMethod.Post, new { @id = "frmRiskAssessment" }))*@
+                    @using (Ajax.BeginForm("Add", "RiskAssessment", new AjaxOptions
+                    {//GetPatients is name of method in PatientController
+                        InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                        OnSuccess = "callback(data);"
+                        //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+                    }, new { @id = "frmRiskAssessment" }))
+                    {
+                        @Html.HiddenFor(c => c.ID)
+                        @Html.HiddenFor(c => c.LocalCareAuthorityID)
+                        @Html.HiddenFor(c => c.IsPublish, new { @id = "hdnIsPublish" })
+                        <input type="hidden" id="hdnIsAutoSave" value="false" />
+                        <div class="col-sm-12 col-xs-12 pull-left" style="padding-left:0px;padding-right:0px;">
+                            @*<div class="form-group">
+                                    <label class="full-width">Client Name : </label>
+                                    <label>Chirag Rathod</label>
+                                </div>*@
+                            <div class="form-group  full-width">
+                                <label>Created by</label>
+                                @Html.TextBoxFor(c => c.FullName, new { @class = "form-control", @readonly= "readonly" })
+                                @Html.ValidationMessageFor(c => c.FullName)
+                            </div>
+                            <div class="form-group">
+                                <label class="full-width">Creation date</label>
+                                @Html.TextBoxFor(c => c.CreatedDate, "{0:d}", new { @class = "form-control", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(c => c.CreatedDate)
+                            </div>
+                            <div class="form-group  full-width">
+                                <label>Name of child</label>
+                                <label class="form-control" disabled>@UserSession.Current.Name</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="full-width">Created by:</label>
+                                @Html.TextBoxFor(c => c.CreatedBy, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(c => c.CreatedBy)
+                            </div>
+
+                            @*<div class="form-group">
+                                    <label class="full-width">Report Due Date</label>
+                                    @Html.TextBoxFor(c => c.ReportDueDate, "{0:d}", new { @class = "form-control required date_picker" })
+                                    @Html.ValidationMessageFor(c => c.ReportDueDate)
+                                </div>*@
+                            <h3>Harm to self</h3>
+                            <label class="full-width" style="float:left;">Physical self injury</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.PhysicalSelfInjury, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.PhysicalSelfInjuryRiskLevel, "Nil", new { @checked = "checked", @id = "PhysicalSelfInjuryRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="PhysicalSelfInjuryRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.PhysicalSelfInjuryRiskLevel, "Minimal", new { @id = "PhysicalSelfInjuryRiskLevelb" })
+                                            <label for="PhysicalSelfInjuryRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.PhysicalSelfInjuryRiskLevel, "Medium", new { @id = "PhysicalSelfInjuryRiskLevelc" })
+                                            <label for="PhysicalSelfInjuryRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.PhysicalSelfInjuryRiskLevel, "Severe", new { @id = "PhysicalSelfInjuryRiskLeveld" })
+                                            <label for="PhysicalSelfInjuryRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Drug abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.DrugAbuse, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.DrugAbuseRiskLevel, "Nil", new { @checked = "checked", @id = "DrugAbuseRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="DrugAbuseRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.DrugAbuseRiskLevel, "Minimal", new { @id = "DrugAbuseRiskLevelb" })
+                                            <label for="DrugAbuseRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.DrugAbuseRiskLevel, "Medium", new { @id = "DrugAbuseRiskLevelc" })
+                                            <label for="DrugAbuseRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.DrugAbuseRiskLevel, "Severe", new { @id = "DrugAbuseRiskLeveld" })
+                                            <label for="DrugAbuseRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Alcohol abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.AlcoholAbuse, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.AlcoholAbuseRiskLevel, "Nil", new { @checked = "checked", @id = "AlcoholAbuseRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="AlcoholAbuseRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.AlcoholAbuseRiskLevel, "Minimal", new { @id = "AlcoholAbuseRiskLevelb" })
+                                            <label for="AlcoholAbuseRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.AlcoholAbuseRiskLevel, "Medium", new { @id = "AlcoholAbuseRiskLevelc" })
+                                            <label for="AlcoholAbuseRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.AlcoholAbuseRiskLevel, "Severe", new { @id = "AlcoholAbuseRiskLeveld" })
+                                            <label for="AlcoholAbuseRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Deliberate starvation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.DeliberateStarvation, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.DeliberateStarvationRiskLevel, "Nil", new { @checked = "checked", @id = "DeliberateStarvationRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="DeliberateStarvationRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.DeliberateStarvationRiskLevel, "Minimal", new { @id = "DeliberateStarvationRiskLevelb" })
+                                            <label for="DeliberateStarvationRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.DeliberateStarvationRiskLevel, "Medium", new { @id = "DeliberateStarvationRiskLevelc" })
+                                            <label for="DeliberateStarvationRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.DeliberateStarvationRiskLevel, "Severe", new { @id = "DeliberateStarvationRiskLeveld" })
+                                            <label for="DeliberateStarvationRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Deliberately missing</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.DeliberatelyMissing, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.DeliberatelyMissingRiskLevel, "Nil", new { @checked = "checked", @id = "DeliberatelyMissingRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="DeliberatelyMissingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.DeliberatelyMissingRiskLevel, "Minimal", new { @id = "DeliberatelyMissingRiskLevelb" })
+                                            <label for="DeliberatelyMissingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.DeliberatelyMissingRiskLevel, "Medium", new { @id = "DeliberatelyMissingRiskLevelc" })
+                                            <label for="DeliberatelyMissingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.DeliberatelyMissingRiskLevel, "Severe", new { @id = "DeliberatelyMissingRiskLeveld" })
+                                            <label for="DeliberatelyMissingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="full-width" style="float:left;margin-top:10px;">Self neglect</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.SelfNeglect, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.SelfNeglectRiskLevel, "Nil", new { @checked = "checked", @id = "SelfNeglectRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="SelfNeglectRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.SelfNeglectRiskLevel, "Minimal", new { @id = "SelfNeglectRiskLevelb" })
+                                            <label for="SelfNeglectRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.SelfNeglectRiskLevel, "Medium", new { @id = "SelfNeglectRiskLevelc" })
+                                            <label for="SelfNeglectRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.SelfNeglectRiskLevel, "Severe", new { @id = "SelfNeglectRiskLeveld" })
+                                            <label for="SelfNeglectRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="full-width" style="float:left;margin-top:10px;">Suicidal ideation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;width:100%;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.SuicidalIdeation, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.SuicidalIdeationRiskLevel, "Nil", new { @checked = "checked", @id = "SuicidalIdeationRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="SuicidalIdeationRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.SuicidalIdeationRiskLevel, "Minimal", new { @id = "SuicidalIdeationRiskLevelb" })
+                                            <label for="SuicidalIdeationRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.SuicidalIdeationRiskLevel, "Medium", new { @id = "SuicidalIdeationRiskLevelc" })
+                                            <label for="SuicidalIdeationRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.SuicidalIdeationRiskLevel, "Severe", new { @id = "SuicidalIdeationRiskLeveld" })
+                                            <label for="SuicidalIdeationRiskLeveld">Severe</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="full-width" style="float:left;margin-top:10px;">Suicidal behaviour</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.SuicidalNBehaviour, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.SuicidalNBehaviourRiskLevel, "Nil", new { @checked = "checked", @id = "SuicidalNBehaviourRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="SuicidalNBehaviourRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.SuicidalNBehaviourRiskLevel, "Minimal", new { @id = "SuicidalNBehaviourRiskLevelb" })
+                                            <label for="SuicidalNBehaviourRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.SuicidalNBehaviourRiskLevel, "Medium", new { @id = "SuicidalNBehaviourRiskLevelc" })
+                                            <label for="SuicidalNBehaviourRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.SuicidalNBehaviourRiskLevel, "Severe", new { @id = "SuicidalNBehaviourRiskLeveld" })
+                                            <label for="SuicidalNBehaviourRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Describe risk of harm to self</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;width:100%;margin-bottom:10px;">
+                                <div class="form-group full-width">
+                                    @Html.TextAreaFor(c => c.DescribeRiskOfHarmToSelf, new { @class = "form-control", rows = "3" })
+                                </div>
+                            </div>
+                            <h3>Risk management - risks to self</h3>
+                            <div class="form-group full-width">
+                                <label class="full-width" style="float:left;">People resources to manage risk</label>
+                                @Html.TextAreaFor(c => c.SelfPeopleResourcesToManageRisk, new { @class = "form-control", rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Measures taken to manage risk</label>
+                                @Html.TextAreaFor(c => c.SelfMeasuresTakenToManageRiskSelf, new { @class = "form-control", rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Time frame to action risk measures</label>
+                                @Html.TextAreaFor(c => c.SelfTimeFrameToActionRiskMeasures, new { @class = "form-control", rows = "3" })
+                                <div class="note-error float">
+                                    <strong>Staff guide:</strong>
+                                    This section describes the preventative actions or options to completely remove the risks to the child.  what support will the child receive to manage the risks? Where will the support come from? Add a time frame for the chosen course of action. How long will the situation be monitored
+                                </div>
+                            </div>
+                            <h3>Risk of harm/exploitation from others</h3>
+                            <label class="full-width" style="float:left;">Physical injury</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.OthersPhysicalInjury, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersPhysicalInjuryRiskLevel, "Nil", new { @checked = "checked", @id = "OthersPhysicalInjuryRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersPhysicalInjuryRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersPhysicalInjuryRiskLevel, "Minimal", new { @id = "OthersPhysicalInjuryRiskLevelb" })
+                                            <label for="OthersPhysicalInjuryRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersPhysicalInjuryRiskLevel, "Medium", new { @id = "OthersPhysicalInjuryRiskLevelc" })
+                                            <label for="OthersPhysicalInjuryRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersPhysicalInjuryRiskLevel, "Severe", new { @id = "OthersPhysicalInjuryRiskLeveld" })
+                                            <label for="OthersPhysicalInjuryRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Drug abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.OthersDrugAbuseOther, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersDrugAbuseOtherRiskLevel, "Nil", new { @checked = "checked", @id = "OthersDrugAbuseOtherRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersDrugAbuseOtherRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersDrugAbuseOtherRiskLevel, "Minimal", new { @id = "OthersDrugAbuseOtherRiskLevelb" })
+                                            <label for="OthersDrugAbuseOtherRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersDrugAbuseOtherRiskLevel, "Medium", new { @id = "OthersDrugAbuseOtherRiskLevelc" })
+                                            <label for="OthersDrugAbuseOtherRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersDrugAbuseOtherRiskLevel, "Severe", new { @id = "OthersDrugAbuseOtherRiskLeveld" })
+                                            <label for="OthersDrugAbuseOtherRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Alcohol abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OthersAlcoholbuseOther, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersAlcoholbuseOtherRiskLevel, "Nil", new { @checked = "checked", @id = "OthersAlcoholbuseOtherRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersAlcoholbuseOtherRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersAlcoholbuseOtherRiskLevel, "Minimal", new { @id = "OthersAlcoholbuseOtherRiskLevelb" })
+                                            <label for="OthersAlcoholbuseOtherRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersAlcoholbuseOtherRiskLevel, "Medium", new { @id = "OthersAlcoholbuseOtherRiskLevelc" })
+                                            <label for="OthersAlcoholbuseOtherRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersAlcoholbuseOtherRiskLevel, "Severe", new { @id = "OthersAlcoholbuseOtherRiskLeveld" })
+                                            <label for="OthersAlcoholbuseOtherRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Sexual exploitation/assault</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OthersSexualExploitation, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersSexualExploitationRiskLevel, "Nil", new { @checked = "checked", @id = "OthersSexualExploitationRiskLevela" })
+
+                                            <label for="OthersSexualExploitationRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersSexualExploitationRiskLevel, "Minimal", new { @id = "OthersSexualExploitationRiskLevelb" })
+                                            <label for="OthersSexualExploitationRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersSexualExploitationRiskLevel, "Medium", new { @id = "OthersSexualExploitationRiskLevelc" })
+                                            <label for="OthersSexualExploitationRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersSexualExploitationRiskLevel, "Severe", new { @id = "OthersSexualExploitationRiskLeveld" })
+                                            <label for="OthersSexualExploitationRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Criminalising</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OthersCriminalising, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersCriminalisingRiskLevel, "Nil", new { @checked = "checked", @id = "OthersCriminalisingRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersCriminalisingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersCriminalisingRiskLevel, "Minimal", new { @id = "OthersCriminalisingRiskLevelb" })
+                                            <label for="OthersCriminalisingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersCriminalisingRiskLevel, "Medium", new { @id = "OthersCriminalisingRiskLevelc" })
+                                            <label for="OthersCriminalisingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersCriminalisingRiskLevel, "Severe", new { @id = "OthersCriminalisingRiskLeveld" })
+                                            <label for="OthersCriminalisingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Religious/political radicalisation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OthersReligious, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersReligiousRiskLevel, "Nil", new { @checked = "checked", @id = "OthersReligiousRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersReligiousRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersReligiousRiskLevel, "Minimal", new { @id = "OthersReligiousRiskLevelb" })
+                                            <label for="OthersReligiousRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersReligiousRiskLevel, "Medium", new { @id = "OthersReligiousRiskLevelc" })
+                                            <label for="OthersReligiousRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersReligiousRiskLevel, "Severe", new { @id = "OthersReligiousRiskLeveld" })
+                                            <label for="OthersReligiousRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Gang grooming/affiliation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.OthersGangGrooming, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersGangGroomingRiskLevel, "Nil", new { @checked = "checked", @id = "OthersGangGroomingRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersGangGroomingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersGangGroomingRiskLevel, "Minimal", new { @id = "OthersGangGroomingRiskLevelb" })
+                                            <label for="OthersGangGroomingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersGangGroomingRiskLevel, "Medium", new { @id = "OthersGangGroomingRiskLevelc" })
+                                            <label for="OthersGangGroomingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersGangGroomingRiskLevel, "Severe", new { @id = "OthersGangGroomingRiskLeveld" })
+                                            <label for="OthersGangGroomingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Stalking (relationships)</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OthersStalking, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OthersStalkingRiskLevel, "Nil", new { @checked = "checked", @id = "OthersStalkingRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OthersStalkingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OthersStalkingRiskLevel, "Minimal", new { @id = "OthersStalkingRiskLevelb" })
+                                            <label for="OthersStalkingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OthersStalkingRiskLevel, "Medium", new { @id = "OthersStalkingRiskLevelc" })
+                                            <label for="OthersStalkingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OthersStalkingRiskLevel, "Severe", new { @id = "OthersStalkingRiskLeveld" })
+                                            <label for="OthersStalkingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Cyber bullying/identity theft</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OtherCyberBullying, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OtherCyberBullyingRiskLevel, "Nil", new { @checked = "checked", @id = "OtherCyberBullyingRiskLevela" })
+
+                                            <label for="OtherCyberBullyingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OtherCyberBullyingRiskLevel, "Minimal", new { @id = "OtherCyberBullyingRiskLevelb" })
+                                            <label for="OtherCyberBullyingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OtherCyberBullyingRiskLevel, "Medium", new { @id = "OtherCyberBullyingRiskLevelc" })
+                                            <label for="OtherCyberBullyingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OtherCyberBullyingRiskLevel, "Severe", new { @id = "OtherCyberBullyingRiskLeveld" })
+                                            <label for="OtherCyberBullyingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Financial abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.OtherFinancialAbuse, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OtherFinancialAbuseRiskLevel, "Nil", new { @checked = "checked", @id = "OtherFinancialAbuseRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OtherFinancialAbuseRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OtherFinancialAbuseRiskLevel, "Minimal", new { @id = "OtherFinancialAbuseRiskLevelb" })
+                                            <label for="OtherFinancialAbuseRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OtherFinancialAbuseRiskLevel, "Medium", new { @id = "OtherFinancialAbuseRiskLevelc" })
+                                            <label for="OtherFinancialAbuseRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OtherFinancialAbuseRiskLevel, "Severe", new { @id = "OtherFinancialAbuseRiskLeveld" })
+                                            <label for="OtherFinancialAbuseRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Psychological/emotional abuse - bullying</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.OtherPsychological, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.OtherPsychologicalRiskLevel, "Nil", new { @checked = "checked", @id = "OtherPsychologicalRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="OtherPsychologicalRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.OtherPsychologicalRiskLevel, "Minimal", new { @id = "OtherPsychologicalRiskLevelb" })
+                                            <label for="OtherPsychologicalRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.OtherPsychologicalRiskLevel, "Medium", new { @id = "OtherPsychologicalRiskLevelc" })
+                                            <label for="OtherPsychologicalRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.OtherPsychologicalRiskLevel, "Severe", new { @id = "OtherPsychologicalRiskLeveld" })
+                                            <label for="OtherPsychologicalRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Describe risks of harm /expoiltation by others</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;width:100%;margin-bottom:10px;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.DescribeRisksOfHarmYP, new { @class = "form-control", rows = "3" })
+                                </div>
+                            </div>
+
+                            <h3>Risk management - risks to young person by others </h3>
+                            <div class="form-group full-width">
+                                <label class="full-width" style="float:left;">People resources to manage risk</label>
+                                @Html.TextAreaFor(c => c.YPPeopleResourcesToManageRisk, new { @class = "form-control", rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Measures taken to manage risk</label>
+                                @Html.TextAreaFor(c => c.YPMeasuresTakenToManageRisk, new { @class = "form-control", rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Time frame to action risk measures</label>
+                                @Html.TextAreaFor(c => c.YPTimeFrameToActionRisk, new { @class = "form-control", rows = "3" })
+                                <div class="note-error float">
+                                    <strong></strong>
+                                    This section describes the preventative actions or options to completely remove the risks to the child.  what support will the child receive to manage the risks? Where will the support come from? Add a time frame for the chosen course of action. How long will the situation be monitored
+                                </div>
+                            </div>
+                            <h3>Risk of harm/exploitation to others</h3>
+                            <label class="full-width" style="float:left;">Physical injury</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskPhysicalHarm, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskPhysicalHarmRiskLevel, "Nil", new { @checked = "checked", @id = "RiskPhysicalHarmRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskPhysicalHarmRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskPhysicalHarmRiskLevel, "Minimal", new { @id = "RiskPhysicalHarmRiskLevelb" })
+                                            <label for="RiskPhysicalHarmRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskPhysicalHarmRiskLevel, "Medium", new { @id = "RiskPhysicalHarmRiskLevelc" })
+                                            <label for="RiskPhysicalHarmRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskPhysicalHarmRiskLevel, "Severe", new { @id = "RiskPhysicalHarmRiskLeveld" })
+                                            <label for="RiskPhysicalHarmRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Drug abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskGrugAbuse, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskGrugAbuseRiskLevel, "Nil", new { @checked = "checked", @id = "RiskGrugAbuseRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskGrugAbuseRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskGrugAbuseRiskLevel, "Minimal", new { @id = "RiskGrugAbuseRiskLevelb" })
+                                            <label for="RiskGrugAbuseRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskGrugAbuseRiskLevel, "Medium", new { @id = "RiskGrugAbuseRiskLevelc" })
+                                            <label for="RiskGrugAbuseRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskGrugAbuseRiskLevel, "Severe", new { @id = "RiskGrugAbuseRiskLeveld" })
+                                            <label for="RiskGrugAbuseRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Alcohol abuse</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskAlcoholAbuse, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskAlcoholAbuseRiskLevel, "Nil", new { @checked = "checked", @id = "RiskAlcoholAbuseRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskAlcoholAbuseRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskAlcoholAbuseRiskLevel, "Minimal", new { @id = "RiskAlcoholAbuseRiskLevelb" })
+                                            <label for="RiskAlcoholAbuseRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskAlcoholAbuseRiskLevel, "Medium", new { @id = "RiskAlcoholAbuseRiskLevelc" })
+                                            <label for="RiskAlcoholAbuseRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskAlcoholAbuseRiskLevel, "Severe", new { @id = "RiskAlcoholAbuseRiskLeveld" })
+                                            <label for="RiskAlcoholAbuseRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Cyber bullying/identity theft</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskCyberBullying, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskCyberBullyingRiskLevel, "Nil", new { @checked = "checked", @id = "RiskCyberBullyingRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskCyberBullyingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskCyberBullyingRiskLevel, "Minimal", new { @id = "RiskCyberBullyingRiskLevelb" })
+                                            <label for="RiskCyberBullyingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskCyberBullyingRiskLevel, "Medium", new { @id = "RiskCyberBullyingRiskLevelc" })
+                                            <label for="RiskCyberBullyingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskCyberBullyingRiskLevel, "Severe", new { @id = "RiskCyberBullyingRiskLeveld" })
+                                            <label for="RiskCyberBullyingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Criminalising</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskCriminalising, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskCriminalisingRiskLevel, "Nil", new { @checked = "checked", @id = "RiskCriminalisingRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskCriminalisingRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskCriminalisingRiskLevel, "Minimal", new { @id = "RiskCriminalisingRiskLevelb" })
+                                            <label for="RiskCriminalisingRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskCriminalisingRiskLevel, "Medium", new { @id = "RiskCriminalisingRiskLevelc" })
+                                            <label for="RiskCriminalisingRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskCriminalisingRiskLevel, "Severe", new { @id = "RiskCriminalisingRiskLeveld" })
+                                            <label for="RiskCriminalisingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Religious/political radicalisation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskReligious, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Nil", new { @checked = "checked", @id = "RiskReligiousRiskLevelaa" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskReligiousRiskLevelaa">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Minimal", new { @id = "RiskReligiousRiskLevelbb" })
+                                            <label for="RiskReligiousRiskLevelbb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Medium", new { @id = "RiskReligiousRiskLevelcc" })
+                                            <label for="RiskReligiousRiskLevelcc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Severe", new { @id = "RiskReligiousRiskLeveldd" })
+                                            <label for="RiskReligiousRiskLeveldd">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Gang grooming/affiliation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskGangGrooming, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskGangGroomingRiskLevel, "Nil", new { @checked = "checked", @id = "RiskGangGroomingRiskLeveldca" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskGangGroomingRiskLeveldca">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskGangGroomingRiskLevel, "Minimal", new { @id = "RiskGangGroomingRiskLeveldcb" })
+                                            <label for="RiskGangGroomingRiskLeveldcb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskGangGroomingRiskLevel, "Medium", new { @id = "RiskGangGroomingRiskLeveldc" })
+                                            <label for="RiskGangGroomingRiskLeveldc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskGangGroomingRiskLevel, "Severe", new { @id = "RiskGangGroomingRiskLeveld" })
+                                            <label for="RiskGangGroomingRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Sexual exploitation/assault</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.RiskSexualExploitation, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskSexualExploitationRiskLevel, "Nil", new { @checked = "checked", @id = "RiskSexualExploitationRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskSexualExploitationRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskSexualExploitationRiskLevel, "Minimal", new { @id = "RiskSexualExploitationRiskLevelb" })
+                                            <label for="RiskSexualExploitationRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskSexualExploitationRiskLevel, "Medium", new { @id = "RiskSexualExploitationRiskLevelc" })
+                                            <label for="RiskSexualExploitationRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskSexualExploitationRiskLevel, "Severe", new { @id = "RiskSexualExploitationRiskLeveld" })
+                                            <label for="RiskSexualExploitationRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Financial exploitation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskFinancialExploitation, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskFinancialExploitationRiskLevel, "Nil", new { @checked = "checked", @id = "RiskFinancialExploitationRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskFinancialExploitationRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskFinancialExploitationRiskLevel, "Minimal", new { @id = "RiskFinancialExploitationRiskLevelb" })
+                                            <label for="RiskFinancialExploitationRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskFinancialExploitationRiskLevel, "Medium", new { @id = "RiskFinancialExploitationRiskLevelc" })
+                                            <label for="RiskFinancialExploitationRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskFinancialExploitationRiskLevel, "Severe", new { @id = "RiskFinancialExploitationRiskLeveld" })
+                                            <label for="RiskFinancialExploitationRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Arson/property damage</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskPropertyDamage, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskPropertyDamageRiskLevel, "Nil", new { @checked = "checked", @id = "RiskPropertyDamageRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskPropertyDamageRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskPropertyDamageRiskLevel, "Minimal", new { @id = "RiskPropertyDamageRiskLevelb" })
+                                            <label for="RiskPropertyDamageRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskPropertyDamageRiskLevel, "Medium", new { @id = "RiskPropertyDamageRiskLevelc" })
+                                            <label for="RiskPropertyDamageRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskPropertyDamageRiskLevel, "Severe", new { @id = "RiskPropertyDamageRiskLeveld" })
+                                            <label for="RiskPropertyDamageRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Religious/political radicalisation</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+                                    @Html.TextAreaFor(c => c.RiskReligious, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Nil", new { @checked = "checked", @id = "RiskReligiousRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskReligiousRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Minimal", new { @id = "RiskReligiousRiskLevelb" })
+                                            <label for="RiskReligiousRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Medium", new { @id = "RiskReligiousRiskLevelc" })
+                                            <label for="RiskReligiousRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskReligiousRiskLevel, "Severe", new { @id = "RiskReligiousRiskLeveld" })
+                                            <label for="RiskReligiousRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Theft</label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;">
+                                <div class="form-group left">
+
+                                    @Html.TextAreaFor(c => c.RiskTheft, new { @class = "form-control", placeholder = "Explain risk", rows = "3" })
+                                </div>
+                                <div class="form-group right">
+                                    <div class="funkyradio radio-box lbl">
+                                        <h6>Level of risk</h6>
+                                        <div class="funkyradio-default">
+                                            @Html.RadioButtonFor(c => c.RiskTheftRiskLevel, "Nil", new { @checked = "checked", @id = "RiskTheftRiskLevela" })
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="RiskTheftRiskLevela">Nil</label>
+                                        </div>
+                                        <div class="funkyradio-primary">
+                                            @Html.RadioButtonFor(c => c.RiskTheftRiskLevel, "Minimal", new { @id = "RiskTheftRiskLevelb" })
+                                            <label for="RiskTheftRiskLevelb">Minimal</label>
+                                        </div>
+                                        <div class="funkyradio-warning">
+                                            @Html.RadioButtonFor(c => c.RiskTheftRiskLevel, "Medium", new { @id = "RiskTheftRiskLevelc" })
+                                            <label for="RiskTheftRiskLevelc">Medium</label>
+                                        </div>
+                                        <div class="funkyradio-danger">
+                                            @Html.RadioButtonFor(c => c.RiskTheftRiskLevel, "Severe", new { @id = "RiskTheftRiskLeveld" })
+                                            <label for="RiskTheftRiskLeveld">Severe</label>
+                                        </div>
+                                        <div class="note-error float">
+                                            <strong>Staff guide:</strong>
+                                            Click on the colour coded boxes to choose the level of risk that best fits this sort of risk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="full-width" style="float:left;margin-top:10px;">Describe risks of harm /exploitation to others </label>
+                            <div style="float:left;padding:10px;border:1px solid #327e83;margin-bottom:10px;width:100%;">
+                                <div class="form-group full-width">
+                                    <textarea class="form-control" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <h3>Risk management - Risks from young person to others</h3>
+                            <div class="form-group full-width">
+                                <label class="full-width" style="float:left;">People resources to manage risk</label>
+                                @Html.TextAreaFor(c => c.YOPeopleResourcesToManageRisk, new { @class = "form-control", rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Measures taken to manage risk</label>
+                                @Html.TextAreaFor(c => c.YOMeasuresTakenToRisk, new { @class = "form-control", rows = "3" })
+
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Time frame to action risk measures</label>
+                                @Html.TextAreaFor(c => c.YOTimeToAction, new { @class = "form-control", rows = "3" })
+                                <div class="note-error float">
+                                    <strong>Staff guide:</strong>
+                                    This section describes the preventative actions or options to completely remove the risks to others by the young person.  what support will be available eradicate the risks? Where will the support come from? Add a time frame for the chosen course of action. How long will the situation be monitored
+                                </div>
+                            </div>
+
+                        </div>
+                        <button type="button" class="btn-primary clear save" style="display:inline-block"  onclick="SaveForm();">Save</button>
+
+                        if ((UserSession.userDetails.IsSuperAdmin || Convert.ToBoolean(ViewBag.IsPublish) == true))
+                        {
+                            <button type="button" class="btn-primary clear publish" onclick="PublishForm();" style="display:inline-block">Publish</button>
+                        }
+                    }
+                    @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "RiskAssessment", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="ID" type="hidden" value="@Model.ID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.LocalCareAuthorityID" />
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                <input name="ToEmail" type="text" class="form-control required" />
+                                @Html.ValidationMessage("ToEmail")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+
+
+
+
+    <style type="text/css">
+        .funkyradio.radio-box.lbl {
+            margin: 0px;
+            height: 115px;
+        }
+
+            .funkyradio.radio-box.lbl.view {
+                height: auto;
+                margin-top: 10px;
+            }
+
+            .funkyradio.radio-box.lbl label {
+                padding: 0 12px 0 0px;
+                height: 36px;
+                width: auto;
+                font-size: 14px;
+                margin-top: 10px !important;
+            }
+
+            .funkyradio.radio-box.lbl h6 {
+                font-weight: 600;
+                font-size: 14px;
+            }
+
+            .funkyradio.radio-box.lbl.view h6 {
+                font-weight: 500;
+            }
+
+        .risk-assessment p.form-control {
+            min-height: 46px;
+        }
+
+        .funkyradio-primary input[type="radio"]:checked ~ label::before, .funkyradio-primary input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-primary label::before {
+            color: #fff;
+            background-color: #337ab7;
+        }
+
+        .funkyradio-warning input[type="radio"]:checked ~ label::before, .funkyradio-warning input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-warning label::before {
+            color: #fff;
+            background-color: #f0ad4e;
+        }
+
+        .funkyradio-danger input[type="radio"]:checked ~ label::before, .funkyradio-danger input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-danger label::before {
+            color: #fff;
+            background-color: #d9534f;
+        }
+
+        #frmCommentDetails .form-group {
+            width: 100% !important;
+        }
+    </style>
+}
+
+@section Scripts{
+
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        var commentType = "RiskAssessZment";
+        var reportLink = window.location.href;
+        var reportContent = $("#spnReportContent").text();
+        var viewType='@viewType'
+        $(document).ready(function () {
+            $(".date_picker").datetimepicker({ format: dateFormat, timepicker: false });
+            if('@UserSession.userDetails.IsSuperAdmin'.toLowerCase=='false')
+            {
+                if ('@Model.IsPublish'.toLowerCase() == 'true') {
+                    IsViewMode=true;
+                    $("#frmRiskAssessment input,#frmRiskAssessment textarea").prop('disabled', true);
+                }
+            }
+            if(viewType=="view")
+            {
+                IsViewMode=true;
+                $("#frmRiskAssessment input,#frmRiskAssessment select,#frmRiskAssessment textarea").prop("disabled",true);
+                $('#frmRiskAssessment textarea').replaceWith(function () {
+                    return '<label class="lable-inline" style="min-height:75px;" disabled>' + $(this).val() + '</p>';
+                });
+                $(".save").hide();
+                $(".publish").hide();
+                $(".email").show();
+                $(".print").show();
+            }
+            else
+            {
+                $("#frmCommentDetails").hide();
+            }
+            //$(".date_picker").datetimepicker("setDate", new Date());
+            SaveDataWithInterval();
+        });
+        function PublishForm() {
+            if ($("#frmRiskAssessment").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#hdnIsAutoSave").val("false");
+                $("#frmRiskAssessment").submit();
+            }
+        }
+
+        function SaveForm() {
+            if ($("#frmRiskAssessment").valid()) {
+                $("#hdnIsAutoSave").val("false");
+                $("#frmRiskAssessment").submit();
+            }
+        }
+
+        function Delete() {
+            if (confirm("Are you sure you want to delete this report?")) {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Delete", "RiskAssessment", new {area= "TeamDashboard" })",
+                    data: { ID: @Model.ID },
+                    cache: false,
+                    success: function (responce) {
+                        if (responce > 0)
+                            window.location.reload();
+                    }
+                });
+            }
+        }
+
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "RiskAssessment", new {area= "TeamDashboard", LocalAuthorityCareID = Model.LocalCareAuthorityID, viewType="print",ID=Model.ID}))', '_blank');
+            win.focus();
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+        }
+
+        function callback(data)
+        {
+            if (data.status==true) {
+                if ($("#hdnIsAutoSave").val() == "false") {
+                    if(IsAutoLogout===false)
+                    {
+                        window.location.href='@Url.Action("List", "RiskAssessment", new { area= "TeamDashboard", LocalAuthorityCareID = Model.LocalCareAuthorityID })'
+                    }
+                    IsAutoLogout=false;
+                    //showAlert("success", data.message);
+                }
+                else
+                {
+                    $("#ID").val(data.id);
+                }
+            }
+            else {
+                showAlert("error", data.message);
+            }
+        }
+
+        function SubmitAutoSaveForm() {
+            if(IsViewMode==false)
+            {
+                $("#frmRiskAssessment").submit();
+            }
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+    </script>
+}

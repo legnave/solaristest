@@ -1,0 +1,220 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.CareSupportPlanAddModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>Care/Support Plan</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Name Of Child</b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Placement Date</b></td>
+                <td>@Model.CareSupportPlanDetails.PlacementDate.ToString("d")</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Date</b></td>
+                <td>@Model.CareSupportPlanDetails.PlanDate.ToString("d")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Plan Created By</b></td>
+                <td>@Model.CareSupportPlanDetails.PlanCreatedBy</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Date of next care/support plan review</b></td>
+                <td>@Html.Raw(Model.CareSupportPlanDetails.NextDateOfReview.HasValue ? Model.CareSupportPlanDetails.NextDateOfReview.Value.ToString("d") : "")</td>
+            </tr>
+            @*<tr style="padding:10px;">
+                <td style="padding:10px;"><b>Is Default Report</b></td>
+                <td>@Model.CareSupportPlanDetails.IsDefault</td>
+            </tr>*@
+            <tr style="padding:10px;">
+                <td style="padding:10px;"><b>Is Default Report</b></td>
+                <td>@Model.CareSupportPlanDetails.IsDefault</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px;"><b>What type of placement is this?</b></td>
+                <td>
+                    @Html.Raw(Model.CareSupportPlanDetails.IsInitital2 ? "Emergency Placement, " : "")
+                    @Html.Raw(Model.CareSupportPlanDetails.IsUpdated2 ? "Planned" : "")
+                </td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px;"><b>What care/support plan in this?</b></td>
+                <td>
+                    @Html.Raw(Model.CareSupportPlanDetails.IsInitital1 ? "Initial, " : "")
+                    @Html.Raw(Model.CareSupportPlanDetails.IsUpdated1 ? "Updated" : "")
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Placement Overview</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.CareSupportPlanDetails.PlacementOverview).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+@{
+            for (int i = 0; i < Model.lstTargetDetails.Count; i++)
+            {
+        <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+            <table style="width:100%;">
+                <tbody style="font-size:25px;">
+                    <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                        <th style="font-size:30px;padding:10px;" colspan="4"><b>@Model.lstTargetDetails[i].Name</b> </th>
+                    </tr>
+                    <tr style="text-align:left;">
+                        <td style="padding:10px;" colspan="4">
+                            <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                @Html.Raw(Html.Encode(Model.lstTargetDetails[i].Description).Replace("\n", "<br />"))
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px;width:400px">Score out of 10 at start of placement</td>
+                        <td style="padding-left:10px">
+                            @Html.Raw(Model.lstTargetDetails[i].ScoreAtPlacement)
+                        </td>
+                        <td style="padding:10px;width:400px">Target score for next 3 months</td>
+                        <td style="padding-left:10px">
+                            @Html.Raw(Model.lstTargetDetails[i].ThreeMonthTarget)
+                        </td>
+                    </tr>
+                    <tr></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+}
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="4"><b>Health registration / examination</b> </th>
+            </tr>
+            <tr style="text-align:left;border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Appointment Date
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Appointment Type
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Status
+                </td>
+            </tr>
+            @for (int i = 0; i < Model.lstHealthRegistration.Count(); i++)
+            {
+                <tr>
+                    <td style="padding:10px;">
+
+                        @Html.Raw(Model.lstHealthRegistration[i].AppointmentDate.HasValue ? Model.lstHealthRegistration[i].AppointmentDate.Value.ToString("d") : "")
+                    </td>
+                    <td style="padding:10px;">
+                        @Html.Raw(Model.lstAppointmentType.Where(c => c.Value == Model.lstHealthRegistration[i].AppointmentType).FirstOrDefault().Name)
+                    </td>
+                    <td style="padding:10px;">
+                        @Html.Raw(Model.lstAppintmentStatus.Where(c => c.Value == Model.lstHealthRegistration[i].Status).FirstOrDefault().Name)
+                    </td>
+                </tr>
+            }
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="4"><b>Education/training enrolment</b> </th>
+            </tr>
+            <tr style="text-align:left;border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Appointment Date
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Course for enrolment & name of college/school
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Status
+                </td>
+            </tr>
+            @{
+                for (int i = 0; i < Model.lstEducationEntrollment.Count(); i++)
+                {
+                    <tr>
+                        <td style="padding:10px;">
+                            @Html.Raw(Model.lstEducationEntrollment[i].AppointmentDate.HasValue ? Model.lstEducationEntrollment[i].AppointmentDate.Value.ToString("d") : "")
+                        </td>
+                        <td style="padding:10px;">
+                            @Model.lstEducationEntrollment[i].CourseForEntrollment
+                        </td>
+                        <td style="padding:10px;">
+                            @Html.Raw(Model.lstAppintmentStatus.Where(c => c.Value == Model.lstEducationEntrollment[i].Status).FirstOrDefault().Name)
+                        </td>
+                    </tr>
+                }
+            }
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Placement Overview</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.CareSupportPlanDetails.PlacementOverview).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>What are the identified barriers to the child/YP's self-care and personal development?</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.CareSupportPlanDetails.IndentifiedBarriers).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>What measures are planned to mitigate or overcome these barriers?</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.CareSupportPlanDetails.OvercomeBarriers).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,104 @@
+﻿
+@model Solaris.Modal.Models.UnitDetailsDataModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Unit list</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-4">Name</th>
+                                        <th class="col-sm-2">Postcode</th>
+                                        <th class="col-sm-2">Bedrooms</th>
+                                        <th class="col-sm-2">Vacant rooms</th>
+                                        <th class="col-sm-2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.lstUnitDetails.Count() > 0)
+                                        {
+                                            foreach (var data in Model.lstUnitDetails)
+                                            {
+                                                <tr>
+                                                    <td>@data.Name</td>
+                                                    <td>@data.Postcode</td>
+                                                    <td>@data.NumberOfBedrooms</td>
+                                                    <td>@data.NumberOfVacantRooms</td>
+                                                    <td>
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 21 && c.IsEdit == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("Add", "UnitDetails", new {@area="Administration", @ID = data.NewID, viewType = "edit" })">Edit</a> | 
+                                                            </text>
+                                                        }
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 21 && c.IsView == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("Add", "UnitDetails", new { @area="Administration",@ID = data.NewID, viewType = "view" })">View</a> |
+                                                            </text>
+                                                        }
+
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 21 && c.IsDelete == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="javascript:void(0)" onclick="Delete('@data.ID');">Delete</a>
+                                                            </text>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">No data found</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script type="text/javascript">
+    function Delete(ID) {
+        if (confirm("Are you sure you want to delete this report?")) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Delete", "UnitDetails", new {area= "Administration" })",
+                data: { ID: ID },
+                cache: false,
+                success: function (responce) {
+                    if (responce > 0)
+                        window.location.reload();
+                    else if (responce == -401) {
+                        showAlert('error', '@Resources.Resources.UnitAssignedToChild')
+                    }
+                }
+            });
+        }
+    }
+</script>

@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{28A77FB5-1561-473B-A234-EB5AD2D209D0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Solaris.DAL</RootNamespace>
+    <AssemblyName>Solaris.DAL</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\Solaris.Web\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccidentReportDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccidentReportDetailsLatestPublishedGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActiveChildDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityEmailLogWithPagination_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityLogWithPagination_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Answer.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AnswerGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AnswerRequired.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AnswerRequiredGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AppointmentAttandanceDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AppointmentsGetForAlerts_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AppointmentsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AssessmentUser.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AssessmentUserGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AuthenticateUser_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BehaviourStatisticsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CareSupportPlanEducationEntrollmentGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CareSupportPlanGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CareSupportPlanHealthRegistrationGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CareSupportPlanTargetDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommandCenterBulkReportDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommandCenterReportDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailyLogsGetRelaventToWeeklyReport_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailyLogsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailyLogsMonthWiseGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmailTemplatesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExtendedClass.cs" />
+    <Compile Include="GetMonthlyAttendanceProgressionDetails_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMonthlyProgressionDetails_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMonthlyReportNewAttendanceDetails_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetWeeklyAttendanceDetails_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IncidentReportDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IncidentReportDetailsLatestPublishedGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KeyworkActivityCountByLocalAuthorityCare_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KeyworkActivityDiscussionInKeyworkActivityPlannerGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KeyworkActivityInKeyworkActivityPlannerGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KeyworkActivityPlannerGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KeyworkActivityPlannerSessionReviewGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LacNotesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LacReportMissingChildDatesDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LacReportsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareDocumentDetailsGetWithCount_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareDocumentDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareFamilyContactsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareHealthContactsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareImagesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareListGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="localAuthorityCareListReportCountGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityCareProfessionalsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocalAuthorityInUsersGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocationDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MailServerDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellanousDetailsFamilyContactsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellanousDetailsFriendsContactsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellanousDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellanousDetailsImagesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellanousDetailsLocalAreaGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingAbsentLogGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingChildResourcesFamilyContactsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingChildResourcesFriendsContactsGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingChildResourcesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingChildResourcesImageDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingChildResourcesLocalAreaGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MissingChildResourcesLocationsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MonthlyReportsNewAttandanceDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MonthlyReportsNewGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MothlyReportDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PEPReportDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PEPReportImagesGET_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProgressionTargetsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProgressionTargetsTypesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QuestionCategory.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QuestionCategoryGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QuestionType.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QuestionTypeGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RiskAssessmentDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RiskAssessmentDetailsInRiskInOutAccomondationGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RiskAssessmentGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SafetyPlanGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SettingDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SolarisDataModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SolarisDataModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SolarisDataModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SolarisDataModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SolarisDataModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="StaffDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SubAnswer.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SubAnswerGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UnitDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UnitDetailsImagesGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UpdatedSupportPlanDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UpdatedSupportPlanTargetDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserAnswer.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserAnswerGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserDetailsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserDetailsWithPermissionGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WeeklyReportGetWithFilter_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WeeklyReportsGetByMonthYear_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WeeklyReportsGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WeeklyReportsLatestCreatedGet_Result.cs">
+      <DependentUpon>SolarisDataModel.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="SolarisDataModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SolarisDataModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="SolarisDataModel.edmx.diagram">
+      <DependentUpon>SolarisDataModel.edmx</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SolarisDataModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SolarisDataModel.edmx</DependentUpon>
+      <LastGenOutput>SolarisDataModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="SolarisDataModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SolarisDataModel.edmx</DependentUpon>
+      <LastGenOutput>SolarisDataModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

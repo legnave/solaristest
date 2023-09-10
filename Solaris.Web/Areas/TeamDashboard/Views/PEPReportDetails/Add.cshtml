@@ -1,0 +1,358 @@
+﻿@model Solaris.Modal.Models.PEPReportAddModel
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<section>
+    <div class="main-banner">
+        <div class="container ">
+            <h1>PEP report creator<br></h1>
+            <div class="right">
+                <a href="@Url.Action("List", "PEPReportDetails", new { area="TeamDashboard", @LocalAuthorityCareID = Model.pepReportDetails.LocalAuthorityCareID })" class="btn-primary"><i class="fa fa-reply"></i> Return to List</a>
+            </div>
+        </div>
+    </div>
+    <div class="myraw inner-content" style="padding-top:0px;">
+        <div class="container weekly-report">
+            <div class="right">
+                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                <a href="@Url.Action("GeneratePDF", "Print", new {area="", @ID = Model.pepReportDetails.NewID, LocalAuthorityCareID = Model.pepReportDetails.LocalAuthorityCareID,type=Convert.ToInt32(enumReportType.PEPReport)})" class="btn-primary clear"><i class="fa fa-download"></i> Download</a>
+                @if (Model.pepReportDetails.ID > 0)
+                {
+
+                    if (Model.type == "view")
+                    {
+                        <a href="#" class="btn-primary shadownone" onclick="print();"><i class="fa fa-print"></i> Print</a>
+                    }
+                }
+                @if (Model.type != "view")
+                {
+                    <button type="button" class="btn-primary clear" onclick="SubmitForm();">Save</button>
+                }
+                @if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish) && Model.type != "view")
+                {
+                    <button type="button" class="btn-primary clear" onclick="PublishForm();">Publish</button>
+                }
+            </div>
+            <div class="inner-forms float" style="margin-top:10px;">
+                @*@using (Html.BeginForm("Add", "PEPReportDetails", FormMethod.Post, new { @id = "frmPepReports" }))*@
+                @using (Ajax.BeginForm("Add", "PEPReportDetails", new AjaxOptions
+                {//GetPatients is name of method in PatientController
+                    InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                    OnSuccess = "callback(data);"
+                    //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+                }, new { @id = "frmPepReports" }))
+                {
+                    @Html.HiddenFor(c => c.pepReportDetails.ID)
+                    @Html.HiddenFor(c => c.LocalAuthorityCareID)
+                    @Html.HiddenFor(c => c.pepReportDetails.LocalAuthorityCareID)
+                    @Html.HiddenFor(c => c.pepReportDetails.FileName, new { @id = "hdnFileName" })
+                    @Html.HiddenFor(c => c.pepReportDetails.OriginalFileName, new { @id = "hdnOriginalFileName" })
+                    @Html.HiddenFor(c => c.pepReportDetails.IsPublish, new { id = "hdnIsPublish" })
+                    <input type="hidden" id="hdnIsAutoSave" value="false" />
+                    <div class="">
+                        @*<span class="seprator float"></span>*@
+                        <div class="col-sm-12 col-xs-12 left">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>Created by</label>
+                                    @Html.TextBoxFor(c => c.pepReportDetails.UserName, new { @class = "form-control required",@readonly="readonly" })
+                                    @Html.ValidationMessageFor(c => c.pepReportDetails.NameOfDocument)
+                                </div>
+                                <div class="form-group">
+                                    <label>Creation date</label>
+                                    @Html.TextBoxFor(c => c.pepReportDetails.CreatedDate, "{0:d}", new { @class = "form-control required", @readonly = "readonly" })
+                                    @Html.ValidationMessageFor(c => c.pepReportDetails.CreatedDate)
+                                </div>
+                                <div class="form-group">
+                                    <label>Name of child</label>
+                                    <label class="form-control" disabled>@UserSession.Current.Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Name of document</label>
+                                    @Html.TextBoxFor(c => c.pepReportDetails.NameOfDocument, new { @class = "form-control required", @id = "txtNameOfDocument" })
+                                    @Html.ValidationMessageFor(c => c.pepReportDetails.NameOfDocument)
+                                </div>
+                                <div class="form-group">
+                                    <label>Date of plan</label>
+                                    @Html.TextBoxFor(c => c.pepReportDetails.DateOfPlan, "{0:d}", new { @class = "form-control required", @id = "txtDateOfPlan", autocomplete = "off" })
+                                    @Html.ValidationMessageFor(c => c.pepReportDetails.DateOfPlan)
+                                </div>
+                                @*<div class="form-group">
+                                        <label>Report Due Date</label>
+                                        @Html.TextBoxFor(c => c.pepReportDetails.ReportDueDate, "{0:d}", new { @class = "form-control required", @id = "txtReportDueDate" })
+                                        @Html.ValidationMessageFor(c => c.pepReportDetails.DateOfPlan)
+                                    </div>*@
+                                <div class="form-group">
+                                    <label>Date of creation</label>
+                                    @Html.TextBoxFor(c => c.pepReportDetails.DateOfCreation, "{0:d}", new { @class = "form-control required", @id = "txtDateOfCreation", autocomplete = "off" })
+                                    @Html.ValidationMessageFor(c => c.pepReportDetails.DateOfCreation)
+                                </div>
+                                <div class="form-group">
+                                    <label>Created by</label>
+                                    @Html.TextBoxFor(c => c.pepReportDetails.CreatedBy, new { @class = "form-control", @id = "txtCreatedBy" })
+                                </div>
+                                <div class="form-group">
+                                    <label>Report details</label>
+                                    @Html.TextAreaFor(c => c.pepReportDetails.OtherDetails, new { @class = "form-control", @id = "txtOtherDetails", @style = "height:300px;" })
+                                </div>
+                                <div class="form-group">
+                                    <div class="authority-logo">
+                                        <label>Upload images</label>
+                                        <div id="LogoFileDropzone" class="dropzone text-center dz-clickable" tabindex="5">
+                                            <div id="ImageFilePreview" class="dropzone-previews"></div>
+                                            <div class="dz-message" data-dz-message=""><span>Upload file here</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @if (Model.type != "view")
+                                {
+                                    <button type="button" class="btn-primary clear" style="display:inline-block" onclick="SubmitForm();">Save</button>
+                                }
+                                @if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish) && Model.type != "view")
+                                {
+                                    <button type="button" class="btn-primary" onclick="PublishForm();" style="display:inline-block">Publish</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+                @if (Model.pepReportDetails.ID > 0 && Model.type == "view")
+                {
+                    @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "PEPReportDetails", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="ID" type="hidden" value="@Model.pepReportDetails.ID" />
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.pepReportDetails.LocalAuthorityCareID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                @Html.TextBoxFor(c => c.ToEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.ToEmail)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <link href="@Url.Content("~/Content/App/dropzone/dropzone.css")" rel="stylesheet" />
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/dropZone")
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        var commentType = "PEPReports";
+        var reportLink = window.location.href;
+        var reportContent = $("#txtNameOfDocument").val();
+        Dropzone.autoDiscover = false;
+        IsEnableRemove = true;
+        if ('@Model.type' == "view") {
+            IsEnableRemove = false;
+        }
+        $('#LogoFileDropzone').dropzone({
+            url: "@Url.Action("UploadPhotos", "File", new { type = 3, area="" })",
+            autoProcessQueue: true,
+            addRemoveLinks: IsEnableRemove,
+            maxFiles: 1,
+            maxFilesize: 100, // Unit : MB
+            parallelUploads: 1,
+            uploadMultiple: true,
+            dictRemoveFile: 'Remove File',
+            dictCancelUpload: 'Cancel Upload',
+            dictRemoveFileConfirmation: 'Are you sure you want to delete this file?',
+            dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+            //previewTemplate: document.getElementById('preview-template').innerHTML,
+            init: function () {
+                @*@{
+                foreach(var file in Model.lstImageDetails)
+                {
+                    <text>
+                var mockFile = { name: "@file.OriginalFileName", type: 'image/png', serverID: 0, accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                    this.emit("addedfile", mockFile);
+                    this.createThumbnailFromUrl(mockFile, "@Url.Content("/Content/Images/MissingChildResources/" +file.FileName)");
+                    this.emit("success", mockFile);
+                    this.emit("complete", mockFile);
+                    this.files.push(mockFile);
+                    </text>
+                }
+            }*@
+
+                profileUpload = this;
+                if ('@Model.pepReportDetails.FileName') {
+                    var mockFile = null,
+                    profilePictureUrl = null;
+                    profilePictureUrl = "/Content/Images/PEPReports/@Model.pepReportDetails.FileName";
+                    mockFile = {
+                        status: Dropzone.ADDED,
+                        url: profilePictureUrl
+                    };
+                    profileUpload.emit("addedfile", mockFile);
+                    profileUpload.emit("thumbnail", mockFile, profilePictureUrl);
+                    profileUpload.files.push(mockFile);
+                }
+                attachmentDropzone = this;
+                this.on("addedfile", function (file) {
+                    if (this.files.length) {
+                        var _i, _len, _ref = this.files.slice();
+                        for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                        {
+                            if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                this.removeFile(_ref[_i]);
+                            }
+                        }
+                    }
+
+                    if (this.files.length > this.options.maxFiles) {
+                        this.removeFile(file);
+                        return false;
+                    }
+                    // check for size
+                    var filecount = this.files.length - 1;
+                    var ext = this.files[filecount].name.split('.').pop();
+                    if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                        alert('Please upload valid file.');
+                        this.removeFile(file);
+                        return false;
+                    }
+                    else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                        alert('File size in increased.' + file.name);
+                        this.removeFile(file);
+                        return false;
+                    }
+
+                });
+                this.on("removedfile", function (file) {
+                    $("#hdnFileName").val("");
+                    $("#hdnOriginalFileName").val("");
+                });
+            },
+            success: function (file, response) {
+                //var fileObj = {};
+                //fileObj["ImageID"] = response;
+                //fileObj["FileName"] = file.name;
+                //imageIDs.push(fileObj);
+                $(".disabledbtn").prop("disabled", false);
+                //$("#ProductImages").val(imageIDs.map(GetDelimetedString));
+                file.previewElement.classList.add("dz-success");
+                $("#hdnFileName").val(response.data.FileName);
+                $("#hdnOriginalFileName").val(response.data.OriginalFileName);
+            }
+        });
+
+        $(document).ready(function () {
+            $.validator.methods.date = function (value, element) {
+                return true;
+            };
+            $("#txtDateOfPlan").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+            $("#txtReportDueDate").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+            $("#txtDateOfCreation").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+            if ('@Model.type' == "view") {
+                $("#frmPepReports input,#frmPepReports textarea").prop('disabled', true);
+                $('#frmPepReports textarea').replaceWith(function () {
+                    return '<label class="lable-inline"  disabled>' + $(this).val() + '</p>';
+                });
+                IsViewMode = true;
+            }
+            SaveDataWithInterval();
+        });
+
+        function PublishForm() {
+            if ($("#frmPepReports").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#hdnIsAutoSave").val("false");
+                $("#frmPepReports").submit();
+            }
+        }
+
+        function SubmitForm() {
+            $("#hdnIsAutoSave").val("false");
+            $("#frmPepReports").submit();
+        }
+
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "PEPReportDetails", new {area= "TeamDashboard", ID=Model.pepReportDetails.NewID,LocalAuthorityCareID=Model.LocalAuthorityCareID, viewType="print"}))', '_blank');
+            win.focus();
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+        }
+
+        function callback(data) {
+            if (data.status == true) {
+                if ($("#hdnIsAutoSave").val() == "false") {
+                    if (IsAutoLogout === false) {
+                        window.location.href = '@Url.Action("List", "PEPReportDetails", new { area= "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })'
+                    }
+                    IsAutoLogout = false;
+                    //showAlert("success", data.message);
+                }
+                else {
+                    $("#pepReportDetails_ID").val(data.id);
+                }
+            }
+            else {
+                showAlert("error", data.message);
+            }
+        }
+
+        function SubmitAutoSaveForm() {
+            if (IsViewMode == false) {
+                $("#frmPepReports").submit();
+            }
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+    </script>
+}
+

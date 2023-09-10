@@ -1,0 +1,64 @@
+﻿@using Solaris.Web.Helpers;
+@model  List<Solaris.DAL.LocalAuthorityGet_Result>
+@{
+    ViewBag.Title = "Home Page";
+}
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Child reports</h1>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <p>The client documents are all subject to authorised access through secure password which is regularly changed as part of company policy and data protection compliance. Stakeholders may request permission to access the database as and when needed.</p>
+            <p>Documents can also be sent to management through the portal. We also receive comments and recommendations through the document portal.</p>
+            @*<a href="#Authorised data access policy" class="btn-primary left">Authorised data access policy</a>*@
+            @*@if (UserSession.userDetails != null && UserSession.userDetails.ID != Guid.Empty && (UserSession.userDetails.UserType.Value == Convert.ToInt32(Solaris.Modal.Models.enumUserRoles.Administrator) || UserSession.userDetails.UserType == Convert.ToInt32(Solaris.Modal.Models.enumUserRoles.SuperAdmin)))
+                {*@
+
+            <a href="@Url.Action("LocalAuthorityCareList","Home",new { IsShowAll=true })" class="btn-primary right">Staff short cut</a>
+
+            @*}*@
+            <div class="our-access-block float">
+                <div class="b-logo-row">
+                    <div class="row">
+                        <div class="col-sm-4 col-xs-4">
+                            <div class="form-group collapsible">
+                                Client list
+                            </div>
+                        </div>
+                        @*<div class="col-sm-8 col-xs-8">
+                                <ul>
+                                    <li class="color1">Active placement<span>&nbsp;</span></li>
+                                    <li class="color2">Ended placements<span>&nbsp;</span></li>
+                                </ul>
+                            </div>*@
+                    </div>
+                    <div class="row bl-logo-contant">
+                        @foreach (var careList in Model.OrderBy(c => c.Name))
+                        {
+                            <div class="col-sm-3 col-xs-12 bl-authority-list">
+                                <div class="bl-box float">
+                                    <div class="bl-img-box float">
+                                        <img class="img-responsive" src="@Url.Content("~/Content/Images/LocalAuthoritiesLogo/" + careList.Logo)" alt="" style="position:relative;cursor:pointer" onclick="window.location.href='@Url.Action("LocalAuthorityCareList", "Home", new { localAuthorityID = careList.NewID })'">
+                                    </div>
+                                    <div class="bl-content-block">
+                                        <a href="@Url.Action("LocalAuthorityCareList", "Home", new { localAuthorityID = careList.NewID })" class="bl-btn-primary">@careList.Name</a>
+                                        @*<span onclick="EndPlacement('@careList.NewID',true);">End placement</span>*@
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<link href="~/Content/App/b-style.css?d=@DateTime.Now.Ticks" rel="stylesheet" />
+<style type="text/css">
+    .access-img .img-responsive {
+        max-height: 150px;
+    }
+</style>

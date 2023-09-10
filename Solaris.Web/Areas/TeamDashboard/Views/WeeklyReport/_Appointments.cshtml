@@ -1,0 +1,40 @@
+﻿@model List<Solaris.DAL.AppointmentsGet_Result>
+@{
+    //int cnt = Model.lstAppointment.Where(c => c.Type == 1).Count();
+    
+    for (int i = 0; i < Model.Count(); i++)
+    {
+        <div class="appointments">
+            <div class="separate-raw float app_raw">
+
+                <div class="date-box">
+                    @Html.TextBoxFor(c => c[i].Date, "{0:d}", new { @class = "form-control", autocomplete = "off", @readonly = "readonly" })
+                </div>
+                <div class="appoint-box">
+                    @Html.TextBoxFor(c => c[i].Title, new { @class = "form-control", @readonly = "readonly" })
+                </div>
+                <div class="attend-box"  style="width:28%">
+                    @if (Model[i].Type == 2)
+                    {
+                        @Html.TextBox("Type", "Attended", new { @class = "form-control", @readonly = "readonly", @value = "Test" })
+                    }
+                    else if (Model[i].Type == 3)
+                    {
+                        @Html.TextBox("Type", "Missed", new { @class = "form-control", @readonly = "readonly", @value = "Test" })
+                    }
+                    else if (Model[i].Type == 4)
+                    {
+                        @Html.TextBox("Type", "Deliberately Missed", new { @class = "form-control", @readonly = "readonly", @value = "Test" })
+                    }
+                    else
+                    {
+                        @Html.TextBox("Type", "Booked", new { @class = "form-control", @readonly = "readonly", @value = "Test" })
+                    }
+                </div>
+                @*<div class="attend-action-box">
+                        <i class="fa fa-remove fa-2" title="Remove appointment" onclick="DeleteAppointments(this)"></i>
+                    </div>*@
+            </div>
+        </div>
+    }
+}

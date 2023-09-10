@@ -1,0 +1,14 @@
+Added score guide in weekly report and progression target report page
+In child profile form you need to add publish button with the save button. Put both at the top right of the page as well as bottom.
+On profile form i asked you to change under employment name of school to Employer. Change course engaged in to job title. Change level or stages to work address and phone to work phone. Please do so.
+The 2 buttons : weekly reports and Daily logs i asked you to move to the far left the 2 of the buttons lookcawkward where you left them.
+I asked you to use the other open folder logos icon that i used. The one that looks like thete are pages in it. This one is not as good. Change pls
+Thevlines of eords and name : Maisey Watley, incident alert  ( add the bell image i sent you). CARE status and Medical registratoon needs to be perfectly in line on the page with each other. Move medical registration more to the left so that it is in line with the letter C of care status.
+When i upload ed an image for the galleries it showed on the second line when it should always show on the image spaces at the top. The top row of weekly reports should show the latest weeks eeekly repirt on the left and the latest images for that set if weeks. I think you should add the name of the month just above each set of weekly  folders.
+When user clicks view more. If there is no weekly report, thebutton should do nothing instead of showing another set if 4 empty folders. So that as long as a user leeps clicking ' vlew more' the past weekly reports from previous weeks appears same as the accompanied images.
+I created a new profile and click save and i dont see the new profile in the local authority care list. How do i access what i saved. It sould save somewhere so i can come back to it to complete thd profile. When you add yhe publish button i hope that new profile name and logo shows in the care list. No evidence if thst right now
+
+Need more details
+
+Forgot to mention, if a guest user or non staff clicks on an internal document that opens up the report list and if a guest user clicks on an internal report a pop up message should say ' Not authorised ' as internal documents are for staff user, administrator and super administor
+Clicking in external report shpukd give the user the option to upload a document.  Pdf, ms word excell etc. And all external documents shoukd have thete own list recognisable by the name of the document and date.

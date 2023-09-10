@@ -1,0 +1,188 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.MissingChildAddModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<table style="width:100%;">
+    <thead>
+        <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+            <th colspan="2"><h1>Missing Child Resources</h1> </th>
+        </tr>
+    </thead>
+    <tbody style="font-size:25px;">
+        <tr style="padding:20px;">
+            <td style="width:300px;padding:10px;"><b>Child Name </b> </td>
+            <td>@UserSession.Current.Name</td>
+        </tr>
+        <tr style="padding:20px;">
+            <td style="width:300px;padding:10px"><b>Current Address</b></td>
+            <td>@Html.Raw(Model.MissingChildResourcesDetails.Address)</td>
+        </tr>
+        <tr style="padding:20px;">
+            <td style="width:300px;padding:10px"><b>Date Of Creation</b></td>
+            <td>@Html.Raw(Model.MissingChildResourcesDetails.CreatedDate.HasValue ? Model.MissingChildResourcesDetails.CreatedDate.Value.ToString("d") : "")</td>
+        </tr>
+        <tr style="padding:20px;">
+            <td style="width:300px;padding:10px"><b>Date Of Update</b></td>
+            <td>@Html.Raw(Model.MissingChildResourcesDetails.LastUpdatedDate.HasValue ? Model.MissingChildResourcesDetails.LastUpdatedDate.Value.ToString("d") : "")</td>
+        </tr>
+    </tbody>
+</table>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;">
+                <b>Current Concern</b>
+            </td>
+        </tr>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td>@Model.MissingChildResourcesDetails.CurrentConcern</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;" colspan="2">
+                <b>Physical Appearance</b>
+            </td>
+        </tr>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Physical Appearance/Body Type</b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.PhysicalAppearance)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Ethnicity</b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.Ethnicity)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Height</b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.Height)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Eye Colour</b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.EyeColor)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Hair colour</b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.HairColor)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Tattoos or Body Markings </b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.Tatoos)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Clothing likely to be Wearing</b></td>
+                <td>@Html.Raw(Model.MissingChildResourcesDetails.ClothingWaering)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;" colspan="4">
+                <b>Family Contact</b>
+            </td>
+        </tr>
+        <tbody style="font-size:25px;">
+            <tr>
+                <th style="width:250px;padding:10px;text-align:left"><b>Name</b></th>
+                <th style="width:250px;padding:10px;text-align:left"><b>Member of Family</b></th>
+                <th style="width:250px;padding:10px;text-align:left"><b>Email</b></th>
+                <th style="width:250px;padding:10px;text-align:left"><b>Phone</b></th>
+            </tr>
+            @foreach (var contact in Model.lstFamilyContacts)
+            {
+            <tr style="padding:20px;">
+                <td style="padding:10px">@contact.Name</td>
+                <td style="padding:10px">@contact.Members</td>
+                <td style="padding:10px">@contact.EmailAddress</td>
+                <td style="padding:10px">@contact.Phone</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;" colspan="3">
+                <b>Friends Contact</b>
+            </td>
+        </tr>
+        <tbody style="font-size:25px;">
+            <tr>
+                <th style="width:300px;padding:10px;text-align:left"><b>Name</b></th>
+                <th style="width:300px;padding:10px;text-align:left"><b>Address</b></th>
+                <th style="width:300px;padding:10px;text-align:left"><b>Phone</b></th>
+            </tr>
+            @foreach (var contact in Model.lstFriendsContacts)
+            {
+                <tr style="padding:20px;">
+                    <td style="padding:10px">@contact.Name</td>
+                    <td style="padding:10px">@contact.Address</td>
+                    <td style="padding:10px">@contact.Phone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;">
+                <b>Usual Hangout Locations</b>
+            </td>
+        </tr>
+        <tbody style="font-size:25px;">
+            @foreach (var localArea in Model.lstLocalAreaDetails)
+            {
+                <tr style="padding:20px;">
+                    <td style="padding:10px">@localArea.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;" colspan="2">
+                <b>Upload Full Length Body Shot</b>
+            </td>
+        </tr>
+        <tbody style="font-size:25px;text-align:center;">
+            <tr>
+                <td rowspan="5">
+                    <img style="padding:10px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FileName4) ?  "~/content/images/defaultimg.png" : "~/Content/Images/MissingChildResources/" + Model.MissingChildResourcesDetails.FileName4))" alt="Forest" width="800" height="900">
+                </td>
+                <td style="border:solid #2EA3AB 1px;">
+                    <div style="background-color:#2EA3AB;color:white;padding:10px;">@Html.Raw(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FilleTitle1) ? "Upload Image 1" : Model.MissingChildResourcesDetails.FilleTitle1) </div>
+                    <img style="padding:10px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FileName1) ? "~/content/images/defaultimg.png" :  "~/Content/Images/MissingChildResources/" + Model.MissingChildResourcesDetails.FileName1))" alt="Forest" width="250" height="325">
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color:#2EA3AB;color:white;padding:10px;">@Html.Raw(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FilleTitle2) ? "Upload Image 2" : Model.MissingChildResourcesDetails.FilleTitle2) </td>
+            </tr>
+            <tr>
+              
+                <td style="border:solid #2EA3AB 1px;">
+                    <img style="padding:10px;"src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FileName2) ? "~/content/images/defaultimg.png" :  "~/Content/Images/MissingChildResources/" + Model.MissingChildResourcesDetails.FileName2))" alt="Forest" width="250" height="325">
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color:#2EA3AB;color:white;padding:10px;">@Html.Raw(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FilleTitle3) ? "Upload Image 3" : Model.MissingChildResourcesDetails.FilleTitle3) </td>
+            </tr>
+            <tr>
+                <td style="border:solid #2EA3AB 1px;">
+                    <img style="padding:10px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MissingChildResourcesDetails.FileName3) ? "~/content/images/defaultimg.png" :  "~/Content/Images/MissingChildResources/" + Model.MissingChildResourcesDetails.FileName3))" alt="Forest" width="250" height="325">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

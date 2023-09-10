@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2ECFE81C-B89D-48F8-AA23-625830CD1C00}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Solaris.Modal</RootNamespace>
+    <AssemblyName>Solaris.Modal</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\Solaris.Web\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Models\AccidentReportViewModels.cs" />
+    <Compile Include="Models\AppointmentAddModel.cs" />
+    <Compile Include="Models\AssessmentModel.cs" />
+    <Compile Include="Models\BehaviourStatisticsModel.cs" />
+    <Compile Include="Models\CareSupportPlanAddModel.cs" />
+    <Compile Include="Models\CommandCenterModel.cs" />
+    <Compile Include="Models\CommandCenterReportsModel.cs" />
+    <Compile Include="Models\common.cs" />
+    <Compile Include="Models\DailyLogModel.cs" />
+    <Compile Include="Models\EmailTemplateViewModel.cs" />
+    <Compile Include="Models\IncidentReportModels.cs" />
+    <Compile Include="Models\KeyworkActivtiyPlannerAddModel.cs" />
+    <Compile Include="Models\LacReprotModel.cs" />
+    <Compile Include="Models\LocalAuthorityCareList.cs" />
+    <Compile Include="Models\LocalAuthorityModel.cs" />
+    <Compile Include="Models\LocationDetailsModel.cs" />
+    <Compile Include="Models\LoginModal.cs" />
+    <Compile Include="Models\MisceliniourReportModel.cs" />
+    <Compile Include="Models\MiscelliniousDataModel.cs" />
+    <Compile Include="Models\MissingChildAddModel.cs" />
+    <Compile Include="Models\MonthlyReporsNewModel.cs" />
+    <Compile Include="Models\MonthReportModels.cs" />
+    <Compile Include="Models\ProgressionTargetsModel.cs" />
+    <Compile Include="Models\RiskAssessmentViewModel.cs" />
+    <Compile Include="Models\SettingDetailsModel.cs" />
+    <Compile Include="Models\StaffDetailsModel.cs" />
+    <Compile Include="Models\TeamDashboardModels.cs" />
+    <Compile Include="Models\UnitDetailsModels.cs" />
+    <Compile Include="Models\UpdatedSupportPlanAddModel.cs" />
+    <Compile Include="Models\UserDetailsModel.cs" />
+    <Compile Include="Models\WeeklyReportModels.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Solaris.DAL\Solaris.DAL.csproj">
+      <Project>{28a77fb5-1561-473b-a234-eb5ad2d209d0}</Project>
+      <Name>Solaris.DAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

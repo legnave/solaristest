@@ -1,0 +1,310 @@
+﻿@model Solaris.Modal.Models.IncidentReportViewModels
+@using Solaris.Web.Helpers;
+
+<div class="inner-forms float" style="margin-top:10px;">
+    @*@using (Html.BeginForm("Add", "IncidentReport", FormMethod.Post, new { @id = "frmIncidentReport" }))*@
+@using (Ajax.BeginForm("Add", "IncidentReport", new AjaxOptions
+{//GetPatients is name of method in PatientController
+    InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+    OnSuccess = "callback(data);"
+    //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+}, new { @id = "frmIncidentReport" }))
+{
+        @Html.HiddenFor(c => c.LocalAuthorityCareID)
+        @Html.HiddenFor(c => c.actionType, new { id = "hdnActionType" })
+        @Html.HiddenFor(c => c.incidentReportDetails.ID)
+        @Html.HiddenFor(c => c.incidentReportDetails.NewID)
+        @Html.HiddenFor(c => c.incidentReportDetails.LocalAuthorityCareID)
+        @Html.HiddenFor(c => c.incidentReportDetails.IsPublish, new { id = "hdnIsPublish" })
+        @*<span class="seprator float"></span>*@
+        <div class="profile-creator float lac-report">
+            <div class="col-sm-12 col-xs-12 pull-left">
+                <div class="form-group left">
+                    <label class="full-width">Created by</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.FullName, new { @class = "form-control",@readonly="readonly" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.FullName)
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Creation date</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.CreatedDate,"{0:d}", new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.CreatedDate)
+                </div>
+                <div class="form-group left">
+                    <label class="full-width">Name of young person:</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.NameOfYoungPerson, new { @class = "form-control required" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.NameOfYoungPerson)
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Staff on duty:</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.StaffOnDuty, new { @class = "form-control required" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.StaffOnDuty)
+                </div>
+                <div class="form-group left">
+                    <label class="full-width">Date/Time of incident:</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.DateOfIncident, "{0:d}", new { @class = "form-control required date_picker", autocomplete = "off" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.DateOfIncident)
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Names of others involved</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.NameOfOtherInvolved, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.NameOfOtherInvolved)
+                </div>
+                <div class="form-group full-width">
+                    <label class="full-width">Unit address</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.UnitAddress, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.UnitAddress)
+                </div>
+                <div class="form-group full-width">
+                    <label class="full-width">What led up to the incident</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.LedUpToTheIncident, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.LedUpToTheIncident)
+                </div>
+                @*<div class="form-group full-width">
+                        <label class="full-width">Report Due Date</label>
+                        @Html.TextBoxFor(c => c.incidentReportDetails.ReportDueDate, "{0:d}", new { @class = "form-control  required date_picker", @rows = "3" })
+                        @Html.HiddenFor(c=>c.incidentReportDetails.ReportDueDate)
+                    </div>*@
+                <div class="form-group full-width">
+                    <label class="full-width">Narrate incident</label>
+                    @Html.TextAreaFor(c => c.incidentReportDetails.NarrateIncident, new { @class = "form-control", @rows = "3" })
+                    @Html.ValidationMessageFor(c => c.incidentReportDetails.NarrateIncident)
+                    <div class="note-error float">
+                        <strong>Staff guide:</strong>s
+                        Please include details of any injuries to anyone involved and the details of any emergency treatment necessary as a result of the incident. Also include any new risks to all people residing at the unit.
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label class="full-width">Action to be taken</label>
+                    @Html.TextAreaFor(c => c.incidentReportDetails.ActionToBeTaken, new { @class = "form-control", @rows = "3" })                                        
+                </div>
+                <h3>Incident reported to:</h3>
+                <div class="form-group left">
+                    <label class="full-width">Unit manager - include name:</label>
+                    <div class="row">
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(c => c.incidentReportDetails.UnitManager, new { @class = "form-control full-width" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Police</label>
+                    <div class="row">
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(c => c.incidentReportDetails.Police, new { @class = "form-control full-width" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group left">
+                    <label class="full-width">Social worker</label>
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(c => c.incidentReportDetails.SocialWorker, new { @class = "form-control full-width" })
+                        </div>
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                    </div>
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Young person's family - Name & relationship</label>
+                    <div class="row">
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(c => c.incidentReportDetails.FamilyYoungPerson, new { @class = "form-control full-width" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label class="full-width">Witness names:</label>
+                    @Html.TextAreaFor(c => c.incidentReportDetails.WitnessName, new { @class = "form-control", @rows = "3" })
+                </div>
+                <h3>Manager's comments</h3>
+
+                <div class="form-group left">
+                    <label class="full-width">Name</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.ManagerName, new { @class = "form-control" })
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Job title</label>
+                    @Html.TextBoxFor(c => c.incidentReportDetails.JobTitle, new { @class = "form-control" })
+                </div>
+                <div class="form-group left">
+                    <label class="full-width">Comment</label>
+                    @Html.TextAreaFor(c => c.incidentReportDetails.ManagerComment, new { @class = "form-control" })
+                </div>
+                @*<button type="submit" class="btn-primary clear">Email</button>*@
+                <span class="seprator float"></span>
+
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Manager's name/signature</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.ManagerName1, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label>Date</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.ManagerDate1, "{0:d}", new { @class = "form-control date_picker", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Manager's name/signature</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.ManagerName2, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.ManagerDate2, "{0:d}", new { @class = "form-control date_picker", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Witness signature</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.WitnessSignature1, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.WitnessSignatureDate1, "{0:d}", new { @class = "form-control date_picker", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Witness signature</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.WitnessSignature2, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.WitnessSignatureDate2, "{0:d}", new { @class = "form-control date_picker", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Witness signature</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.WitnessSignature3, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                @Html.TextBoxFor(c => c.incidentReportDetails.WitnessSignatureDate3, "{0:d}", new { @class = "form-control date_picker", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3>Upload Full Size Photos</h3>
+                <div id="images">
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.incidentReportDetails.FileName1, new { @id = "hdnFileName1" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.FilleTitle1, new { @id = "hdnFilleTitle1" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.OriginalFileName1, new { @id = "hdnOriginalFileName1" })
+                        <div class="gallery">
+                            <i class="fa fa-remove fa-2" title="Remove image" onclick="RemoveImages(1)" style="position:absolute;float:right;right:20px;font-size:30px;color:red;@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName1) ? "display:none" : "")"></i>
+                            <a href="javascript:void(0);" onclick="OpenImageUploadModel(1);">
+                                <img src="@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName1) ? "/content/images/defaultimg.png" : "/Content/Images/IncidentReport/" + Model.incidentReportDetails.FileName1)" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FilleTitle1) ? "Add title of the image here" : Model.incidentReportDetails.FilleTitle1) </div>
+                        </div>
+                    </div>
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.incidentReportDetails.FileName2, new { @id = "hdnFileName2" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.FilleTitle2, new { @id = "hdnFilleTitle2" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.OriginalFileName2, new { @id = "hdnOriginalFileName2" })
+                        <div class="gallery">
+                            <i class="fa fa-remove fa-2" title="Remove image" onclick="RemoveImages(2)" style="position:absolute;float:right;right:20px;font-size:30px;color:red;@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName2) ? "display:none" : "")"></i>
+                            <a href="javascript:void(0);" onclick="OpenImageUploadModel(2);">
+                                <img src="@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName2) ? "/content/images/defaultimg.png" : "/Content/Images/IncidentReport/" + Model.incidentReportDetails.FileName2)" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FilleTitle2) ? "Add title of the image here" : Model.incidentReportDetails.FilleTitle2) </div>
+                        </div>
+                    </div>
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.incidentReportDetails.FileName3, new { @id = "hdnFileName3" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.FilleTitle3, new { @id = "hdnFilleTitle3" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.OriginalFileName3, new { @id = "hdnOriginalFileName3" })
+                        <div class="gallery">
+                            <i class="fa fa-remove fa-2" title="Remove image" onclick="RemoveImages(3);" style="position:absolute;float:right;right:20px;font-size:30px;color:red;@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName3) ? "display:none" : "")"></i>
+                            <a href="javascript:void(0);" onclick="OpenImageUploadModel(3);">
+                                <img src="@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName3) ? "/content/images/defaultimg.png" : "/Content/Images/IncidentReport/" + Model.incidentReportDetails.FileName3)" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FilleTitle3) ? "Add title of the image here" : Model.incidentReportDetails.FilleTitle3) </div>
+                        </div>
+                    </div>
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.incidentReportDetails.FileName4, new { @id = "hdnFileName4" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.FilleTitle4, new { @id = "hdnFilleTitle4" })
+                        @Html.HiddenFor(c => c.incidentReportDetails.OriginalFileName4, new { @id = "hdnOriginalFileName4" })
+                        <div class="gallery">
+                            <i class="fa fa-remove fa-2" title="Remove image" onclick="RemoveImages(4)" style="position:absolute;float:right;right:20px;font-size:30px;color:red;@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName4) ? "display:none" : "")"></i>
+                            <a href="javascript:void(0);" onclick="OpenImageUploadModel(4);">
+                                <img src="@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FileName4) ? "/content/images/defaultimg.png" : "/Content/Images/IncidentReport/" + Model.incidentReportDetails.FileName4)" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.incidentReportDetails.FilleTitle4) ? "Add title of the image here" : Model.incidentReportDetails.FilleTitle4) </div>
+                        </div>
+                    </div>
+                </div>
+                @*<button type="submit" class="btn-primary clear" style="float:left">Submit</button>*@
+            </div>
+
+        </div>
+        if (Model.viewType != "view")
+        {
+            <button type="button" class="btn-primary clear" style="display:inline-block" name="actionType" value="Save" onclick="SubmitForm('Save');">Save</button>
+        }
+        if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish) && Model.viewType != "view")
+        {
+            <button type="button" class="btn-primary" onclick="PublishForm();" style="display:inline-block">Publish</button>
+        }
+    }
+    @if (Model.incidentReportDetails.ID > 0 && Model.viewType == "view")
+            {
+        @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+    }
+</div>
+
+
+

@@ -1,0 +1,105 @@
+﻿@model Solaris.Modal.Models.StaffDetailsModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Add", "Staff", FormMethod.Post, new { @autocomplete = "off" }))
+{
+    @Html.HiddenFor(c => c.staffDetails.ID)
+    <section>
+        <div class="main-banner">
+            <div class="container">
+                <h1>Staff creator</h1>
+                <a href="@Url.Action("List","Staff", new { area="Administration"})" class="btn-primary right class=" btn-primary right"><i class="fa fa-reply"></i>  Return to List</a>
+            </div>
+        </div>
+        <div class="inner-content">
+            <div class="container">
+                <div class="right">
+                    @if (Model.viewType != "view")
+                    {
+                        <button type="submit" class="btn-primary clear">Save</button>
+                    }
+                </div>
+                <div class="inner-forms float" style="margin-top:10px;">
+                    <div class="row">
+                        <div class="float">
+                            <div class="col-sm-12 col-xs-12 pull-left">
+                                <div class="col-sm-6 col-xs-12 pull-left">
+                                    <div class="form-group">
+                                        <input type="text" style="display:none">
+                                        <input type="password" style="display:none">
+                                        <label class="full-width">Full name</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.FullName, new { @class = "form-control required", @value = "", @autocomplete = "off" })
+                                        @Html.ValidationMessageFor(c => c.staffDetails.FullName)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">Phone no.</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.PhonoNo, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.staffDetails.PhonoNo)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">City</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.City, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.staffDetails.City)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">Address</label>
+                                        @Html.TextAreaFor(c => c.staffDetails.Address, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.staffDetails.Address)
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xs-12 pull-left">
+                                    <div class="form-group">
+                                        <label class="full-width">Birth date</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.BirthDate, "{0:d}", new { @class = "form-control required datepicker", @autocomplete = "off", @id = "txtPassword" })
+                                        @Html.ValidationMessageFor(c => c.staffDetails.BirthDate)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">Mobile no.</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.MobileNo, new { @class = "form-control" })
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">Postal code</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.PostCode, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.staffDetails.PostCode)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">Email ID</label>
+                                        @Html.TextBoxFor(c => c.staffDetails.EmailID, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.viewType != "view")
+                            {
+                                <button type="submit" class="btn-primary clear">Save</button>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/iCheck")
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    <script type="text/javascript">
+        $(function () {
+            if ('@Model.viewType' == 'view') {
+                $('input, textarea, button, select').attr('disabled', 'disabled');
+            }
+            $(".datepicker").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+        });
+    </script>
+}
+

@@ -1,0 +1,1806 @@
+﻿@model Solaris.Modal.Models.WeeklyReportModels
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    decimal appointmentPer = 0;
+    if (Model.AppointmentList != null && Model.AppointmentList.Any())
+    {
+        var cnt1 = Model.AppointmentList.Where(c => c.Type == 2).Count();
+        var cnt2 = Model.AppointmentList.Count();
+        appointmentPer = Convert.ToDecimal(cnt1) / Convert.ToDecimal(cnt2) * 100;
+
+    }
+    int imgid = 0;
+    int logImg = 0;
+    bool IsLogAttached = Model.weeklyReport.ID > 0 && Model.lstRelaventDailyLogs != null && Model.lstRelaventDailyLogs.Any(c => !string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2));
+}
+
+
+<section>
+    @*<div class="main-banner">
+            <div class="container">
+                <h1>Weekly report creator</h1>
+                <a href="@Url.Action("List", "WeeklyReport", new { @area = "TeamDashboard", localAuthorityCareID = Model.LocalAuthorityCareID,viewtype="edit" })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to List</a>
+            </div>
+        </div>*@
+    <div class="main-banner1" style="margin-top:150px;padding:10px;">
+        <div class="container">
+
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial">Weekly report</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + Model.localAuthorityDetails.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@Model.localAuthorityDetails.Name</h1>
+                </div>
+                <div class="right">
+                    @if (Model.weeklyReport.ID > 0 && Model.lstRelaventDailyLogs != null && Model.lstRelaventDailyLogs.Any(c => c.IsRelevent == true && (!string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2))))
+                    {
+                        Model.IsFirst = true;
+                        <div class="my-pro gallary-row" style="margin-right:40px;">
+                            <div class="row ">
+                                <div class="col-sm-12 col-xs-12 thumb">
+                                    <div class="numberCircle"> @logImg</div>
+                                    @{
+                                        logImg = 0;
+                                        foreach (var log in Model.lstRelaventDailyLogs.Where(c => c.IsRelevent == true && (!string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2))))
+                                        {
+                                            if (!string.IsNullOrEmpty(log.FileName1))
+                                            {
+                                                <a class="thumbnail img-wrap" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/DailyLog/@log.FileName1" data-target="#image-gallery" style='@Html.Raw(Model.IsFirst ? "height:140px;" : "display:none;height:140px;")' data-log-id="@logImg">
+                                                    <img class="img-thumbnail" src="/content/images/DailyLog/@log.FileName1" alt=" " data-date="@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("d"):"")" />
+                                                </a>
+                                                { Model.IsFirst = false; imgid = imgid + 1; logImg = logImg + 1; }
+                                            }
+                                            if (!string.IsNullOrEmpty(log.FileName2))
+                                            {
+                                                <a class="thumbnail img-wrap" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/DailyLog/@log.FileName2" data-target="#image-gallery" style='@Html.Raw(Model.IsFirst ? "height:140px;" : "display:none;height:140px;")' data-log-id="@logImg">
+                                                    <img class="img-thumbnail" src="/content/images/DailyLog/@log.FileName2" alt=" " data-date="@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("d"):"")" />
+                                                </a>
+                                                { Model.IsFirst = false; imgid = imgid + 1; logImg = logImg + 1; }
+                                            }
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:5px;">
+                                <div class="col-sm-6 col-xs-6">
+                                    <button type="button" class="btn btn-secondary float-left log-previous" style="display: inline-block;float:left">
+                                        <i class="fa fa-arrow-left"></i>
+                                    </button>
+                                </div>
+                                <div class="col-sm-6 col-xs-6">
+                                    <button type="button" class="btn btn-secondary float-right log-next" style="float:right;">
+                                        <i class="fa fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + Model.localAuthorityDetails.Photo) " class="img-responsive" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="myraw inner-content" style="padding-top:0px;">
+        <div class="container">
+            @{
+                Html.RenderPartial("~/Views/Shared/_primaryoutcomes.cshtml", Model.localAuthorityDetails);
+            }
+            <div class="right" style="@Html.Raw(IsLogAttached?"margin-top:40px":"")">
+                <a href="@Url.Action("List", "WeeklyReport", new { @area = "TeamDashboard", localAuthorityCareID = Model.LocalAuthorityCareID,viewtype="edit" })" class="btn-primary" id=""><i class="fa fa-reply"></i>  Return to List</a>
+                <button class="btn-primary" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</button>
+                <button class="btn-primary" onclick="Download();"><i class="fa fa-download"></i> Download</button>
+                @if (Model.weeklyReport.ID > 0)
+                {
+                    <button type="button" class="btn-primary" style="margin-bottom:10px;" data-toggle="modal" data-target="#chartModal">View Chart</button>
+                }
+                <button type="button" class="btn-primary" style="margin-bottom:10px;" onclick="ViewLogs()">View Logs</button>
+                @if (Model.AllowDelete)
+                {
+                    <button type="button" class="btn-primary" onclick="Delete();">Delete</button>
+                }
+                <button type="submit" class="btn-primary" onclick="SubmitForm();">Save</button>
+                @if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish))
+                {
+                    <button type="button" class="btn-primary" onclick="PublishForm();">Publish</button>
+                }
+            </div>
+            <div class="inner-forms float" style="margin-top:10px;">
+                <div class="row weekly-report">
+                    @*@using (Html.BeginForm("AddUpdate", "WeeklyReport", FormMethod.Post, new { @id = "frmWeeklyReports" }))*@
+                    @using (Ajax.BeginForm("AddUpdate", "WeeklyReport", new AjaxOptions
+                    {//GetPatients is name of method in PatientController
+                        InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                        OnSuccess = "callback(data);"
+                        //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+                    }, new { @id = "frmWeeklyReports" }))
+
+
+                    {
+                        @Html.HiddenFor(c => c.weeklyReport.ID)
+                        @Html.HiddenFor(c => c.weeklyReport.NewID)
+                        @Html.HiddenFor(c => c.LocalAuthorityCareID)
+                        @Html.HiddenFor(c => c.weeklyReport.LocalAuthorityCareID)
+                        @Html.HiddenFor(c => c.statisticBehavioursDetails.ID)
+                        @Html.HiddenFor(c => c.weeklyReport.IsPublish, new { @id = "hdnIsPublish" })
+                        <input type="hidden" id="hdnIsAutoSave" value="false" />
+                        <div class="col-sm-12 col-xs-12 pull-left">
+                            <div class="border-box">
+                                <div class="date-picker float">
+                                    <label>Report period</label>
+                                    <div class="input-group input-daterange">
+                                        <span class="input-group-addon">From</span>
+                                        @*<input type="text" name="start" class="form-control" value="22/05/2017">*@
+                                        @Html.TextBoxFor(c => c.weeklyReport.FromDate, "{0:d}", new { @class = "form-control required", @id = "txtFromDate", autocomplete = "off" })
+                                        @Html.ValidationMessageFor(c => c.weeklyReport.FromDate)
+                                        <span class="input-group-addon">to</span>
+                                        @*<input type="text" name="finish" class="form-control" value="22/05/2017">*@
+                                        @Html.TextBoxFor(c => c.weeklyReport.ToDate, "{0:d}", new { @class = "form-control required", @id = "txtToDate", autocomplete = "off" })
+                                        @Html.ValidationMessageFor(c => c.weeklyReport.ToDate)
+                                    </div>
+                                </div>
+                                <div class="col-sm-6" style="padding:0px;">
+                                    <div class="form-group">
+                                        <label>Client name</label>
+                                        @*<label class="form-control">@UserSession.Current.Name</label>*@
+                                        @Html.TextBoxFor(c => c.weeklyReport.ClientName, new { @class = "form-control col-sm-4", @id = "txtClientName", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(c => c.weeklyReport.ClientName)
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Report created by?</label>
+                                        @Html.TextBoxFor(c => c.weeklyReport.CreatedBy, new { @class = "form-control col-sm-4 required" })
+                                        @Html.ValidationMessageFor(c => c.weeklyReport.CreatedBy)
+                                    </div>
+                                </div>
+                                <div class="col-sm-6" style="padding-right:0px;">
+                                    <div class="form-group">
+                                        <label>Date Of birth</label>
+                                        @*<label class="form-control">@Html.Raw(UserSession.Current.DOB.HasValue? UserSession.Current.DOB.Value.ToString("d"):"-") </label>*@
+                                        @Html.TextBoxFor(c => c.weeklyReport.DOB, "{0:d}", new { @class = "form-control col-sm-4", @id = "txtDateOfBirth", @readonly = "readonly", autocomplete = "off" })
+                                        @Html.ValidationMessageFor(c => c.weeklyReport.DOB)
+                                    </div>
+                                    @*<div class="form-group">
+                                            <label>Report Due Date</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.ReportDueDate, "{0:d}", new { @class = "form-control required col-sm-4", @id = "txtReportDueDate" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.DOB)
+                                        </div>*@
+                                </div>
+                            </div>
+                            <h3>Side Notes</h3>
+                            <div class="border-box">
+                                <div class="form-group full-width">
+                                    @*<label>Employment</label>*@
+                                    @Html.TextAreaFor(c => c.weeklyReport.SideNotes, new { @class = "form-control keynotlimit" })
+                                    <div class="note-error float" style="margin-top:0px;border-top:none">
+                                        <h6>Maximum 500 words</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="referral-raw float padding-zero border-box">
+                                <h2 style="border-bottom: dashed black 1px;padding: 10px;">Skill development</h2>
+                                <h3>Self - Care / Personal Hygiene</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                            <strong>Staff guide:</strong>
+                                            This personal skill should include regular body hygiene such as showers or a bath. Grooming and general care of the body. This also covers weekly laundry and standard of appearance such as state of clothing.This section also includes room checks.
+                                        </div>
+                                        @Html.TextAreaFor(c => c.weeklyReport.PersonalHygiene, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.PersonalHygieneScore, new { @minlength = "1", @maxlength = "10", @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.PersonalHygieneScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#selfCareModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Cooking/Food Shopping</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                            <strong>Staff guide:</strong>
+                                            Describe here cooking skills and frequency. Nutrition and food purchase. Budgeting allowance sensibly.
+                                        </div>
+                                        @Html.TextAreaFor(c => c.weeklyReport.Cooking, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.CookingScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.CookingScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#cookingModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>General Budgeting</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        @Html.TextAreaFor(c => c.weeklyReport.GeneralBudgeting, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.GeneralBudgetingScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.GeneralBudgetingScore)
+                                            @*<a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#cookingModal"><i class="fa fa-line-chart"></i> see score guide</a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Emotional wellbeing</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                            <strong>Staff guide:</strong>
+                                            Describe here the current emotions and feelings of the child. Are they exhibiting low moods? Is their emotional state interfering with routine weekly activities such as attending classes, engaging with staff and other residents, attitude to support sleepless nights, restlessness or expressive depression.
+                                        </div>
+                                        @Html.TextAreaFor(c => c.weeklyReport.EmotionalWelbeing, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.EmotionalWelbeingScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.EmotionalWelbeingScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#emotionalWellBeingModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>CoOperation & Compliance</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        @Html.TextAreaFor(c => c.weeklyReport.CoOperationCompilance, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.CoOperationCompilanceScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.CoOperationCompilanceScore)
+                                            @*<a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#cookingModal"><i class="fa fa-line-chart"></i> see score guide</a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Social Interaction/Relationships</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                            <strong>Staff guide:</strong>
+                                            Describe here the current frequency of engagement with staff, other YPs and people outside of the unit. Are they proactive in conversation? outgoing and cheerful. Are they confrontational and negative.
+                                        </div>
+                                        @Html.TextAreaFor(c => c.weeklyReport.SocialInteraction, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.SocialInteractionScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.SocialInteractionScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#socialInteractionModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Physical Health</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        @Html.TextAreaFor(c => c.weeklyReport.PhysicalHealth, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.PhysicalHealthScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.PhysicalHealthScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#physicalHealthModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Knowledge Of Local Resources</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        @Html.TextAreaFor(c => c.weeklyReport.KnowledgeOfLocalResources, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.KnowledgeOfLocalResourcesScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.KnowledgeOfLocalResourcesScore)
+                                            @*<a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#physicalHealthModal"><i class="fa fa-line-chart"></i> see score guide</a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Education/Training</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                            <strong>Staff guide:</strong>
+                                            Describe any developments or new situations concerning the YP's education or training. Include resistance to any form of support or encouragement to introduce or manage education or training offered to the child.
+                                        </div>
+                                        @Html.TextAreaFor(c => c.weeklyReport.EducationTraining, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.EducationTrainingScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.EducationTrainingScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#educationModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Employment</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                            <strong>Staff guide:</strong>
+                                            Describe any form of development , support , resistance or encouragement concerning a long term, short term job. Describe any effort by staff to support recruitment prospects such as CV sent off or how the YP is supported in a career pathway.
+                                        </div>
+                                        @Html.TextAreaFor(c => c.weeklyReport.Employement, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float" style="margin-top:0px;border-top:none">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                        <div class="scale-raw float">
+                                            <label>Score achieved scale of 1-10</label>
+                                            @Html.TextBoxFor(c => c.weeklyReport.EmployementScore, new { @class = "scoretext" })
+                                            @Html.ValidationMessageFor(c => c.weeklyReport.EmployementScore)
+                                            <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#employmentModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="referral-raw float padding-zero border-box">
+                                <h3>Outcome of session:</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        @Html.TextAreaFor(c => c.weeklyReport.OutcomeAction, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Follow up action</h3>
+                                <div class="border-box">
+                                    <div class="form-group full-width">
+                                        @Html.TextAreaFor(c => c.weeklyReport.FollowupAction, new { @class = "form-control inputlimit" })
+                                        <div class="note-error float">
+                                            <h6>Maximum 500 words</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>*@
+
+                            <div id="Appintment_Box">
+                                <div class="referral-raw float padding-zero border-box">
+                                    <h2 style="border-bottom: dashed black 1px;padding: 10px;">Appointments</h2>
+                                    <div class="form-group full-width">
+                                        @*<h2>Appointments/Attendance</h2>*@
+                                        <h3>Appointments/Attendance</h3>
+                                        <div class="border-box">
+                                            <span class="fa fa-plus-square-o" onclick="AddRow('1')" style="cursor:pointer;float: right;right: 30px;font-size:30px;" title="Add More" id="AddAppointments1"></span>
+                                            <div class="form-group full-width date-appoint" id="divAppointments1" style="@Html.Raw(Model.weeklyReport.ID==0 && Model.AppointmentList.Count>0?"display:none" : "")">
+                                                <div class="separate-raw float">
+                                                    <div class="date-box">
+                                                        <label>Date</label>
+                                                    </div>
+                                                    <div class="appoint-box">
+                                                        <label>Appointment details</label>
+                                                    </div>
+                                                    <div class="attend-box">
+                                                        <label class="rad">Attended</label>
+                                                        <label class="rad">Missed</label>
+                                                    </div>
+                                                    <div class="attend-action-box">
+                                                        Action
+                                                    </div>
+                                                </div>
+                                                @{
+                                                    //int cnt = Model.lstAppointment.Where(c => c.Type == 1).Count();
+                                                    for (int i = 0; i < Model.lstAppointmentAttendance.Count(); i++)
+                                                    {
+                                                        <div class="appointments">
+                                                            @Html.HiddenFor(c => c.lstAppointmentAttendance[i].ID)
+                                                            @Html.HiddenFor(c => c.lstAppointmentAttendance[i].Type)
+                                                            @Html.HiddenFor(c => c.lstAppointmentAttendance[i].IsDeleted, new { id = "IsDeleted" })
+                                                            <div class="separate-raw float app_raw">
+
+                                                                <div class="date-box">
+                                                                    @Html.TextBoxFor(c => c.lstAppointmentAttendance[i].AppointmentDate, "{0:d}", new { @class = "form-control datepicker", autocomplete = "off" })
+                                                                </div>
+                                                                <div class="appoint-box">
+                                                                    @Html.TextBoxFor(c => c.lstAppointmentAttendance[i].Details, new { @class = "form-control" })
+                                                                </div>
+                                                                <div class="attend-box">
+                                                                    <label class="rad right-chk">
+                                                                        @Html.RadioButtonFor(c => c.lstAppointmentAttendance[i].IsAttend, "True")
+                                                                        <i class="fa fa-check"></i>
+                                                                    </label>
+                                                                    <label class="rad wrong-chk">
+                                                                        @Html.RadioButtonFor(c => c.lstAppointmentAttendance[i].IsAttend, "False")
+                                                                        <i class="fa fa-times"></i>
+                                                                    </label>
+                                                                </div>
+                                                                <div class="attend-action-box">
+                                                                    <i class="fa fa-remove fa-2" title="Remove appointment" onclick="DeleteAppointments(this)"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                            <div class="form-group full-width date-appoint" id="divAppointments2" style="@Html.Raw(Model.weeklyReport.ID>0 && Model.AppointmentList.Count==0?"" : "display:none")">
+                                                <div class="separate-raw float">
+                                                    <div class="date-box">
+                                                        <label>Date</label>
+                                                    </div>
+                                                    <div class="appoint-box">
+                                                        <label>Appointment Title</label>
+                                                    </div>
+                                                    <div class="attend-box" style="width:28%">
+                                                        <label>Appointment Status</label>
+                                                    </div>
+                                                </div>
+                                                <div id="divAppointmentAttendance"></div>
+                                            </div>
+                                            <div class="scale-raw float">
+                                                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#appintmentAttendanceModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group full-width">
+                                        <h3>Education/Training Attendance</h3>
+                                        <div class="border-box">
+                                            <span class="fa fa-plus-square-o" onclick="AddRow('2')" style="cursor:pointer;float: right;right: 30px;font-size:30px;" title="Add More"></span>
+
+                                            <div class="form-group full-width date-edu">
+                                                <div class="separate-raw float">
+                                                    <div class="date-box">
+                                                        <label>Date</label>
+                                                    </div>
+                                                    <div class="appoint-box">
+                                                        <label>Appointment details</label>
+                                                    </div>
+                                                    <div class="attend-box">
+                                                        <label class="rad">Attended</label>
+                                                        <label class="rad">Missed</label>
+                                                    </div>
+                                                    <div class="attend-action-box">
+                                                        Action
+                                                    </div>
+                                                </div>
+                                                @{
+
+                                                    for (int i = 0; i < Model.lstEducationAttendance.Count(); i++)
+                                                    {
+                                                        <div class="appointments">
+                                                            @Html.HiddenFor(c => c.lstEducationAttendance[i].ID)
+                                                            @Html.HiddenFor(c => c.lstEducationAttendance[i].Type)
+                                                            @Html.HiddenFor(c => c.lstEducationAttendance[i].IsDeleted, new { id = "IsDeleted" })
+
+                                                            <div class="separate-raw float app_raw">
+
+                                                                <div class="date-box">
+                                                                    @Html.TextBoxFor(c => c.lstEducationAttendance[i].AppointmentDate, "{0:d}", new { @class = "form-control datepicker", autocomplete = "off" })
+                                                                </div>
+                                                                <div class="appoint-box">
+                                                                    @Html.TextBoxFor(c => c.lstEducationAttendance[i].Details, new { @class = "form-control" })
+                                                                </div>
+                                                                <div class="attend-box">
+                                                                    <label class="rad right-chk">
+                                                                        @Html.RadioButtonFor(c => c.lstEducationAttendance[i].IsAttend, "true")
+                                                                        <i class="fa fa-check"></i>
+                                                                    </label>
+                                                                    <label class="rad wrong-chk">
+                                                                        @Html.RadioButtonFor(c => c.lstEducationAttendance[i].IsAttend, "false")
+                                                                        <i class="fa fa-times"></i>
+                                                                    </label>
+                                                                </div>
+                                                                <div class="attend-action-box">
+                                                                    <i class="fa fa-remove fa-2" title="Remove appointment" onclick="DeleteAppointments(this)"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                            <div class="scale-raw float">
+                                                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#educationAttendanceModal"><i class="fa fa-line-chart"></i> see score guide</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="referral-raw float padding-zero border-box">
+                                    <h2 style="border-bottom: dashed black 1px;padding: 10px;">Behaviour statistics</h2>
+                                    <h3>Bullying</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.BullyingOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.BullyingMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Fire Setting</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.FireSettingOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.FireSettingMutiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Criminal Damage</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.CriminalOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.CriminalMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Property Damage</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.PropertyOnce, new { @class = "i-checks" })<label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.PropertyMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<h3>Indore Damage</h3>
+                                        <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                        <div class="form-group">
+                                        @Html.CheckBoxFor(c => c.statisticBehavioursDetails.IndoreOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                        </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                        <div class="form-group">
+                                        @Html.CheckBoxFor(c => c.statisticBehavioursDetails.IndoreMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                        </div>
+                                        </div>
+                                        </div>*@
+                                    <h3>Drug/Substance Use</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.DrugSubstanceUseOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.DrugSubstanceUseMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Drug Dealing</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.GrugDealingOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.GrugDealingMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Racial Abuse</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.RacialAbuseonce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.RacialAbuseMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Verbal Abuse</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.VerbalAbuseOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.VerbalAbuseMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Arguement or altercation</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.ArgumentOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.ArgumentMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Assault</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.AssaultOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.AssaultMutiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Non - cooperation or compliance</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.NonCoOperationOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.NonCoOperationMutiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Unauthorised absence</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.UnAthorisedAbsenceOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.UnAthorisedAbsenceMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Sexualised behaviour</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.SexulisedOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.SexulisedMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Inciting terrorist acts</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.IncitingTerroristOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.IncitingTerroristMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Self harm</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.SelfHarmOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.SelfHarmMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Suicidal ideation</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.SuicidalOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.SuicidalMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h3>Theft</h3>
+                                    <div class="border-box">
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.TheftOnce, new { @class = "i-checks" }) <label> Occured once</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12 left">
+                                            <div class="form-group">
+                                                @Html.CheckBoxFor(c => c.statisticBehavioursDetails.TheftMultiple, new { @class = "i-checks" }) <label> Occured more than once</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*@if (UserSession.userDetails.IsSuperAdmin || (!Model.weeklyReport.IsPublish.HasValue || (Model.weeklyReport.IsPublish.HasValue && !Model.weeklyReport.IsPublish.Value)))
+                                {*@
+                            <button type="button" class="btn-primary clear" onclick="SubmitForm();">Save</button>
+                            @*}*@
+                            @if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish))
+                            {
+                                <button type="button" class="btn-primary clear" onclick="PublishForm();">Publish</button>
+                            }
+                        </div>
+                    }
+                    @*@if (Model.weeklyReport.ID > 0)
+                        {
+                            @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                        }*@
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<div class="modal fade" id="chartModal" role="dialog">
+    <div class="modal-dialog" style="width:1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">View Progression</h4>
+            </div>
+            <div class="modal-body" style="height:450px;">
+                <div class="col-lg-12 col-lg-12 left profile-creator">
+                    <h3 class="left" style="background:#327e83 !important;margin-bottom:0px;color:white !important">Weekly Score</h3>
+                    <div class="border-box">
+                        <div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-lg-12 left profile-creator" style="padding-top:15px;">
+                    <h3 class="left" style="background:#327e83 !important;margin-bottom:0px;color:white !important">Latest Months Progression</h3>
+                    @if (Model.IsWeeklyReportMonthlyView == true)
+                    {
+                        <div class="border-box">
+                            <div id="monthly-chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="border-box">
+                            <span>Insufficient data to show latest months progression</span>
+                        </div>
+                    }
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "WeeklyReport", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="ID" type="hidden" value="@Model.weeklyReport.ID" />
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.LocalAuthorityCareID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                @Html.TextBoxFor(c => c.ToEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.ToEmail)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">View Dailylog Images</h4>
+            </div>
+            <div class="modal-body" style="height:400px;">
+                <img id="image-gallery-image" class="img-responsive" src="~/Content/images/image2.jpg">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary float-left" id="show-previous-image">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <button type="button" id="show-next-image" class="btn btn-secondary float-right">
+                    <i class="fa fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.Partial("_AppointmentAttendanceScoreGuide")
+@Html.Partial("_CooerationScoreGuide")
+@Html.Partial("_CookingScoreGuide")
+@Html.Partial("_EducationAttendanceScoreGuide")
+@Html.Partial("_EductionScoreGuide")
+@Html.Partial("_EmotionalWellBeingScoreGuide")
+@Html.Partial("_KnowledgeOfLocalResourcesScoreGuide")
+@Html.Partial("_ScocialInterectionScoreGuide")
+@Html.Partial("_SelfCareScoreGuide")
+@Html.Partial("_PhysicalHealthScoreGuide")
+@Html.Partial("_EmploymentScoreGuide")
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">View Log</h4>
+            </div>
+            <div class="modal-body" style="height:500px;overflow:auto">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.default.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.common.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.common-bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.bootstrap.min.css")" rel="stylesheet" />
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.common-material.min.css" />
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.min.css" />
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.mobile.min.css" />
+
+
+
+    <style type="text/css">
+        @if (Model.weeklyReport.ID > 0 && Model.lstRelaventDailyLogs != null && Model.lstRelaventDailyLogs.Any(c => c.IsRelevent == true && (!string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2))))
+        {
+            <text>
+
+        .margin75 {
+                margin-top: 118px;
+            }
+                    </text>
+}
+else
+{
+        <text>
+                    .margin75 {
+                margin-top: 78px;
+            }
+                    </text>
+        }
+        .padding-zero.referral-raw {
+padding: 15px;
+}
+
+        .date-picker {
+    margin-bottom: 10px;
+}
+
+        .profile-creator .pull-left .form-group.full-width {
+width: 100%;
+}
+
+        .scale-raw label,
+        .scale-raw input {
+    margin-right: 5px;
+}
+
+        .clear {
+clear: both;
+    float: left;
+}
+
+        .date-box {
+width: 20%;
+    float: left;
+    margin-right: 1%;
+}
+
+        .appoint-box {
+width: 50%;
+    float: left;
+    margin-right: 1%;
+}
+
+        .attend-action-box {
+    float: left;
+width: 10%;
+}
+
+        .attend-box {
+    float: left;
+width: 18%;
+}
+
+            .attend-box label {
+width: 50%;
+    float: left;
+    text-align: center;
+}
+
+        .rad,
+        .ckb {
+cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+            .rad > input,
+            .ckb > input { /* HIDE ORG RADIO & CHECKBOX */
+visibility: hidden;
+position: absolute;
+}
+            /* RADIO & CHECKBOX STYLES */
+            .rad > i,
+            .ckb > i { /* DEFAULT <i> STYLE */
+display: inline-block;
+    vertical-align: middle;
+width: 30px;
+height: 30px;
+    border-radius: 0;
+transition: 0.2s;
+border: 1px solid #327e83;
+                background: transparent;
+    line-height: 26px;
+color: #ffffff;
+                font-size: 0;
+}
+            /* CHECKBOX OVERWRITE STYLES */
+            .ckb > i {
+width: 25px;
+    border-radius: 3px;
+}
+
+            .rad:hover > i { /* HOVER <i> STYLE */
+    box-shadow: inset 0 0 0 3px #fff;
+                background: #327e83;
+                font-size: 16px;
+}
+
+            .rad > input:checked + i { /* (RADIO CHECKED) <i> STYLE */
+    box-shadow: inset 0 0 0 3px #fff;
+                background: #327e83;
+                font-size: 16px;
+}
+
+        .attend-box label.right-chk,
+        .attend-box label.wrong-chk {
+    margin-top: 7px;
+}
+
+        .separate-raw {
+    margin-top: 10px;
+}
+
+            .separate-raw.first {
+    margin-top: 0px;
+}
+
+        .weekly-report .btn-primary {
+display: inline-block;
+clear: unset;
+    margin-right: 5px;
+}
+
+        .main-banner h1 span {
+    float: left;
+    font-size: 16px;
+    line-height: 120%;
+}
+
+        .btn-primary.shadownone {
+    box-shadow: none;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+}
+
+        /*Border styles*/
+        .border-box {
+border: 1px solid #327e83;
+            border-radius: 5px;
+padding: 10px 15px;
+    /*margin-top: 20px;*/
+    float: left;
+width: 100%;
+}
+
+h3 {
+    margin-bottom: 0px !important;
+}
+
+        .note-error {
+background: no-repeat;
+color: #E21C21;
+            font-size: 13px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.35);
+    margin-top: 30px;
+padding: 10px 0 0;
+    font-style: italic;
+}
+
+            .note-error h6 {
+    font-size: 13px;
+color: #4e4e4e;
+                float: left;
+width: 100%;
+    margin-bottom: 15px;
+}
+
+        .scoretext {
+width: 60px;
+padding: 10px;
+}
+
+        .inputnumber {
+width: 60px;
+padding: 10px;
+}
+
+input[type="checkbox"] {
+    accent-color: #359298;
+        }
+    </style>
+    <style type="text/css">
+        .modal-body ul {
+            list-style: none !important;
+            margin-left: 10px;
+            font-size: 15px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+            .modal-body ul li {
+                padding: 5px;
+            }
+
+        .modal-body h3 {
+            border-bottom: dashed black 1px;
+        }
+
+        .modal-body i {
+            font-size: 20px;
+        }
+
+        .modal-body {
+            max-height: 500px;
+            overflow: auto;
+        }
+
+        #myModal p {
+            padding-top: 10px;
+        }
+
+        .fa-remove {
+            font-size: 2em;
+            color: red;
+            padding-top: 5px;
+        }
+
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .my-pro {
+                /*width: 120px;*/
+                margin: 0;
+                position: relative;
+                bottom: -5px;
+            }
+
+            .banner-conn .my-pro {
+                /*width: 120px;*/
+                margin: 0;
+                position: relative;
+                bottom: -5px;
+            }
+
+                .banner-conn .my-pro img {
+                    height: 100%;
+                    width: 100%;
+                    padding: 0px;
+                    object-fit: cover;
+                }
+
+        .my-pro {
+            width: 150px;
+            height: 150px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: none;
+            color: #333333;
+        }
+
+        h3 {
+            background: none !important;
+            color: black !important;
+        }
+
+        .thumb .thumbnail {
+            max-height: 220px;
+            overflow: hidden;
+        }
+
+            .thumb .thumbnail img {
+                /*height: 100%;
+        width: 100%;*/
+                min-height: 200px;
+                min-width: 50%;
+                max-height: 100%;
+                max-width: 100%;
+                object-fit: cover;
+                border-radius: 0px;
+                padding: 0px;
+                border: 0px;
+            }
+
+        .border-dashed-top {
+            border-top: 1px dashed #327e83;
+            padding-top: 20px;
+        }
+
+        #image-gallery-image {
+            margin: 0 auto;
+            height: 100%;
+        }
+    </style>
+}
+
+@section scripts
+{
+
+    @*<script src="~/Scripts/jquery-ui.min.js"></script>
+        <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>*@
+    @*<script src="https://kendo.cdn.telerik.com/2018.3.911/js/jquery.min.js"></script>*@
+
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/iCheck")
+    <script src="~/Scripts/Plugins/Kendo/kendo.all.min.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        var totalLogImg='@logImg';
+        var commentType = "WeeklyReport";
+        var educationAttendanceScore=@Html.Raw(Model.lstWeeklyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == true).FirstOrDefault() == null ? "0" : Convert.ToDecimal((Model.lstWeeklyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == true).FirstOrDefault().Score)).ToString("F"));
+        var generalAttendanceScore='@appointmentPer.ToString("F")';
+        var localAuthorityCareID = '@Model.LocalAuthorityCareID',
+            updateoutcomeurl = "@Url.Action("UpdatePrimaryOutcomes", "DailyLog", new {area= "TeamDashboard" })";
+
+        $(function () {
+            $('.numberCircle').text(totalLogImg);
+            $("#txtFromDate").datetimepicker({ format: dateFormat, timepicker: false,scrollMonth : false });
+            $("#txtToDate").datetimepicker({ format: dateFormat, timepicker: false,scrollMonth : false });
+            $('#txtFromDate').change(function() {
+                GetAppointments();
+            });
+            $('#txtToDate').change(function() {
+                GetAppointments();
+            });
+            //$("#txtDateOfBirth").datetimepicker({ format: dateFormat, timepicker: false });
+            $("#txtReportDueDate").datetimepicker({ format: dateFormat, timepicker: false });
+            //$("#txtFromDate").datepicker({ dateFormat: 'mm/dd/yy' });
+            //$("#txtToDate").datepicker({ dateFormat: 'mm/dd/yy' });
+            //$("#txtDateOfBirth").datepicker({ dateFormat: 'mm/dd/yy' });
+            $(".datepicker").datetimepicker({ format: dateFormat, timepicker: false,scrollMonth : false });
+            if ('@Html.Raw((!UserSession.userDetails.IsSuperAdmin && Model.weeklyReport.IsPublish.HasValue)? Model.weeklyReport.IsPublish.Value:false)' == 'True') {
+                $("#frmWeeklyReports input,#frmWeeklyReports textarea,#frmWeeklyReports select").prop('disabled', true);
+            }
+            if(@Model.weeklyReport.ID<=0)
+            {
+                $('input:radio').attr('checked',false);
+            }
+            else
+            {
+                GetAppointments();
+            }
+            $(".scoretext,.inputnumber").keypress(function (e) {
+                if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                    return false;
+                }
+            });
+            $(".scoretext").keyup(function() {
+                if ($(this).val() > 10 ) {
+                    $(this).val("10");
+                    // $("#lineBAR").addClass('cunkuan_line_3');
+                }
+            });
+            SaveDataWithInterval();
+        });
+
+        function AddRow(type) {
+            var len = $("#Appintment_Box").find('.app_raw').length;
+
+            if (type == 1) {
+                var len = $("#Appintment_Box").find(".date-appoint").find('.app_raw').length;
+                $("#Appintment_Box").find(".date-appoint").append('<div class="appointments"><input data-val="false" id="lstAppointmentAttendance_' + len + '__Type" name="lstAppointmentAttendance[' + len + '].Type" value="1" type="hidden"><input data-val="true" id="IsDeleted" name="lstAppointmentAttendance[' + len + '].IsDeleted" value="false" type="hidden"><div class="separate-raw float app_raw"><div class="date-box"><input class="form-control datepicker" data-val="true" id="lstAppointmentAttendance_' + len + '__AppointmentDate" name="lstAppointmentAttendance[' + len + '].AppointmentDate" value="" type="text"> </div><div class="appoint-box"><input class="form-control" id="lstAppointmentAttendance_' + len + '__Details" name="lstAppointmentAttendance[' + len + '].Details" value="" type="text"></div><div class="attend-box"><label class="rad right-chk"><input data-val="true" data-val-required="The IsAttend field is required." id="lstAppointmentAttendance_' + len + '__IsAttend" name="lstAppointmentAttendance[' + len + '].IsAttend" value="true" type="radio"><i class="fa fa-check"></i></label><label class="rad wrong-chk"><input id="lstAppointmentAttendance_' + len + '__IsAttend" name="lstAppointmentAttendance[' + len + '].IsAttend" value="false" type="radio"> <i class="fa fa-times"></i></label></div><div class="attend-action-box"><i class="fa fa-remove fa-2" title="Remove appointment" onclick="DeleteAppointments(this)"></i></div></div></div>');
+                setTimeout(function () { $(".datepicker").datetimepicker({ format: dateFormat, timepicker: false ,scrollMonth : false}); }, 500);
+            }
+            else if (type == 2) {
+                var len = $("#Appintment_Box").find(".date-edu").find('.app_raw').length;
+                $("#Appintment_Box").find(".date-edu").append('<div class="appointments"><input data-val="false"  id="lstAppointmentAttendance_' + len + '__Type" name="lstEducationAttendance[' + len + '].Type" value="2" type="hidden"><input data-val="false"  id="IsDeleted" name="lstEducationAttendance[' + len + '].IsDeleted" value="false" type="hidden"><div class="separate-raw float app_raw"><div class="date-box"><input class="form-control datepicker" data-val="true" id="lstEducationAttendance_' + len + '__AppointmentDate" name="lstEducationAttendance[' + len + '].AppointmentDate" value="" type="text"> </div><div class="appoint-box"><input class="form-control" id="lstEducationAttendance_' + len + '__Details" name="lstEducationAttendance[' + len + '].Details" value="" type="text"></div><div class="attend-box"><label class="rad right-chk"><input data-val="true" data-val-required="The IsAttend field is required." id="lstEducationAttendance_' + len + '__IsAttend" name="lstEducationAttendance[' + len + '].IsAttend" value="true" type="radio"><i class="fa fa-check"></i></label><label class="rad wrong-chk"><input  id="lstEducationAttendance_' + len + '__IsAttend" name="lstEducationAttendance[' + len + '].IsAttend" value="false" type="radio"> <i class="fa fa-times"></i></label></div><div class="attend-action-box"><i class="fa fa-remove fa-2" title="Remove appointment" onclick="DeleteAppointments(this)"></i></div></div></div>');
+                setTimeout(function () { $(".datepicker").datetimepicker({ format: dateFormat, timepicker: false,scrollMonth : false }); }, 500);
+            }
+        }
+
+        $('.i-checks').iCheck({
+            checkboxClass: 'icheckbox_square-blue'
+        });
+
+        function PublishForm() {
+            if ($("#frmWeeklyReports").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#hdnIsAutoSave").val("false");
+                $("#frmWeeklyReports").submit();
+            }
+        }
+
+        function SubmitForm() {
+            $("#hdnIsAutoSave").val("false");
+            $("#frmWeeklyReports").submit();
+        }
+
+        function SubmitAutoSaveForm() {
+            $("#frmWeeklyReports").submit();
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+
+        $(".inputlimit").keypress(function (event) {
+            var keyCode = event.keyCode;
+            if (keyCode == 8 || keyCode == 13 || (keyCode >= 37 && keyCode == 40) || keyCode == 46) {
+                return true;
+            }
+            else {
+                var words = this.value.split(/\s+/);
+                var numWords = words.length;
+                var maxWords = 500;
+                if (numWords > maxWords) {
+                    event.preventDefault(); // Cancel event
+                }
+            }
+        });
+
+        $(".keynotlimit").keypress(function (event) {
+            var keyCode = event.keyCode;
+            if (keyCode == 8 || keyCode == 13 || (keyCode >= 37 && keyCode == 40) || keyCode == 46) {
+                return true;
+            }
+            else {
+                var words = this.value.split(/\s+/);
+                var numWords = words.length;
+                var maxWords = 500;
+                if (numWords > maxWords) {
+                    event.preventDefault(); // Cancel event
+                }
+            }
+        });
+
+        function ViewLogs()
+        {
+            if($("#txtFromDate").val() && $("#txtToDate").val())
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("ViewLogs", "WeeklyReport", new {area= "TeamDashboard" })",
+                    data:{FromDate:$("#txtFromDate").val(),ToDate:$("#txtToDate").val()},
+                    cache: false,
+                    success: function (responce) {
+                        $("#myModal").find(".modal-body").html(responce);
+                        $("#myModal").modal("show");
+                    }
+                });
+            }
+            else{
+                showAlert("warning", "Please select valid Report Period to view logs!");
+
+            }
+        }
+
+        function Delete()
+        {
+            if(confirm("Are you sure you want to delete this report?"))
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Delete", "WeeklyReport", new {area= "TeamDashboard" })",
+                    data:{ID:@Model.weeklyReport.ID},
+                    cache: false,
+                    success: function (responce) {
+                        if(responce>0)
+                            window.location.href='@Url.Action("List", "WeeklyReport", new { area = "TeamDashboard", LocalAuthorityCareID=Model.weeklyReport.LocalAuthorityCareID, viewtype="deleted" })';
+                    }
+                });
+            }
+        }
+
+        function callback(data)
+        {
+            if (data.result>0) {
+                if($("#hdnIsAutoSave").val()=="false")
+                {
+                    if(IsAutoLogout===false)
+                    {
+                        window.location.href='@Url.Action("List", "WeeklyReport",new { area= "TeamDashboard", LocalAuthorityCareID=Model.LocalAuthorityCareID })'
+                    }
+                    IsAutoLogout=false;
+                }
+                else
+                {
+                    $("#weeklyReport_ID").val(data.result);
+                }
+                //showAlert("success", data.message);
+            }
+            else {
+                showAlert("error", data.message);
+            }
+
+        }
+
+        function DeleteAppointments(e)
+        {
+            if(confirm("Are you sure you want to delete?"))
+            {
+                $(e).closest(".separate-raw").hide();
+                $(e).closest(".appointments").find("#IsDeleted").val('True');
+            }
+        }
+
+        function GetAppointments()
+        {
+            if($("#txtFromDate").val() && $("#txtToDate").val())
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GetAppointmentDetails", "WeeklyReport", new {area= "TeamDashboard" })",
+                    data:{LocalCareAuthorityID :'@Model.LocalAuthorityCareID',StartDate:$("#txtFromDate").val(),EndDate:$("#txtToDate").val()},
+                    cache: false,
+                    success: function (responce) {
+                        if(responce.data)
+                        {
+                            $("#divAppointments1").hide();
+                            $("#divAppointments2").show();
+                            $("#AddAppointments1").hide();
+                            $("#divAppointmentAttendance").html(responce.data);
+                        }
+                        else
+                        {
+
+                            $("#divAppointments2").hide();
+                            $("#divAppointments1").show();
+                            $("#AddAppointments1").show();
+                            $("#divAppointmentAttendance").html("No data found!");
+                        }
+                    }
+                });
+            }
+        }
+
+        function createChart() {
+            $("#chart").kendoChart({
+                chartArea: {
+                    width:900
+                },
+                title: {
+                    text: "@Html.Raw("Weekly Scores(" + (Model.weeklyReport != null && Model.weeklyReport.FromDate.HasValue? Model.weeklyReport.FromDate.Value.ToString("d"):"")  + " to " + (Model.weeklyReport != null && Model.weeklyReport.ToDate.HasValue? Model.weeklyReport.ToDate.Value.ToString("d"):"") + ")")"
+                },
+                legend: {
+                    position: "top",
+                    visible: true
+                },
+                seriesDefaults: {
+                    type: "column",
+                    //stack: {
+                    //    type: "100%"
+                    //}
+                },
+                series: [
+                    {
+                        name: "Score at start of placement",
+                        data:[
+                            @{
+                        if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Any())
+                            {
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c=>c.TypeID==1).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 2).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 12).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 4).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 3).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 11).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 5).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 7).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 8).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 6).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 9).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 10).FirstOrDefault().ScoreAtPlacement*10),</text>
+                            }
+                        }
+                        ]
+                    },
+                {
+                    name: "Agreed 3 Month Target",
+                    data:[
+                        @{
+                    if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Any())
+                        {
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c=>c.TypeID==1).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 2).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 12).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 4).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 3).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 11).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 5).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 7).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 8).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 6).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 9).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 10).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                        }
+                    }
+                    ]
+                },
+                    {
+                        name: "Achieved Target",
+                        data: [@Html.Raw(Model.weeklyReport.PersonalHygieneScore*10), @Html.Raw(Model.weeklyReport.CookingScore * 10),@Html.Raw(Model.weeklyReport.GeneralBudgetingScore * 10), @Html.Raw(Model.weeklyReport.SocialInteractionScore * 10), @Html.Raw(Model.weeklyReport.EmotionalWelbeingScore * 10),@Html.Raw(Model.weeklyReport.CoOperationCompilanceScore * 10),@Html.Raw(Model.weeklyReport.PhysicalHealthScore * 10),@Html.Raw(Model.weeklyReport.KnowledgeOfLocalResourcesScore * 10), @Html.Raw(Model.weeklyReport.EducationTrainingScore * 10), @Html.Raw(Model.weeklyReport.EmployementScore * 10),educationAttendanceScore,generalAttendanceScore],
+                        color: "#f3ac32"
+                    }],
+                valueAxis: {
+                    line: {
+                        visible: false
+                    },
+                    minorGridLines: {
+                        visible: true
+                    }
+                },
+                categoryAxis: {
+                    categories: ['Self-Care\n/Personal Hygiene', 'Cooking\n/Food Shopping', 'General\nBudgeting', 'Social Interaction\n/Relationships', 'Emotional\nWellbeing', 'Cooperation \n& Compliance', 'Physical\nHealth', 'Knowledge Of\n Local Resources', 'Education\n/Training', 'Employment', 'Education\n/training\nattendance', 'Appointment\nAttendance'],
+                    majorGridLines: {
+                        visible: false
+                    }
+                },
+                tooltip: {
+                    visible: true,
+                    template: "#= series.name #: #= value #%"
+                }
+            });
+
+            $("#monthly-chart").kendoChart({
+                chartArea: {
+                    width:900
+                },
+                title: {
+                    text: "@Html.Raw("Latest Month Progression(" + Model.MonthlyViewStartDate.ToString("d")  + " to " + Model.MonthlyViewEndDate.ToString("d") + ")")"
+                },
+                legend: {
+                    position: "top",
+                    visible: true
+                },
+                seriesDefaults: {
+                    type: "column",
+                    //stack: {
+                    //    type: "100%"
+                    //}
+                },
+                series: [
+                    {
+                        name: "Score at start of placement",
+                        data:[
+                            @{
+                        if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Any())
+                            {
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c=>c.TypeID==1).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 2).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 12).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 4).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 3).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 11).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 5).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 7).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 8).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 6).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 9).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 10).FirstOrDefault().ScoreAtPlacement*10),</text>
+                            }
+                        }
+                        ]
+                    },
+                {
+                    name: "Agreed 3 Month Target",
+                    data:[
+                        @{
+                    if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Any())
+                        {
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c=>c.TypeID==1).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 2).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 12).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 4).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 3).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 11).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 5).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 7).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 8).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 6).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 9).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                            <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 10).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                        }
+                    }
+                    ]
+                },
+                {
+                    name: "Achieved Target",
+                    data: [@Html.Raw(Model.weeklyReportMonthlyView.PersonalHygieneScore*10), @Html.Raw(Model.weeklyReportMonthlyView.CookingScore * 10),@Html.Raw(Model.weeklyReportMonthlyView.GeneralBudgetingScore * 10), @Html.Raw(Model.weeklyReportMonthlyView.SocialInteractionScore * 10), @Html.Raw(Model.weeklyReportMonthlyView.EmotionalWelbeingScore * 10),@Html.Raw(Model.weeklyReportMonthlyView.CoOperationCompilanceScore * 10),@Html.Raw(Model.weeklyReportMonthlyView.PhysicalHealthScore * 10),@Html.Raw(Model.weeklyReportMonthlyView.KnowledgeOfLocalResourcesScore * 10), @Html.Raw(Model.weeklyReportMonthlyView.EducationTrainingScore * 10), @Html.Raw(Model.weeklyReportMonthlyView.EmployementScore * 10),@Model.weeklyReportMonthlyView.AppointmentAttendanceScore,@Model.weeklyReportMonthlyView.GeneralAttendanceScore],
+                    color: "#f3ac32"
+                }],
+                valueAxis: {
+                    line: {
+                        visible: false
+                    },
+                    minorGridLines: {
+                        visible: true
+                    }
+                },
+                categoryAxis: {
+                    categories: ['Self-Care\n/Personal\nHygiene', 'Cooking\n/Food\n Shopping', 'General\nBudgeting', 'Social\n Interaction\n/Relationships', 'Emotional\nWellbeing', 'Cooperation \n& Compliance', 'Physical\nHealth', 'Knowledge Of\n Local \nResources', 'Education\n/Training', 'Employment', 'Education\n/training\nattendance', 'Appointments\nAttendance'],
+                    //categories: ["Self-Care/\nPersonal\nHygiene","Cooking/\nFood\nShopping","General\nBudgeting","Emotional\nWellbeing","Cooperation &\nCompliance","Social\nInteraction/\nRelationships","Physical\nhealth","Knowledge Of\nLocal\nResources","Education/\nTraining","Employment","Education/\nTraining\nAttendance","Appointment\nAttendance"],
+                    majorGridLines: {
+                        visible: false
+                    }
+                },
+                tooltip: {
+                    visible: true,
+                    template: "#= series.name #: #= value #%"
+                }
+            });
+        }
+
+        $(document).ready(createChart);
+        $(document).bind("kendo:skinChange", createChart);
+
+        function Download() {
+            window.location.href='@Html.Raw(Url.Action("GeneratePDF", "Print", new {area= "", ID = Model.weeklyReport.NewID, LocalAuthorityCareID = Model.LocalAuthorityCareID, type=Convert.ToInt32(enumReportType.WeeklyReport)}))';
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        function ManageGallary() {
+            $(document).on("click", '.log-previous, .log-next', function () {
+                var currentindex = $(this).closest(".gallary-row").attr("data-index");
+                if (!currentindex)
+                    currentindex = 0;
+                if ($(this)
+                    .attr('class').indexOf('log-previous') > 0) {
+                    if (currentindex > 0) {
+                        $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').hide();
+                        currentindex--;
+                        $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                        if (currentindex == 0) {
+                            $(this).hide();
+                        }
+                        $(this).closest(".gallary-row").find(".log-next").show();
+
+                    }
+                    else {
+                        $(this).hide();
+                        $(this).closest(".gallary-row").find(".log-next").show();
+                        $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                    }
+                } else {
+                    $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').hide();
+                    currentindex++;
+                    if ($(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').length > 0) {
+                        $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                        $(this).closest(".gallary-row").find(".log-previous").show();
+                    }
+                    else {
+                        currentindex--;
+                        $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                        $(this).hide();
+                        $(this).closest(".gallary-row").find(".log-previous").show();
+                    }
+                }
+                $(this).closest(".gallary-row").attr("data-index", currentindex);
+            });
+        }
+
+        function loadGallery(setIDs, setClickAttr) {
+            let current_image,
+                selector,
+                counter = 0;
+
+            $('#show-next-image, #show-previous-image')
+                .click(function () {
+                    if ($(this)
+                        .attr('id') === 'show-previous-image') {
+                        current_image--;
+                    } else {
+                        current_image++;
+                    }
+
+                    selector = $('[data-image-id="' + current_image + '"]');
+                    updateGallery(selector);
+                });
+
+            function updateGallery(selector) {
+                let $sel = selector;
+                current_image = $sel.data('image-id');
+                $('#image-gallery-title')
+                    .text($sel.data('title'));
+                $('#image-gallery-image')
+                    .attr('src', $sel.data('image'));
+                disableButtons(counter, $sel.data('image-id'));
+                $("#image-gallery").find(".modal-title").text("Daily log Image - " + $sel.find("img").data("date"));
+            }
+
+            if (setIDs == true) {
+                $('[data-image-id]')
+                    .each(function () {
+                        counter++;
+                        $(this)
+                            .attr('data-image-id', counter);
+                    });
+            }
+            $(setClickAttr)
+                .on('click', function () {
+                    updateGallery($(this));
+                });
+        }
+        //});
+
+        // build key actions
+        $(document)
+            .keydown(function (e) {
+                switch (e.which) {
+                    case 37: // left
+                        if ((modalId.data('bs.modal') || {})._isShown && $('#show-previous-image').is(":visible")) {
+                            $('#show-previous-image')
+                                .click();
+                        }
+                        break;
+
+                    case 39: // right
+                        if ((modalId.data('bs.modal') || {})._isShown && $('#show-next-image').is(":visible")) {
+                            $('#show-next-image')
+                                .click();
+                        }
+                        break;
+
+                    default:
+                        return; // exit this handler for other keys
+                }
+                e.preventDefault(); // prevent the default action (scroll / move caret)
+            });
+
+        function disableButtons(counter_max, counter_current) {
+            $('#show-previous-image, #show-next-image')
+                .show();
+            if (counter_max === counter_current) {
+                $('#show-next-image')
+                    .hide();
+            } else if (counter_current === 1) {
+                $('#show-previous-image')
+                    .hide();
+            }
+        }
+
+        $(document).ready(function () {
+            loadGallery(true, 'a.thumbnail');
+            ManageGallary();
+        });
+
+
+
+    </script>
+    <script src="~/Scripts/App/addcarestatus.js"></script>
+}

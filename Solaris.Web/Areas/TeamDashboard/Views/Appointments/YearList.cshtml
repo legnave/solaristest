@@ -1,0 +1,180 @@
+﻿@model Solaris.Modal.Models.AppointmentAddModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+    var localAuthority = UserSession.Current;
+}
+<section>
+    <div class="main-banner1" style="padding:10px;">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial">Current appointment attendance log</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(localAuthority.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + localAuthority.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@localAuthority.Name</h1>
+                </div>
+                <div class="right">
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(localAuthority.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + localAuthority.Photo) " class="img-responsive" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="right" style="margin-bottom:10px;">
+                            <a href="@Url.Action("TeamDashboard", "Home", new { area = "", @LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+                        </div>
+                        <div class="table-responsive" style="overflow-x:initial;">
+                            <table class="table">
+                                <thead>
+                                    <tr style="background-color:#327e83;color:white">
+                                        <th style="width:20%">Year : @Model.Year</th>
+                                        <th style="width:20%">Appointments attended</th>
+                                        <th style="width:20%">Appointments missed</th>
+                                        <th style="width:20%">Appointments deliberately missed</th>
+                                        <th style="width:20%">Attendance percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+
+                                        foreach (var data in Model.LstMonths)
+                                        {
+                                            <tr>
+                                                <td>@data.Value</td>
+                                                <td class="green">@Html.Raw(Model.AppointmentList.Where(c => c.Date.Month == Convert.ToInt32(data.Key) && c.Type == 2).Count())</td>
+                                                <td class="yellow">@Html.Raw(Model.AppointmentList.Where(c => c.Date.Month == Convert.ToInt32(data.Key) && c.Type == 3).Count())</td>
+                                                <td class="red">@Html.Raw(Model.AppointmentList.Where(c => c.Date.Month == Convert.ToInt32(data.Key) && c.Type == 4).Count())</td>
+                                                <td>
+                                                    @{ 
+                                                        if (Model.AppointmentList.Where(c => c.Date.Month == Convert.ToInt32(data.Key) && c.Type == 2).Count() > 0)
+                                                        {
+                                                            @Html.Raw((Model.AppointmentList.Where(c => c.Date.Month == Convert.ToInt32(data.Key) && c.Type == 2).Count() / Model.AppointmentList.Where(c => c.Date.Month == Convert.ToInt32(data.Key)).Count()) * 100);
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("0%")
+                                                        }
+                                                    }
+                                                </td>
+                                            </tr>
+                                                        }
+                                    }
+
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+@section Styles
+{
+    <style type="text/css">
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            margin-top: 150px;
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .left {
+                margin-top: 10px;
+            }
+
+
+            .banner-conn .right .btn-primary {
+                top: -20px;
+                position: relative;
+                margin-right: 15px;
+            }
+
+            .banner-conn .my-pro {
+                width: 150px;
+                /*height: auto;*/
+                margin: 0;
+                position: relative;
+                bottom: -15px;
+            }
+
+        .my-pro {
+            width: 150px;
+            height: 150px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn .my-pro img {
+            height: 100%;
+            width: 100%;
+            padding: 0px;
+            object-fit: cover;
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: capitalize;
+            color: #333333;
+        }
+
+        tbody td, thead th {
+            border: 1px solid #ddd;
+        }
+
+        .green {
+            background-color: #38761D;
+            color: white;
+        }
+
+        .yellow {
+            background-color: #E69138;
+            color: white;
+        }
+
+        .red {
+            background-color: #FF0000;
+            color: white;
+        }
+    </style>
+}

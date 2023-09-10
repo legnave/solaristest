@@ -1,0 +1,589 @@
+﻿@model Solaris.Modal.Models.MonthlyReportsNewViewModel
+@using Solaris.Modal.Models;
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string url = "";
+    if (Model.ViewType == "view")
+    {
+        url = Url.Action("ViewReport", "MonthlyReportNew", new { @area = "TeamDashboard" });
+    }
+    else
+    { url = Url.Action("Edit", "MonthlyReportNew", new { @area = "TeamDashboard" }); }
+    var localAuthority = UserSession.Current;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Monthly report list</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = localAuthority.NewID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-10"><span class="note-red">Note : please tick all reports required, to send in a single email</span></div>
+                <div class="col-sm-2 text-right"><a style="margin-top: 0px;margin-bottom: 16px;" href="javascript:void(0);" class="btn-primary right" onclick="OpenEmailModels(true);">Email</a></div>
+            </div>
+            <div class="row">
+                @{
+                    foreach (var year in Model.lstYears)
+                    {
+                        <div class="col-sm-4 col-xs-12">
+                            <label class="control-label text-center col-sm-12 dz-size"><h2>@year.Value</h2></label>
+                            <div class="table-responsive" style="overflow-x:initial;margin-top:50px;">
+                                <div id="@year">
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+@Html.Partial("~/Views/shared/_Email.cshtml", new Solaris.Modal.Models.EmailSendModel())
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<link href="@Url.Content("~/Content/Plugins/treeview/bootstrap-treeview.css?" + DateTime.Now.Ticks.ToString())" rel="stylesheet" />
+<link href="~/Content/Plugins/fontawesome/fontawesome.css" rel="stylesheet" />
+<style type="text/css">
+    td, th {
+        /*height: 50px;*/
+        padding: 10px;
+    }
+
+    td {
+        border-top: 1px solid rgba(48, 117, 88, 1) !important;
+    }
+
+    table {
+        border: 1px solid rgba(48, 117, 88, 1);
+        border-radius: 5px;
+        width: 100%;
+        padding: 10px;
+    }
+
+    /*td {
+        border: 1px solid #ddd;
+    }*/
+    .margin-5x {
+        margin-top: 5px;
+    }
+
+        .margin-5x a {
+            text-decoration: underline;
+            padding-right: 15px;
+        }
+</style>
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts/Plugins/treeview/bootstrap-treeview.js")"></script>
+    <script type="text/javascript">
+    @{
+        foreach (var year in Model.lstYears)
+        {
+            <text>
+        var abc_@year= [
+            {
+                text: "January",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 1).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 1))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "February",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 2).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 2))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "March",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 3).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month ==3))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "April",
+                //icon: "glyphicon glyphicon-trash",
+                selectedIcon: "glyphicon glyphicon-trash",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 4).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 4))
+        {
+            <text>
+            {
+                //icon: "glyphicon glyphicon-trash",
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "May",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 5).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 5))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "June",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 6).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 6))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "July",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 7).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 7))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "August",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 8).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 8))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "September",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 9).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 9))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "October",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 10).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 10))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "November",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 11).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true,
+                    showCheckbox:false
+                },
+                nodes: [
+                    @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 11))
+        {
+            <text>
+            {
+                text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                href:'javascript:void(0);',*@
+                @if (data.IsPublish == false || data.IsPublish == null)
+                    {
+                        <text>
+                        color: "red"
+                        </text>
+                    }
+            },
+            </text>
+        }
+                ]
+            },
+        {
+            text: "December",
+            //icon: "glyphicon glyphicon-stop",
+            //selectedIcon: "glyphicon glyphicon-stop",
+            color: "#000000",
+            backColor: "#FFFFFF",
+            href: "#node-1",
+            selectable: false,
+            tags: ['@Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 12).Count()'],
+            state: {
+                checked: false,
+                disabled: false,
+                expanded: false,
+                selected: false,
+                showTags: true,
+                showCheckbox:false
+            },
+            nodes: [
+                @foreach (var data in Model.lstMonthlyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 12))
+        {
+                <text>
+                    {
+                        text: "<span class='spnId' data-val='@data.ID'>@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</span>,")",
+                        href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text(),
+                        @*text: "<input type='checkbox' onclick='SelectCheckbox(this);' class='chkSelect'  data-val='@data.ID' /> <a style='color:inherit;' href='" +$("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.NewID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text() +"'> @Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + "</a>,")",
+                        href:'javascript:void(0);',*@
+                        @if (data.IsPublish == false || data.IsPublish == null)
+                            {
+                                <text>
+                                color: "red"
+                                </text>
+                            }
+                    },
+                    </text>
+        }
+            ]
+        }
+        ];
+
+        $('#' + @year).treeview({ data:abc_@year , showTags: true, enableLinks: true,showCheckbox: true });
+        </text>
+        }
+    }
+
+
+        function SelectCheckbox(e)
+        {
+            event.stopPropagation();
+        }
+
+        function SendEmail() {
+            if ($("#frmSendEmail").valid()) {
+                var data = [];
+                $(".fa-check-square").each(function () {
+                    data.push({ ID: $(this).closest(".list-group-item").find('.spnId').data("val"), ToEmail: $("#ToEmail").val() })
+                });
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("SendReport", "MonthlyReportNew", new {area= "TeamDashboard" })",
+                    data: { ModelList: data },
+                    cache: false,
+                    success: function (responce) {
+                        if (responce.status == true) {
+                            showAlert("success", "Email sent successfully!");
+                            $("#emailSendModal").modal("hide");
+                        }
+                        else {
+                            showAlert("error", "Email sending failed!");
+                        }
+                    }
+            });
+        }
+        }
+
+        function OpenEmailModels()
+        {
+            if ($(".treeview .fa-check-square").length == 0) {
+                showAlert("error", "Please select atleast one row to perform the action")
+            }
+            else {
+                $("#emailSendModal").modal("show");
+            }
+        }
+    </script>
+
+}
+
+

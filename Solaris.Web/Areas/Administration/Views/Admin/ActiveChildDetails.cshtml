@@ -1,0 +1,93 @@
+﻿@model List<Solaris.DAL.ActiveChildDetailsGet_Result>
+@{
+    ViewBag.Title = "ActiveChildDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Child list</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table" id="tblChildDetails">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-2">Name</th>
+                                        <th class="col-sm-2">URL</th>
+                                        <th class="col-sm-2 text-right">Active child</th>
+                                        <th class="col-sm-2 text-right">Floating support child</th>
+                                        <th class="col-sm-2 text-right">In-active child</th>
+                                        <th class="col-sm-2 text-right">Total child</th>
+                                        <th class="col-sm-2 text-right">Activation Date</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.Count() > 0)
+                                        {
+                                            foreach (var user in Model)
+                                            {
+                                                                        <tr>
+                                                                            <td>@user.ClientName</td>
+                                                                            <td>@user.SiteURL</td>
+                                                                            <td class="text-right color-green">@user.ActiveChild</td>
+                                                                            <td class="text-right color-green">@user.FloatingChild</td>
+                                                                            <td class="text-right color-red">@user.InActiveChild</td>
+                                                                            <td class="text-right">@user.TotalChild</td>
+                                                                            <th class="text-center">@user.ActivationDate</th>
+                                                                        </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    }
+
+
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+@section Styles
+{
+    <link href="~/Content/Plugins/dataTables/datatables.min.css" rel="stylesheet" />
+    <style type="text/css">
+        
+    </style>
+}
+
+@section scripts
+{
+    <script src="~/Scripts/Plugins/dataTables/datatables.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#tblChildDetails').DataTable({
+                "bLengthChange": false,
+                "bFilter": true,
+
+            });
+        });
+    </script>
+}

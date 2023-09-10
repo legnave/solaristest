@@ -1,0 +1,137 @@
+﻿@model Solaris.Web.Models.LocalAuthorityCareListModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "LocalAuthorityCareUnitDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Assigned Unit List</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-4">Name</th>
+                                        <th class="col-sm-4">Unit Name</th>
+                                        <th class="col-sm-4">Add Logs</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.lstAuthorityData.Count() > 0)
+                                        {
+                                            foreach (var data in Model.lstAuthorityData)
+                                            {
+                                                <tr>
+                                                    <td>@data.Name</td>
+                                                    <td>@data.UnitName</td>
+                                                    <td>
+                                                        <a href="javascript:void(0);" title="Add Daily Log" class="font-25px" onclick="OpenEditModel(@data.ID)"><i class="fa fa-history" aria-hidden="true"></i></a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="2" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Add Daily Log</h4>
+            </div>
+            @using (Ajax.BeginForm("AddDailyLog", "AddDailyLog", new AjaxOptions
+            {
+                InsertionMode = InsertionMode.ReplaceWith,
+                OnSuccess = "CloseDailog(data);"
+            }, new { @id = "frmDailyLogs" }))
+            {
+                <div class="modal-body" style="height:500px;">
+                    @{ Html.RenderPartial("~/Areas/Administration/Views/UnitDetails/_AddDailyLog.cshtml", Model.dailyLogs);}
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Save</button>
+                    <button type="button" class="btn btn-default" onclick="PublishForm();">Publish</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+                        }
+        </div>
+    </div>
+</div>
+@section Styles{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    <style type="text/css">
+        .font-25px {
+            font-size: 25px;
+        }
+    </style>
+}
+
+@section scripts{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/iCheck")
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
+    <script type="text/javascript">
+        function OpenEditModel(ID) {
+            $("#hdnLocalAuthorityCareID").val(ID);
+            $("#txtLogName").val("");
+            $("#txtLogDate").val("");
+            $("#txtDescription").val("");
+            $("#dailyLog_IsRelevent").prop("checked", true);
+            $("#myModal .modal-title").text("ADD DAILY LOG");
+            $('#myModal').modal('show');
+            $("#btnSave").hide();
+            $("#btnPublish").hide();
+            $("#btnCancel").hide();
+        }
+
+        function CloseDailog(responce) {
+            if (responce.status) {
+                $('#myModal').modal('hide');
+                showAlert("success", "Record saved sucessfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        function PublishForm() {
+            if ($("#frmDailyLogs").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#frmDailyLogs").submit();
+            }
+        }
+
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+            $("#txtLogDate").datetimepicker({ format: dateTimeFormat, timepicker: true, scrollMonth: false });
+        });
+    </script>
+}

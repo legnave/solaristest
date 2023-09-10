@@ -1,0 +1,205 @@
+﻿@using Solaris.Web.Helpers;
+@using Newtonsoft.Json;
+@model Solaris.Modal.Models.AssessmentModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+    int UserID = Model.AssmetUser.UID;
+    var strParentCat = JsonConvert.SerializeObject(Model.LstQuestionCategory);
+    var strChildCat = JsonConvert.SerializeObject(Model.LstQuestionType);
+}
+@functions{
+    public bool GetCheckedAnswer(int QCID, int QTID, int AID, int UID)
+    {
+        var obj = Model.AnsModel.LstUserAnswer.FirstOrDefault(c => c.QCID == QCID && c.QTID == QTID && c.AID == AID && c.UserID == UID);
+        return obj == null ? false : true;
+    }
+
+    public bool GetCheckedSubAnswer(int QCID, int QTID, int AID, int SAID, int UID)
+    {
+        var obj = Model.AnsModel.LstUserAnswer.FirstOrDefault(c => c.QCID == QCID && c.QTID == QTID && c.AID == AID && c.SAID == SAID && c.UserID == UID);
+        return obj == null ? false : true;
+    }
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>INDEPENDENT LIVING SKILLS ASSESSMENT</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;"><b>Child Name </b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Date Of Birth</b></td>
+                <td>@Html.Raw(Model.AssmetUser.DOB.HasValue ? Model.AssmetUser.DOB.Value.ToString("d") : "")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="2"><b>PERSON(S) INVOLVED IN LIFE SKILLS ASSESSMENT AND DATES OF ASSESSMENT</b> </th>
+            </tr>
+            <tr>
+                <td style="padding:10px" colspan="2">
+                    @Html.Raw(Html.Encode(Model.AssmetUser.Name1).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+            <tr>
+                <td style="padding:10px" colspan="2">
+                    @Html.Raw(Html.Encode(Model.AssmetUser.Name2).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+            <tr>
+                <td style="padding:10px" colspan="2">
+                    @Html.Raw(Html.Encode(Model.AssmetUser.Name3).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+            <tr>
+                <td style="padding:10px" colspan="2">
+                    @Html.Raw(Html.Encode(Model.AssmetUser.Name4).Replace("\n", "<br />"))
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Date Of Assessment </b></td>
+                <td>@Html.Raw(Model.AssmetUser.DateOfAssessment.HasValue ? Model.AssmetUser.DateOfAssessment.Value.ToString("d") : "")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <div class="table-responsive" style="overflow-x:initial">
+        <div style="background-color:#2EA3AB;color:white;text-align:left;font-size:30px;padding:10px">Category Details</div>
+        <div id="AssessmentData">
+            @{
+
+                int tot = Model.LstQuestionCategory.Count();
+                int cnt = 1;
+                foreach (var QC in Model.LstQuestionCategory)
+                {
+                    <section id="">
+                        <table class="table" id="@QC.Title.ToLower()" style="width:100%;font-size:25px;margin-top:10px;">
+                            <tbody>
+                                <tr style="background-color:#388e94;color:white;">
+                                    <td>
+                                        @Html.Raw("Category " + QC.Title + ": " + QC.Description)
+                                    </td>
+                                </tr>
+                                @foreach (var QT in Model.LstQuestionType)
+                                {
+                                    foreach (var AR in Model.LstAnswerRequired.Where(c => c.QCID == QC.QCID && c.QTID == QT.QTID))
+                                    {
+                                        <tr style="background-color:antiquewhite">
+                                            <td>@Html.Raw(QT.Type + " - " + AR.Description + " :")</td>
+                                        </tr>
+                                        int i = 0;
+                                        foreach (Solaris.DAL.AnswerGet_Result Ans in Model.LstAnswer)
+                                        {
+                                            if (Ans.ARID == AR.ARID)
+                                            {
+                                                <tr>
+                                                    <td style="padding-left : 25px">
+                                                        <input type="checkbox" name="LstUserAnswer[@(i)].AID" style="transform: scale(2);-ms-transform: scale(2);-webkit-transform: scale(2);padding: 10px; " data-category="@QC.Title" data-child="@QT.Type" class="@QT.Type.ToLower()" value="@(Ans.AID)" @(GetCheckedAnswer(QC.QCID, QC.QCID, Ans.AID, UserID) ? "checked=checked" : "") />
+                                                        @Html.Raw(Ans.Name)
+                                                    </td>
+                                                </tr>
+                                                int j = 0;
+                                                foreach (var SAns in Model.LstSubAnswer)
+                                                {
+                                                    if (SAns.AID == Ans.AID)
+                                                    {
+                                                        <tr>
+                                                            <td style="padding-left : 45px">
+                                                                <input type="checkbox" name="LstSubAnswer[@(j)].SAID" value="@(SAns.SAID)" @(GetCheckedSubAnswer(QC.QCID, QC.QCID, Ans.AID, SAns.SAID, UserID) ? "checked=checked" : "") />
+                                                                <input type="hidden" name="LstSubAnswer[@(j)].AID" value="@(Ans.AID)" />
+                                                                @Html.Raw(SAns.Name)
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                    j++;
+                                                }
+                                            }
+                                            i++;
+                                        }
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </section>
+                    cnt++;
+                }
+            }
+            <h3></h3>
+            @*<section>
+                <table class="table" id="conclusion" style="width:100%;font-size:25px;">
+                    <tr style="background-color:#388e94;color:white;">
+                        <td></td>
+                        <td>Category</td>
+                        <td colspan="4">Date Skill Attained</td>
+                    </tr>
+                    <tr style="background-color:antiquewhite">
+                        <td></td>
+                        <td></td>
+                        <td>Basic</td>
+                        <td>INT.</td>
+                        <td>ADV.</td>
+                        <td>EXCEL</td>
+                    </tr>
+                    @foreach (var QC in Model.LstQuestionCategory)
+                    {
+                        <tr>
+                            <td>@QC.Title</td>
+                            <td>@QC.Description</td>
+                            <td>
+                                <input type="checkbox" id="@Html.Raw(QC.Title.ToLower() +"_" +"basic")" disabled style="transform: scale(2);-ms-transform: scale(2);-webkit-transform: scale(2);padding: 10px; " />
+                            </td>
+                            <td>
+                                <input type="checkbox" id="@Html.Raw(QC.Title.ToLower() +"_" +"intermediate")" disabled style="transform: scale(2);-ms-transform: scale(2);-webkit-transform: scale(2);padding: 10px; " />
+                            </td>
+                            <td>
+                                <input type="checkbox" id="@Html.Raw(QC.Title.ToLower() + "_" + "advanced")" disabled style="transform: scale(2);-ms-transform: scale(2);-webkit-transform: scale(2);padding: 10px; " />
+                            </td>
+                            <td>
+                                <input type="checkbox" id="@Html.Raw(QC.Title.ToLower() +"_" +"exceptional")" disabled style="transform: scale(2);-ms-transform: scale(2);-webkit-transform: scale(2);padding: 10px; " />
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </section>*@
+        </div>
+
+
+    </div>
+</div>
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+    function GetConclision() {
+        var ctrParentCat = JSON.parse($("#lst1").html('@strParentCat').html());
+        $("#lst1").html("");
+        var strChildCat = JSON.parse($("#lst1").html('@strChildCat').html());
+        ctrParentCat.forEach(function (p) {
+            strChildCat.forEach(function (c) {
+                if ($("#" + p.Title.toLowerCase()).find("." + c.Type.toLowerCase() + ":checked").length > 0) {
+                    $("#" + p.Title.toLowerCase() + "_" + c.Type.toLowerCase()).prop("checked", true);
+                }
+                else {
+                    $("#" + p.Title.toLowerCase() + "_" + c.Type.toLowerCase()).prop("checked", false);
+                }
+            });
+        });
+
+    }
+
+    $(document).ready(function () {
+        GetConclision();
+    });
+</script>

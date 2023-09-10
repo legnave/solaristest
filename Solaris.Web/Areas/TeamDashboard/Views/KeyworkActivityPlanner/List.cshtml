@@ -1,0 +1,203 @@
+﻿@model List<Solaris.DAL.KeyworkActivityPlannerGet_Result>
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+    string viewType = Request.QueryString["viewtype"];
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Weekly key work & activity planner </h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = localAuthority.NewID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="row">
+                            <div class="col-sm-10" style="padding-top:25px;"><span class="note-red">Note : please tick all reports required, to send in a single email</span></div>
+                            <div class="col-sm-2 text-right"><a href="javascript:void(0);" class="btn-primary right" onclick="OpenEmailModel();">Email</a></div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive" style="overflow-x:initial">
+                                <table class="table" id="tblDataList">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:3%;"></th>
+                                            <th style="width:15%;">User</th>
+                                            <th style="width:25%;">Date Of creation</th>
+                                            <th style="width:45%;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            if (Model != null && Model.Count() > 0)
+                                            {
+                                                foreach (var data in Model)
+                                                {
+                                                    <tr>
+                                                        <td><input type="checkbox" id="chkSelect" data-val="@data.ID" data-localid="@data.LocalAthorityCareID" /></td>
+                                                        <td>@data.UserName</td>
+                                                        <td>@data.FromDate.Value.ToString("d")  @data.ToDate.Value.ToString("d") </td>
+                                                        <td>
+                                                            Key work session planner |
+
+                                                            @if (viewType != "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsEdit == true).Count() > 0))
+                                                            {
+                                                                <text>
+                                                                    <a href="@Url.Action("Add", "KeyworkActivityPlanner", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID, viewType = "edit" })">Edit</a> |
+                                                                </text>
+                                                            }
+
+                                                            @if (viewType == "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0))
+                                                            {
+                                                                <text>
+                                                                    <a href="@Url.Action("Add", "KeyworkActivityPlanner", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID, viewType = "view" })">View</a> |
+                                                                </text>
+                                                            }
+                                                            @*@if (viewType != "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0))
+        {
+            <text>
+                <a href="@Url.Action("GeneratePDF", "Print", new { area="",@ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID,type=Convert.ToInt32(enumReportType.KeyworkReport) })">Download</a> |
+            </text>
+        }*@
+                                                            @if (viewType != "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsDelete == true).Count() > 0))
+                                                            {
+                                                                <text>
+                                                                    <a href="javascript:void(0)" onclick="Delete('@data.ID');">Delete</a>&nbsp;|&nbsp;
+                                                                </text>
+                                                            }
+                                                            @if (!data.KeyworkPlannerReviewID.HasValue)
+                                                            {
+                                                                <text>
+                                                                    <a href="@Url.Action("Review", "KeyworkActivityPlannerReview", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID, viewType = "edit" })" class="@Html.Raw(DateTime.Now.AddDays(-7)>data.CreatedDate?"error":"")">Generate review</a> |
+                                                                </text>
+
+                                                            }
+                                                            @if ((userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0) && (data.IsPublish == false))
+                                                            {
+                                                                <text>
+                                                                    <label class="error">Unpublished</label>
+                                                                </text>
+                                                            }
+                                                            @if (data.KeyworkPlannerReviewID.HasValue)
+                                                            {
+                                                                <br />
+                                                                @:Key work session review |
+                                                                if (viewType != "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsEdit == true).Count() > 0))
+                                                                {
+                                                                    <text>
+                                                                        <a href="@Url.Action("Review", "KeyworkActivityPlannerReview", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID, viewType = "edit" })">Edit</a> |
+                                                                    </text>
+                                                                }
+                                                                if (viewType == "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0))
+                                                                {
+                                                                    <text>
+                                                                        <a href="@Url.Action("Review", "KeyworkActivityPlannerReview", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID, viewType = "view" })">View</a> |
+                                                                    </text>
+                                                                }
+                                                                @*@if (viewType != "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0))
+            {
+                <text>
+                    <a href="@Url.Action("GeneratePDF", "Print", new { area="",@ID = data.ID, LocalAuthorityCareID = data.LocalAthorityCareID,type=Convert.ToInt32(enumReportType.KeyworkReportReview) })">Download</a> |
+                </text>
+            }*@
+                                                                if (viewType != "view" && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsDelete == true).Count() > 0))
+                                                                {
+                                                                    <text>
+                                                                        <a href="javascript:void(0)" onclick="DeleteSessionReview('@data.ID');">Delete</a>
+                                                                    </text>
+                                                                }
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <tr>
+                                                    <td colspan="4" class="text-center">No Data Found</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@Html.Partial("~/Views/shared/_Email.cshtml", new Solaris.Modal.Models.EmailSendModel())
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<script type="text/javascript">
+    function Delete(ID) {
+        if (confirm("Are you sure you want to delete this report?")) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Delete", "KeyworkActivityPlanner", new {area= "TeamDashboard" })",
+                data: { ID: ID },
+                cache: false,
+                success: function (responce) {
+                    if (responce > 0)
+                        window.location.reload();
+                }
+            });
+        }
+    }
+
+    function DeleteSessionReview(ID)
+        {
+            if(confirm("Are you sure you want to delete this report?"))
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Delete", "KeyworkActivityPlannerReview", new {area= "TeamDashboard" })",
+                    data:{ID:ID},
+                    cache: false,
+                    success: function (responce) {
+                        if (responce > 0)
+                            window.location.reload();
+                    }
+                });
+            }
+        }
+
+
+    function SendEmail() {
+        if ($("#frmSendEmail").valid()) {
+            var data = [];
+            $("#tblDataList input[type=checkbox]:checked").each(function () {
+                data.push({ NewID: $(this).data("val"), LocalAuthorityCareID: $(this).data("localid"), ToEmail: $("#ToEmail").val() })
+            });
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("SendReport", "KeyworkActivityPlanner", new {area= "TeamDashboard" })",
+                data: { ModelList: data },
+            cache: false,
+            success: function (responce) {
+                if (responce.status==true) {
+                    showAlert("success", "Email sent successfully!");
+                    $("#emailSendModal").modal("hide");
+                }
+                else {
+                    showAlert("error", "Email sending failed!");
+                }
+            }
+        });
+    }
+    }
+</script>

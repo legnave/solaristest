@@ -1,0 +1,223 @@
+﻿@model Solaris.Modal.Models.UnitDetailsDataModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "DailyLogList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Unit list</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-1"></th>
+                                        <th class="col-sm-4"><b>Unit name</b></th>
+                                        <th class="col-sm-2"><b>Postcode</b></th>
+                                        <th class="col-sm-2"><b>Bedrooms</b></th>
+                                        <th class="col-sm-3"><b>Vacant rooms</b></th>
+                                        @*<th class="col-sm-2">Action</th>*@
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.lstUnitDetails.Count() > 0)
+                                        {
+                                            foreach (var data in Model.lstUnitDetails)
+                                            {
+                                                <tr>
+                                                    <td><i class="fa fa-plus" aria-hidden="true" onclick="toggle(@data.ID,this)"></i></td>
+                                                    <td>@data.Name</td>
+                                                    <td>@data.Postcode</td>
+                                                    <td>@data.NumberOfBedrooms</td>
+                                                    <td>@data.NumberOfVacantRooms</td>
+                                                </tr>
+                                                <tr id="child_@data.ID" class="child_raw">
+                                                    <td colspan="5" class="child_raw_padding">
+                                                        <table class="table">
+                                                            <tr>
+                                                                <th style="border-top:none"><b>Child residents</b></th>
+                                                                <th style="border-top:none"><b>Action</b></th>
+                                                            </tr>
+                                                            @{
+                                                                if (Model.lstLocalAuthority.Where(c => c.LocationID == data.ID).Count() > 0)
+                                                                {
+                                                                    foreach (var localAuthority in Model.lstLocalAuthority.Where(c => c.LocationID == data.ID))
+                                                                    {
+                                                                        <tr>
+                                                                            <td>
+                                                                                @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 2 && c.IsView == true).Count() > 0)
+                                                                                {
+                                                                                    <text>
+                                                                                        <a href="@Url.Action("ViewLog", "DailyLog", new { area = "TeamDashboard", LocalAuthorityCareID = localAuthority.NewID })">@localAuthority.Name</a>
+                                                                                    </text>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <label>@localAuthority.Name</label>
+                                                                                }
+                                                                            </td>
+                                                                            <td>
+                                                                                @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 2 && c.IsAdd == true).Count() > 0)
+                                                                                {
+                                                                                    <text>
+                                                                                        <a href="javascript:void(0);" title="Add Daily Log" class="font-25px" onclick="OpenEditModel('@localAuthority.NewID')"><i class="fa fa-history" aria-hidden="true"></i></a>
+                                                                                    </text>
+                                                                                }
+                                                                            </td>
+                                                                        </tr>
+                                                                    }
+                                                                }
+                                                                else
+                                                                {
+                                                                    <text>
+                                                                        <tr>
+                                                                            <td colspan="2" class="text-center">No data found</td>
+                                                                        </tr>
+                                                                    </text>
+                                                                }
+                                                            }
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                                    }
+                                                                }
+                                                                else
+                                                                {
+                                                                    <tr>
+                                                                        <td colspan="5" class="text-center">No Data Found</td>
+                                                                    </tr>
+                                                                }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Add Daily Log</h4>
+            </div>
+            @using (Ajax.BeginForm("AddDailyLog", "UnitDetails", new AjaxOptions
+            {
+                InsertionMode = InsertionMode.ReplaceWith,
+                OnSuccess = "CloseDailog(data);"
+            }, new { @id = "frmDailyLogs" }))
+            {
+                <div class="modal-body" style="height:400px;">
+                    @{ Html.RenderPartial("~/Areas/Administration/Views/UnitDetails/_AddDailyLog.cshtml", Model.dailyLogDetails);}
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Save</button>
+                    <button type="button" class="btn btn-default" onclick="PublishForm();">Publish</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+                        }
+        </div>
+    </div>
+</div>
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    <style type="text/css">
+        .child_raw {
+            display: none;
+        }
+
+        .child_raw_padding {
+            padding: 30px !important;
+            border: 1px solid #ddd;
+        }
+
+        .fa {
+            cursor: pointer;
+        }
+
+        .font-25px {
+            font-size: 25px;
+        }
+    </style>
+}
+@section scripts
+{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/iCheck")
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
+    <script type="text/javascript">
+        function toggle(id, e) {
+            var currId = $(".fa-minus").closest('tr').next('tr').attr("id");
+            var nextid = "child_" + id;
+            if (currId != nextid) {
+                $(".fa-minus").closest('tr').next('tr').slideUp("fast");
+                $(".fa-minus").toggleClass("fa-minus");
+            }
+            $("#child_" + id).slideToggle("fast", "swing", function () {
+                $(e).toggleClass("fa-minus");
+            });
+
+        }
+
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+            //$("#txtLogDate").datetimepicker({ format: dateFormat, timepicker: false });
+        });
+        function OpenEditModel(ID) {
+            $("#hdnLocalAuthorityCareID").val(ID);
+            $("#txtLogName").val("");
+            $("#txtLogDate").val("");
+            $("#txtDescription").val("");
+            $("#dailyLog_IsRelevent").prop("checked", false);
+            $("#dailyLog_IsRelevent").iCheck('update');
+            $("#myModal .modal-title").text("ADD DAILY LOG");
+            $('#myModal').modal('show');
+            $("#btnSave").hide();
+            $("#btnPublish").hide();
+            $("#btnCancel").hide();
+        }
+
+        function CloseDailog(responce) {
+            if (responce.status) {
+                $('#myModal').modal('hide');
+                showAlert("success", "Record saved sucessfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        function PublishForm() {
+            if ($("#frmDailyLogs").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#frmDailyLogs").submit();
+            }
+        }
+
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+            $("#txtLogDate").datetimepicker({ format: 'H:i', datepicker: false, scrollMonth: false });
+        });
+    </script>
+}
+

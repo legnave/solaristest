@@ -1,0 +1,1039 @@
+﻿@model Solaris.Modal.Models.MonthlyReporsNewModel
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+    string occuredOnce = "Occured once";
+    string occuredMultiple = "Occured more than once";
+    int imgid = 0;
+    int logImg = 0;
+    bool IsLogAttached = Model.lstRelaventDailyLogs != null && Model.lstRelaventDailyLogs.Any(c => !string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2));
+}
+
+<section>
+    @*<div class="main-banner" style="display:none">
+            <div class="container">
+                <h1>Weekly report</h1>
+                <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to team dashboard</a>
+            </div>
+        </div>*@
+    <div class="main-banner1" style="margin-top:150px;padding:10px;">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial">Monthly report</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + Model.localAuthorityDetails.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@Model.localAuthorityDetails.Name</h1>
+                </div>
+                <div class="right">
+                    @if (Model.lstRelaventDailyLogs != null && Model.lstRelaventDailyLogs.Any(c => c.IsRelevent == true && (!string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2))))
+                    {
+                        Model.IsFirst = true;
+                        <div class="my-pro gallary-row" style="margin-right:40px;">
+                            <div class="row ">
+                                <div class="col-sm-12 col-xs-12 thumb">
+                                    <div class="numberCircle"> @logImg</div>
+                                    @{
+                                        logImg = 0;
+                                        foreach (var log in Model.lstRelaventDailyLogs.Where(c => c.IsRelevent == true && (!string.IsNullOrEmpty(c.FileName1) || !string.IsNullOrEmpty(c.FileName2))))
+                                        {
+                                            if (!string.IsNullOrEmpty(log.FileName1))
+                                            {
+                                                <a class="thumbnail img-wrap" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/DailyLog/@log.FileName1" data-target="#image-gallery" style='@Html.Raw(Model.IsFirst ? "height:140px;" : "display:none;height:140px;")' data-log-id="@logImg">
+                                                    <img class="img-thumbnail" src="/content/images/DailyLog/@log.FileName1" alt=" " style="min-height:100px !important" data-date="@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("d"):"")" />
+                                                </a>
+                                                { Model.IsFirst = false; imgid = imgid + 1; logImg = logImg + 1; }
+                                            }
+                                            if (!string.IsNullOrEmpty(log.FileName2))
+                                            {
+                                                <a class="thumbnail img-wrap" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/DailyLog/@log.FileName2" data-target="#image-gallery" style='@Html.Raw(Model.IsFirst ? "height:140px;" : "display:none;height:140px;")' data-log-id="@logImg">
+                                                    <img class="img-thumbnail" src="/content/images/DailyLog/@log.FileName2" alt=" " style="min-height:100px !important" data-date="@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("d"):"")" />
+                                                </a>
+                                                { Model.IsFirst = false; imgid = imgid + 1; logImg = logImg + 1; }
+                                            }
+                                            @*else
+                                                {
+                                                    <a style="height:140px;" class="thumbnail" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/defaultimg.png" data-target="#image-gallery" data-log-id="@logImg">
+                                                        <img class="img-thumbnail" src="/content/images/defaultimg.png" alt=" " />
+                                                        @{ imgid = imgid + 1; }
+                                                    </a>
+                                                                }*@
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:5px;">
+                                <div class="col-sm-6 col-xs-6">
+                                    <button type="button" class="btn btn-secondary float-left log-previous" style="display: inline-block;float:left">
+                                        <i class="fa fa-arrow-left"></i>
+                                    </button>
+                                </div>
+                                <div class="col-sm-6 col-xs-6">
+                                    <button type="button" class="btn btn-secondary float-right log-next" style="float:right;">
+                                        <i class="fa fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + Model.localAuthorityDetails.Photo) " class="img-responsive" alt="" />
+                        @*<img src="/Content/Images/sample.jpg" class="img-responsive" alt="" />*@
+                    </div>
+                </div>
+                @*<div style="text-align: center;margin-top: 40px;font-size: 32px;font-weight: 700;font-family: Arial;">Weekly Report</div>*@
+            </div>
+        </div>
+    </div>
+    <div class="inner-content weekly-report">
+        <div class="container">
+            @{
+                Html.RenderPartial("~/Views/Shared/_primaryoutcomes.cshtml", Model.localAuthorityDetails);
+            }
+            <div class="right" style="@Html.Raw(IsLogAttached?"margin-top:40px":"")">
+                <a href="@Url.Action("List", "MonthlyReportNew", new { @area = "TeamDashboard", localAuthorityCareID = Model.LocalAuthorityCareID,viewtype="view" })" class="btn-primary" id=""><i class="fa fa-reply"></i>  Return to List</a>
+                <button type="button" class="btn-primary" style="margin-bottom:10px;" data-toggle="modal" data-target="#myModal">View Logs</button>
+                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#emailModal" style="margin-bottom:10px;><i class=" fa fa-envelope"></i> Email</a>
+                <a href="#" class="btn-primary shadownone" onclick="print();"><i class="fa fa-print"></i>Print</a>
+                <a href="#" class="btn-primary shadownone" onclick="Download();"><i class="fa fa-download"></i> Download</a>
+            </div>
+            <div class="inner-forms float">
+                <div class="row">
+                    <div class="col-sm-9 col-xs-12">
+                        <div class="funkyradio care-sts margintop-zero">
+                            <h6><i class="fa fa-calendar"></i> Period: <span id="spnReportContent"> @Model.monthlyReport.FromDate.Value.ToString("d") to @Model.monthlyReport.ToDate.Value.ToString("d")</span></h6>
+                            @*<h6><i class="fa fa-birthday-cake"></i> Date Of Birth: @Html.Raw(UserSession.Current.DOB.HasValue ? UserSession.Current.DOB.Value.ToString("d") : "-") </h6>*@
+                            <h6><i class="fa fa-pencil-square-o"></i> Report by: @Model.monthlyReport.CreatedBy</h6>
+                            @*<h6><i class="fa fa-birthday-cake"></i> Report Due Date : @Html.Raw(Model.monthlyReport.ReportDueDate.HasValue ? Model.monthlyReport.ReportDueDate.Value.ToString("d") : "")</h6>*@
+                            @*<a href="#" class="btn-primary shadownone"><i class="fa fa-envelope"></i> Email</a>
+                                <a href="#" class="btn-primary shadownone"><i class="fa fa-print"></i> Print</a>*@
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-12">
+                        @*<a href="#" class="btn-primary shadownone"><i class="fa fa-envelope"></i> Email</a>
+                            <a href="#" class="btn-primary shadownone"><i class="fa fa-print"></i> Print</a>*@
+                    </div>
+                    <div class="col-lg-12 col-lg-12 left profile-creator">
+                        <h3 class="left" style="background:#327e83 !important;margin-bottom:0px;">Side Notes</h3>
+                        <div class="border-box">
+                            <div class="form-group">
+                                <span>@Model.monthlyReport.SideNotes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            @*<div class="table-responsive">
+                                    <table class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr valign="midle">
+                                                <th>Personal skills & essential development. <strong>(Weekly)</strong></th>
+                                                <th>% score <strong>(Scale of 1-10)</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Self-Care/Personal Hygiene</td>
+                                                <td>@Html.Raw(Model.monthlyReport.PersonalHygieneScore * 10)%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Cooking/Budgeting</td>
+                                                <td>@Html.Raw(Model.monthlyReport.CookingScore * 10)%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Emotional Wellbeing</td>
+                                                <td>@Html.Raw(Model.monthlyReport.EmotionalWelbeingScore * 10)%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Social Interaction/Relationship</td>
+                                                <td>@Html.Raw(Model.monthlyReport.SocialInteractionScore * 10)%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Physical Health</td>
+                                                <td>@Html.Raw(Model.monthlyReport.PhysicalHealthScore * 10)%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Education/Training</td>
+                                                <td>@Html.Raw(Model.monthlyReport.EducationTrainingScore * 10)%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Employement</td>
+                                                <td>@Html.Raw(Model.monthlyReport.EmployementScore * 10)%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>*@
+                            <div class="chart-raw float" style="border:solid black 1px;">
+                                @*<img class="img-responsive" src="~/Content/Images/weekly-report.jpg" alt="" />*@
+                                @*<canvas id="myChart" width="100" height="100" style="width:100%;height:500px !important;"></canvas>*@
+                                <div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>
+                            </div>
+                            <div class="border-box float padding-15">
+                                <div class="table-responsive float score-table">
+                                    <table class="table table-bordered table-striped">
+                                        <tbody>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Self - Care / Personal Hygiene</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.PersonalHygiene</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.PersonalHygieneScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Cooking / Food Shopping</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.Cooking</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.CookingScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>General Budgeting</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.GeneralBudgeting</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.GeneralBudgetingScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Social Interaction / Relationships</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.SocialInteraction</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.SocialInteractionScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Emotional Wellbeing</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.EmotionalWelbeing</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.EmotionalWelbeingScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Cooperation & Compliance</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.CoOperationCompilance</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.CoOperationCompilanceScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Physical Health</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.PhysicalHealth</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.PhysicalHealthScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Knowledge Of Local Resources</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.KnowledgeOfLocalResources</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.KnowledgeOfLocalResourcesScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Education / Training</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.EducationTraining</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.EducationTrainingScore</strong></h6>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-sm-4"><h3>Employment</h3></td>
+                                                <td>
+                                                    <p>@Model.monthlyReport.Employement</p>
+                                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>@Model.monthlyReport.EmployementScore</strong></h6>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            @*<div class="profile-creator sec-col float">
+                                    <h3>Behaviour / Cooperation</h3>
+                                    <p>@Model.monthlyReport.coo</p>
+                                    <h6 class="score"><i class="fa fa-line-chart"></i> Scale of 1-10 score: <strong>9</strong></h6>
+                                </div>*@
+
+
+
+                            <div class="table-responsive float keywork-session-raw">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr valign="midle">
+                                            <th valign="midle"><strong>Summary of key work sessions</strong></th>
+                                            <th valign="midle"><strong> @Model.monthlyReport.HoursAcrossWeek Hours with @Model.monthlyReport.KeyworkDeleveredBy  </strong></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><b>Details of session</b></td>
+                                            <td>@Model.monthlyReport.KeyworkSession</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Outcome of session</b></td>
+                                            <td>@Model.monthlyReport.OutcomeAction</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Follow up action</b></td>
+                                            <td>@Model.monthlyReport.FollowupAction</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-responsive float attendance-raw">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr valign="midle">
+                                            <th><strong>Dates</strong></th>
+                                            <th><strong>GENERAL APPOINTMENTS - MISSED ATTENDANCE</strong></th>
+                                            <th><strong>Attended/Missed</strong></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var attendance in Model.lstAppointment.Where(c => c.Type == 1))
+                                        {
+                                            <tr>
+                                                <td class="col-sm-2"><b>@Html.Raw(attendance.AppointmentDate.HasValue ? attendance.AppointmentDate.Value.ToString("d") : "")</b></td>
+                                                <td class="col-sm-6"><span>@attendance.Details</span></td>
+                                                <td><img class="img-responsive ic-tick" src="@Html.Raw(attendance.IsAttend.HasValue && attendance.IsAttend.Value ? "/Content/Images/green-tick.png" : "/Content/Images/red-cross.png")" alt="" /></td>
+                                                @*<td><span>Optician appointment</span><img class="img-responsive ic-tick" src="~/Content/Images/green-tick.png " alt="" /></td>*@
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                                <div class="float">
+                                    <div class="mark-show"><span>Attended appointments: @Html.Raw(Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 1 && c.IsAttend == true).FirstOrDefault() == null ? 0 : Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 1 && c.IsAttend == true).FirstOrDefault().Score)%</span> <img class="img-responsive ic-tick" src="images/green-tick.png " alt="" /></div>
+                                    @*<div class="mark-show"><span>Missed appointment: @Html.Raw(Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 1 && c.IsAttend == false).FirstOrDefault()==null?0: Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 1 && c.IsAttend == false).FirstOrDefault().Score)%</span> <img class="img-responsive ic-tick" src="images/red-cross.png" alt="" /></div>*@
+                                </div>
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr valign="midle">
+                                            <th><strong>Dates</strong></th>
+                                            @*<th><strong>Education /training attendance</strong></th>*@
+                                            <th><strong>EDUCATION / TRAINING - MISSED ATTENDANCE</strong></th>
+                                            <th><strong>Attended/Missed</strong></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var attendance in Model.lstAppointment.Where(c => c.Type == 2))
+                                        {
+                                            <tr>
+                                                <td class="col-sm-2"><b>@Html.Raw(attendance.AppointmentDate.HasValue ? attendance.AppointmentDate.Value.ToString("d") : "")</b></td>
+                                                <td class="col-sm-6"><span>@attendance.Details</span></td>
+                                                <td><img class="img-responsive ic-tick" src="@Html.Raw(attendance.IsAttend.HasValue && attendance.IsAttend.Value? "/Content/Images/green-tick.png" : "/Content/Images/red-cross.png")" alt="" /></td>
+                                            </tr>
+                                        }
+                                </table>
+                                <div class="float">
+                                    <div class="mark-show"><span>Attended education/training: @Html.Raw(Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == true).FirstOrDefault() == null ? 0 : Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == true).FirstOrDefault().Score)%</span> <img class="img-responsive ic-tick" src="images/green-tick.png " alt="" /></div>
+                                    @*<div class="mark-show"><span>Missed appointment: @Html.Raw(Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == false).FirstOrDefault()==null?0: Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == false).FirstOrDefault().Score)%</span> <img class="img-responsive ic-tick" src="images/red-cross.png" alt="" /></div>*@
+                                </div>
+                            </div>
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr valign="midle">
+                                        <th valign="middle" class="col-sm-4"><strong>Behaviour statistics</strong></th>
+                                        <th valign="middle" class="col-sm-4"><strong></strong></th>
+                                        <th valign="middle" class="col-sm-4"><strong></strong></th>
+                                    </tr>
+                                    @if (Model.statisticBehavioursDetails.BullyingOnce || Model.statisticBehavioursDetails.BullyingMultiple)
+                                    {
+                                        <tr>
+                                            <td>Bullying</td>
+                                            <td>
+                                                @Html.Raw(Model.statisticBehavioursDetails.BullyingOnce ? occuredOnce : "-")
+                                            </td>
+                                            <td>
+                                                @Html.Raw(Model.statisticBehavioursDetails.BullyingMultiple ? occuredMultiple : "-")
+                                            </td>
+                                        </tr>
+                                    }
+
+                                    @if (Model.statisticBehavioursDetails.FireSettingOnce || Model.statisticBehavioursDetails.FireSettingMutiple)
+                                    {
+                                        <tr>
+                                            <td>Fire Setting</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.FireSettingOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.FireSettingMutiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.CriminalOnce || Model.statisticBehavioursDetails.CriminalMultiple)
+                                    {
+                                        <tr>
+                                            <td>Criminal Damage</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.CriminalOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.CriminalMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.PropertyOnce || Model.statisticBehavioursDetails.PropertyMultiple)
+                                    {
+                                        <tr>
+                                            <td>Property Damage</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.PropertyOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.PropertyMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.DrugSubstanceUseOnce || Model.statisticBehavioursDetails.DrugSubstanceUseMultiple)
+                                    {
+                                        <tr>
+                                            <td>Drug/Substance Use</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.DrugSubstanceUseOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.DrugSubstanceUseMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.GrugDealingOnce || Model.statisticBehavioursDetails.GrugDealingMultiple)
+                                    {
+                                        <tr>
+                                            <td>Drug Dealing</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.GrugDealingOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.GrugDealingMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.RacialAbuseonce || Model.statisticBehavioursDetails.RacialAbuseMultiple)
+                                    {
+                                        <tr>
+                                            <td>Racial Abuse</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.RacialAbuseonce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.RacialAbuseMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.VerbalAbuseOnce || Model.statisticBehavioursDetails.VerbalAbuseMultiple)
+                                    {
+                                        <tr>
+                                            <td>Verbal Abuse</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.VerbalAbuseOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.VerbalAbuseMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.ArgumentOnce || Model.statisticBehavioursDetails.ArgumentMultiple)
+                                    {
+                                        <tr>
+                                            <td>Arguement or altercation</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.ArgumentOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.ArgumentMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.AssaultOnce || Model.statisticBehavioursDetails.AssaultMutiple)
+                                    {
+                                        <tr>
+                                            <td>Assault</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.AssaultOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.AssaultMutiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.NonCoOperationOnce || Model.statisticBehavioursDetails.NonCoOperationMutiple)
+                                    {
+                                        <tr>
+                                            <td>Non - cooperation or compliance</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.NonCoOperationOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.NonCoOperationMutiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.UnAthorisedAbsenceOnce || Model.statisticBehavioursDetails.UnAthorisedAbsenceMultiple)
+                                    {
+                                        <tr>
+                                            <td>Unauthorised absence</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.UnAthorisedAbsenceOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.UnAthorisedAbsenceMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.SexulisedOnce || Model.statisticBehavioursDetails.SexulisedMultiple)
+                                    {
+                                        <tr>
+                                            <td>Sexualised behaviour</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.SexulisedOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.SexulisedMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.IncitingTerroristOnce || Model.statisticBehavioursDetails.IncitingTerroristMultiple)
+                                    {
+                                        <tr>
+                                            <td>Inciting terrorist acts</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.IncitingTerroristOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.IncitingTerroristMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.SelfHarmOnce || Model.statisticBehavioursDetails.SelfHarmMultiple)
+                                    {
+                                        <tr>
+                                            <td>Self harm</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.SelfHarmOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.SelfHarmMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.SuicidalOnce || Model.statisticBehavioursDetails.SuicidalMultiple)
+                                    {
+                                        <tr>
+                                            <td>Suicidal ideation</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.SuicidalOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.SuicidalMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+                                    }
+                                    @if (Model.statisticBehavioursDetails.TheftOnce || Model.statisticBehavioursDetails.TheftMultiple)
+                                    {
+                                        <tr>
+                                            <td>Theft</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.TheftOnce ? occuredOnce : "-")</td>
+                                            <td>@Html.Raw(Model.statisticBehavioursDetails.TheftMultiple ? occuredMultiple : "-")</td>
+                                        </tr>
+
+                                    }
+                                </thead>
+                            </table>
+                        </div>
+                        @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">View Log</h4>
+            </div>
+            <div class="modal-body" style="height:500px;overflow:auto">
+                @{
+                    Html.RenderPartial("~/Areas/TeamDashboard/Views/WeeklyReport/_ReleventDailyLogs.cshtml", Model.lstRelaventDailyLogs);
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "MonthlyReportNew", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="ID" type="hidden" value="@Model.monthlyReport.ID" />
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.monthlyReport.LocalAuthorityCareID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                @Html.TextBoxFor(c => c.ToEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.ToEmail)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">View daily log images</h4>
+            </div>
+            <div class="modal-body" style="height:400px;">
+                <img id="image-gallery-image" class="img-responsive" src="~/Content/images/image2.jpg">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary float-left" id="show-previous-image">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <button type="button" id="show-next-image" class="btn btn-secondary float-right">
+                    <i class="fa fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+@*<div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');"></div>*@
+<style type="text/css">
+    .margin75 {
+        margin-top: 341px;
+    }
+
+    /*-------weekly report start------*/
+    .care-sts h6 sup {
+        font-size: 12px;
+    }
+
+    .weekly-report tr th {
+        background: #fee6c5;
+        color: #444444;
+    }
+
+    .table-striped > tbody > tr:nth-of-type(2n+2) {
+        background-color: #fff6d5;
+    }
+
+    .chart-raw {
+        margin-bottom: 10px;
+    }
+
+    .weekly-report .table tr td {
+        font-size: 16px;
+        color: #444444;
+        vertical-align: middle !important;
+    }
+
+    .score {
+        color: black;
+        font-weight: 600;
+        display: inline-block;
+        border: 2px solid #f29051;
+        padding: 10px 15px;
+    }
+
+    .sec-col {
+        margin-top: 25px;
+    }
+
+    .score strong {
+        font-size: 18px;
+        font-weight: 900;
+    }
+
+    .keywork-session-raw,
+    .attendance-raw {
+        margin-top: 40px;
+    }
+
+    .table > thead > tr > th {
+        vertical-align: middle !important;
+        padding-top: 10px;
+        font-size: 18px;
+        padding-bottom: 10px;
+    }
+
+    .table tr td b {
+        font-weight: 600 !important;
+        color: #222222;
+    }
+
+    .ic-tick {
+        width: 34px;
+        display: inline-block;
+    }
+
+    .attendance-raw tr td span {
+        display: inline-block;
+        margin-right: 15px;
+    }
+
+    .mark-show {
+        display: inline-block;
+        margin: 15px 20px 15px 0;
+    }
+
+    .attendance-raw h4,
+    .attendance-raw h3 {
+        margin-top: 15px;
+        display: block;
+    }
+    /*-------weekly report end------*/
+
+
+    .main-banner1 {
+        float: left;
+        width: 100%;
+        background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+        background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+    }
+
+    .banner-conn {
+        float: left;
+        width: 100%;
+        text-align: left;
+    }
+
+        .banner-conn .my-pro {
+            /*width: 120px;*/
+            margin: 0;
+            position: relative;
+            bottom: -5px;
+        }
+
+    .my-pro {
+        width: 150px;
+        height: 150px;
+        float: none;
+        margin: -40px auto 0;
+        display: inline-block;
+        border: 5px solid #ffffff;
+        box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+    }
+
+    .banner-conn .my-pro img {
+        height: 100%;
+        width: 100%;
+        padding: 0px;
+        object-fit: cover;
+    }
+
+    .banner-conn img {
+        height: 75px;
+    }
+
+    .banner-conn h1 {
+        font-size: 20px;
+        position: relative;
+        top: inherit;
+        left: inherit;
+        transform: inherit;
+        width: auto;
+        display: inline-block;
+        float: left;
+        clear: both;
+        padding: 10px 0;
+        text-transform: none;
+        color: #333333;
+    }
+
+    h3 {
+        background: none !important;
+        color: black !important;
+    }
+
+    .funkyradio.care-sts.margintop-zero h6 {
+        width: auto;
+    }
+
+    /*.form-section label, .funkyradio h6 {
+            width: 170px;
+            display: inline;
+            font-family: avenir-lt-w01_35-light1475496,sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            margin-right: 10px;
+        }*/
+
+    .care-sts h6 {
+        margin-top: 10px;
+    }
+
+    #myModal p {
+        padding-top: 10px;
+    }
+
+    .thumb .thumbnail {
+        max-height: 220px;
+        overflow: hidden;
+    }
+
+        .thumb .thumbnail img {
+            /*height: 100%;
+                width: 100%;*/
+            min-height: 200px;
+            min-width: 50%;
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: cover;
+            border-radius: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+    .border-dashed-top {
+        border-top: 1px dashed #327e83;
+        padding-top: 20px;
+    }
+
+    #image-gallery-image {
+        margin: 0 auto;
+        height: 100%;
+    }
+</style>
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.default.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.common.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.common-bootstrap.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.bootstrap.min.css")" rel="stylesheet" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.common-material.min.css" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.min.css" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.mobile.min.css" />
+
+<script src="https://kendo.cdn.telerik.com/2018.3.911/js/jquery.min.js"></script>
+
+
+@section scripts{
+    <script src="~/Scripts/Plugins/Kendo/kendo.all.min.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+            var totalLogImg='@logImg';
+            var commentType = "MontlyReport";
+            var reportLink = window.location.href;
+            var reportContent = $("#spnReportContent").text();
+            var educationAttendanceScore=@Html.Raw(Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 1 && c.IsAttend == true).FirstOrDefault() == null ? "0" : Convert.ToDecimal((Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 1 && c.IsAttend == true).FirstOrDefault().Score)).ToString("F"));
+            var generalAttendanceScore=@Html.Raw(Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == true).FirstOrDefault() == null ? "0" : Convert.ToDecimal((Model.lstMonthlyAttendanceScore.Where(c => c.AttendanceType == 2 && c.IsAttend == true).FirstOrDefault().Score)).ToString("F"));
+            var localAuthorityCareID = '@Model.LocalAuthorityCareID',
+                updateoutcomeurl = "@Url.Action("UpdatePrimaryOutcomes", "DailyLog", new {area= "TeamDashboard" })";
+
+        function createChart() {
+                $("#chart").kendoChart({
+                    title: {
+                        text: "@Html.Raw("Monthly scores(" + (Model.monthlyReport != null && Model.monthlyReport.FromDate.HasValue? Model.monthlyReport.FromDate.Value.ToString("d"):"")  + " to " + (Model.monthlyReport != null && Model.monthlyReport.ToDate.HasValue? Model.monthlyReport.ToDate.Value.ToString("d"):"") + ")")"
+                    },
+                    legend: {
+                        position: "top",
+                        visible: true
+                    },
+                    seriesDefaults: {
+                        type: "column",
+                        //stack: {
+                        //    type: "100%"
+                        //}
+                    },
+                    series: [
+                        {
+                            name: "Score at start of placement",
+                            data:[
+                                @{
+                                if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Any())
+                                    {
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c=>c.TypeID==1).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 2).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 12).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 4).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 3).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 11).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 5).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 7).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 8).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 6).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 9).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                        <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 10).FirstOrDefault().ScoreAtPlacement*10),</text>
+                                    }
+                                }
+                            ]
+                        },
+                    {
+                        name: "Agreed 3 month target",
+                        data:[
+                            @{
+                            if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Any())
+                                {
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c=>c.TypeID==1).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 2).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 12).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 4).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 3).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 11).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 5).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 7).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 8).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 6).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 9).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                    <text>@Html.Raw(Model.lstProgressionTargets.Where(c => c.TypeID == 10).FirstOrDefault().ThreeMonthTarget * 10),</text>
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        name: "Achieved target",
+                        data: [@Html.Raw(Model.monthlyReport.PersonalHygieneScore*10), @Html.Raw(Model.monthlyReport.CookingScore * 10),@Html.Raw(Model.monthlyReport.GeneralBudgetingScore * 10), @Html.Raw(Model.monthlyReport.SocialInteractionScore * 10), @Html.Raw(Model.monthlyReport.EmotionalWelbeingScore * 10),@Html.Raw(Model.monthlyReport.CoOperationCompilanceScore * 10),@Html.Raw(Model.monthlyReport.PhysicalHealthScore * 10),@Html.Raw(Model.monthlyReport.KnowledgeOfLocalResourcesScore * 10), @Html.Raw(Model.monthlyReport.EducationTrainingScore * 10), @Html.Raw(Model.monthlyReport.EmployementScore * 10),educationAttendanceScore,generalAttendanceScore],
+                        color: "#f3ac32"
+                    }],
+                    valueAxis: {
+                        line: {
+                            visible: false
+                        },
+                        minorGridLines: {
+                            visible: true
+                        }
+                    },
+                    categoryAxis: {
+                        categories: ['Self-care\n/personal hygiene', 'Cooking\n/food shopping', 'General\nbudgeting', 'Social interaction\n/relationships', 'Emotional\nwellbeing', 'Cooperation \n& compliance', 'Physical\nhealth', 'Knowledge of\n local resources', 'Education\n/training', 'Employment', 'Education\n/training\nattendance', 'Appointment\nattendance'],
+                        majorGridLines: {
+                            visible: false
+                        }
+                    },
+                    tooltip: {
+                        visible: true,
+                        template: "#= series.name #: #= value #%"
+                    }
+                });
+            }
+
+            $(document).ready(function(){
+                createChart();
+                loadGallery(true, 'a.thumbnail');
+                ManageGallary();
+                $('.numberCircle').text(totalLogImg);
+            });
+            $(document).bind("kendo:skinChange", createChart);
+
+            function print() {
+                var win = window.open('@Html.Raw(Url.Action("Print", "MonthlyReportNew", new {area= "TeamDashboard", ID=Model.monthlyReport.ID,LocalAuthorityCareID=Model.LocalAuthorityCareID, viewType="print"}))', '_blank');
+                win.focus();
+            }
+
+            function Download() {
+                @*window.location.href='@Html.Raw(Url.Action("DownloadFile", "MonthlyReportNew", new {area= "TeamDashboard", ID=Model.monthlyReport.ID,LocalAuthorityCareID=Model.LocalAuthorityCareID}))';*@
+                window.location.href='@Html.Raw(Url.Action("GeneratePDF", "Print", new {area= "", ID = Model.monthlyReport.NewID, LocalAuthorityCareID = Model.LocalAuthorityCareID, type=Convert.ToInt32(enumReportType.MonthlyReport)}))';
+            }
+
+            function CloseEmailDailog(responce) {
+                if (responce) {
+                    $("#ToEmail").val("");
+                    $('#emailModal').modal('hide');
+                    showAlert("success", "Email sent successfully");
+                }
+                //$('#myModal').modal('hide');
+            }
+
+            function ManageGallary()
+            {
+                $(document).on("click",'.log-previous, .log-next',function () {
+                    var currentindex=$(this).closest(".gallary-row").attr("data-index");
+                    if(!currentindex)
+                        currentindex=0;
+                    if ($(this)
+                      .attr('class').indexOf('log-previous')>0) {
+                        if(currentindex>0){
+                            $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').hide();
+                            currentindex--;
+                            $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                            if(currentindex==0)
+                            {
+                                $(this).hide();
+                            }
+                            $(this).closest(".gallary-row").find(".log-next").show();
+
+                        }
+                        else
+                        {
+                            $(this).hide();
+                            $(this).closest(".gallary-row").find(".log-next").show();
+                            $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                        }
+                    } else {
+                        $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').hide();
+                        currentindex++;
+                        if( $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').length>0)
+                        {
+                            $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                            $(this).closest(".gallary-row").find(".log-previous").show();
+                        }
+                        else
+                        {
+                            currentindex--;
+                            $(this).closest(".gallary-row").find('[data-log-id="' + currentindex + '"]').show();
+                            $(this).hide();
+                            $(this).closest(".gallary-row").find(".log-previous").show();
+                        }
+                    }
+                    $(this).closest(".gallary-row").attr("data-index",currentindex);
+                });
+            }
+
+            function loadGallery(setIDs, setClickAttr) {
+                let current_image,
+                  selector,
+                  counter = 0;
+
+                $('#show-next-image, #show-previous-image')
+                  .click(function () {
+                      if ($(this)
+                        .attr('id') === 'show-previous-image') {
+                          current_image--;
+                      } else {
+                          current_image++;
+                      }
+
+                      selector = $('[data-image-id="' + current_image + '"]');
+                      updateGallery(selector);
+                  });
+
+                function updateGallery(selector) {
+                    let $sel = selector;
+                    current_image = $sel.data('image-id');
+                    $('#image-gallery-title')
+                      .text($sel.data('title'));
+                    $('#image-gallery-image')
+                      .attr('src', $sel.data('image'));
+                    disableButtons(counter, $sel.data('image-id'));
+                    $("#image-gallery").find(".modal-title").text("Daily log Image - " + $sel.find("img").data("date"));
+                }
+
+                if (setIDs == true) {
+                    $('[data-image-id]')
+                      .each(function () {
+                          counter++;
+                          $(this)
+                            .attr('data-image-id', counter);
+                      });
+                }
+                $(setClickAttr)
+                  .on('click', function () {
+                      updateGallery($(this));
+                  });
+            }
+            //});
+
+            // build key actions
+            $(document)
+              .keydown(function (e) {
+                  switch (e.which) {
+                      case 37: // left
+                          if ((modalId.data('bs.modal') || {})._isShown && $('#show-previous-image').is(":visible")) {
+                              $('#show-previous-image')
+                                .click();
+                          }
+                          break;
+
+                      case 39: // right
+                          if ((modalId.data('bs.modal') || {})._isShown && $('#show-next-image').is(":visible")) {
+                              $('#show-next-image')
+                                .click();
+                          }
+                          break;
+
+                      default:
+                          return; // exit this handler for other keys
+                  }
+                  e.preventDefault(); // prevent the default action (scroll / move caret)
+              });
+
+            function disableButtons(counter_max, counter_current) {
+                $('#show-previous-image, #show-next-image')
+                  .show();
+                if (counter_max === counter_current) {
+                    $('#show-next-image')
+                      .hide();
+                } else if (counter_current === 1) {
+                    $('#show-previous-image')
+                      .hide();
+                }
+            }
+    </script>
+    <script src="~/Scripts/App/addcarestatus.js"></script>
+}

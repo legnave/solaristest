@@ -1,0 +1,372 @@
+﻿@model Solaris.Web.Models.LocalAuthorityCareListModel
+@{
+    ViewBag.Title = "LocalAuthorityCareList";
+    bool IsView = (Model.IsSuperAdmin || Model.lstPermissions.Where(c => c.ModuleID == 1 && c.IsView == true).Count() > 0) ? true : false;
+}
+
+<section>
+    <div class="main-banner1">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;text-transform:none">Local authority child list</h1><br />
+                    @if (Model.IsLogoShow)
+                    {
+                        <img src="@Url.Content("~/Content/Images/LocalAuthoritiesLogo/" + Model.Logo)" class="img-responsive left" alt="" style="margin-bottom:10px;" />
+                    }
+                </div>
+                <a href="@Url.Action("Index", "Home", new { area = "" })" class="btn-primary right" style="margin-top:40px;">Return Home</a>
+            </div>
+        </div>
+    </div>
+    <div class="myraw inner-content authority-block">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-sm-9 col-xs-12">
+                    <div class="funkyradio care-sts">
+                        @if (Model.IsSuperAdmin || (Model.lstPermissions != null && Model.lstPermissions.Where(c => c.ModuleID == 25 && c.IsView == true).Count() > 0))
+                        {
+                            <a href="@Url.Action("Index", "View", new { area = "CommandCenter", localAuthorityID = Model.localAuthorityID })" class="btn-primary">Command Center</a>
+                        }
+                        @if (Model.IsSuperAdmin || (Model.lstPermissions != null && Model.lstPermissions.Where(c => c.ModuleID == 21 && c.IsView == true).Count() > 0))
+                        {
+                            <a href="@Url.Action("List", "UnitDetails", new { @area = "Administration" })" class="btn-primary shadownone">Accomodation and Child Access</a>
+                        }
+                        @*@if (Model.IsSuperAdmin || (Model.lstPermissions != null && Model.lstPermissions.Where(c => c.ModuleID == 2 && c.IsView == true).Count() > 0))
+                            {
+                                <a href="@Url.Action("DailyLogList", "UnitDetails", new { @area = "Administration" })" class="btn-primary shadownone">Daily Log</a>
+                            }*@
+                    </div>
+                </div>
+            </div>
+            <div class="b-logo-row">
+                <div class="row">
+                    <div class="col-sm-4 col-xs-4">
+                        <div class="form-group collapsible">
+                            Local authority child list
+                        </div>
+                    </div>
+                    <div class="col-sm-8 col-xs-8">
+                        <ul>
+                            <li class="color1">Active placement<span>&nbsp;</span></li>
+                            <li class="color2">Ended placements<span>&nbsp;</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-xs-12" style="border-bottom:solid gray 1px;padding-top:25px">
+                        <div class="form-group collapsible">
+                            Semi independent living
+                        </div>
+                    </div>
+                </div>
+                <div class="row bl-logo-contant pt-2">
+                    @if (Model.localAuthorityID.HasValue && (Model.IsSuperAdmin || Model.lstPermissions.Where(c => c.ModuleID == 1 && c.IsAdd == true).Count() > 0))
+                    {
+                        <div class="col-sm-3 col-xs-12 bl-authority-list">
+                            <div class="bl-box float">
+                                <div class="bl-img-box float">
+                                    <img class="img-responsive" src="" alt="" style="position:relative;cursor:pointer;visibility:hidden">
+                                </div>
+                                <div class="bl-content-block">
+                                    @if (Model.IsSuperAdmin || Model.AllowManage)
+                                    {
+                                        <a href="@Url.Action("ProfileCreator", "Home", new { localAuthorityID = Model.ID })" class="bl-btn-primary">New placement</a>
+                                    }
+                                    <span onclick="" style="visibility:hidden;">Reactivate placement</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    @foreach (var careList in Model.lstAuthorityData.Where(c => c.FloatingSupport == false).OrderBy(c => c.IsEndedPlacement).ThenBy(c => c.Name))
+                    {
+                        <div class="col-sm-3 col-xs-12 bl-authority-list">
+                            <div class="bl-box float">
+                                <div class="bl-img-box float">
+                                    <img class="img-responsive" src="@Html.Raw(string.IsNullOrEmpty(careList.Logo)?"":Url.Content("~/Content/Images/LocalAuthorityLogo/" + careList.Logo))" alt="" style="position:relative;cursor:pointer" onclick="window.location.href='@Url.Action("TeamDashboard", "Home", new {  localAuthorityCareID = careList.NewID })'">
+                                </div>
+                                <div class="bl-content-block">
+                                    @if (Model.IsSuperAdmin || Model.AllowManage)
+                                    {
+                                        <a href="@Url.Action("TeamDashboard", "Home", new {  localAuthorityCareID = careList.NewID })" class="bl-btn-primary @Html.Raw(careList.IsEndedPlacement?"deactivate" :"")">@careList.Name</a>
+                                    }
+                                    @if (!careList.IsEndedPlacement)
+                                    {
+                                        <span onclick="EndPlacement('@careList.NewID',true);">End placement</span>
+                                    }
+                                    else
+                                    {
+                                        <span onclick="EndPlacement('@careList.NewID',false);">Reactivate placement</span>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-12" style="border-bottom:solid gray 1px;padding-top:25px">
+                        <div class="form-group collapsible">
+                            Floating support
+                        </div>
+                    </div>
+                </div>
+                <div class="row bl-logo-contant pt-2">
+                    @if (Model.localAuthorityID.HasValue && (Model.IsSuperAdmin || Model.lstPermissions.Where(c => c.ModuleID == 1 && c.IsAdd == true).Count() > 0))
+                    {
+                        <div class="col-sm-3 col-xs-12 bl-authority-list">
+                            <div class="bl-box float">
+                                <div class="bl-img-box float">
+                                    <img class="img-responsive" src="" alt="" style="position:relative;cursor:pointer;visibility:hidden">
+                                </div>
+                                <div class="bl-content-block">
+                                    @if (Model.IsSuperAdmin || Model.AllowManage)
+                                    {
+                                        <a href="@Url.Action("ProfileCreator", "Home", new { localAuthorityID = Model.ID })" class="bl-btn-primary">New placement</a>
+                                    }
+                                    <span onclick="" style="visibility:hidden;">Reactivate placement</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    @foreach (var careList in Model.lstAuthorityData.Where(c => c.FloatingSupport == true).OrderBy(c => c.IsEndedPlacement).ThenBy(c => c.Name))
+                    {
+                        <div class="col-sm-3 col-xs-12 bl-authority-list">
+                            <div class="bl-box float">
+                                <div class="bl-img-box float">
+                                    <img class="img-responsive" src="@Html.Raw(string.IsNullOrEmpty(careList.Logo)?"":Url.Content("~/Content/Images/LocalAuthorityLogo/" + careList.Logo))" alt="" style="position:relative;cursor:pointer" onclick="window.location.href='@Url.Action("TeamDashboard", "Home", new {  localAuthorityCareID = careList.NewID })'">
+                                </div>
+                                <div class="bl-content-block">
+                                    @if (Model.IsSuperAdmin || Model.AllowManage)
+                                    {
+                                        <a href="@Url.Action("TeamDashboard", "Home", new {  localAuthorityCareID = careList.NewID })" class="bl-btn-primary @Html.Raw(careList.IsEndedPlacement?"deactivate" :"")">@careList.Name</a>
+                                    }
+                                    @if (!careList.IsEndedPlacement)
+                                    {
+                                        <span onclick="EndPlacement('@careList.NewID',true);">End placement</span>
+                                    }
+                                    else
+                                    {
+                                        <span onclick="EndPlacement('@careList.NewID',false);">Reactivate placement</span>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<link href="~/Content/Plugins/fontawesome/fontawesome.css" rel="stylesheet" />
+
+<link href="~/Content/App/b-style.css?d=@DateTime.Now.Ticks" rel="stylesheet" />
+<style type="text/css">
+    .main-banner1 {
+        float: left;
+        width: 100%;
+        background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+        background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        margin-top: 150px;
+    }
+
+    .banner-conn {
+        float: left;
+        width: 100%;
+        text-align: left;
+        min-height: 120px;
+    }
+
+        .banner-conn .left {
+            margin-top: 10px;
+        }
+
+
+        .banner-conn .right .btn-primary {
+            top: -20px;
+            position: relative;
+            margin-right: 15px;
+        }
+
+        .banner-conn .my-pro {
+            width: 150px;
+            height: auto;
+            margin: 0;
+            position: relative;
+            bottom: -30px;
+        }
+
+    .my-pro {
+        width: 150px;
+        height: 160px;
+        float: none;
+        margin: -40px auto 0;
+        display: inline-block;
+        border: 5px solid #ffffff;
+        box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+    }
+
+    .banner-conn .my-pro img {
+        height: 100%;
+        width: 100%;
+        padding: 0px;
+        object-fit: cover;
+    }
+
+    .banner-conn img {
+        height: 75px;
+    }
+
+    .banner-conn h1 {
+        font-size: 20px;
+        position: relative;
+        top: inherit;
+        left: inherit;
+        transform: inherit;
+        width: auto;
+        display: inline-block;
+        float: left;
+        clear: both;
+        padding: 10px 0;
+        text-transform: capitalize;
+        color: #333333;
+    }
+
+    .authority-list .img-box {
+        height: 120px;
+        overflow: hidden;
+        text-align: center;
+        line-height: 100px;
+        border-bottom: 2px solid #327e83;
+        margin: 0px;
+        background: #ffffff;
+        border-radius: 10px 10px 0 0;
+        -moz-border-radius: 10px 10px 0 0;
+        -webkit-border-radius: 10px 10px 0 0;
+    }
+
+    .img-box {
+        padding: 0px !important;
+    }
+
+    .authority-list .img-box img {
+        object-fit: contain;
+        display: inline-block;
+        padding: 10px;
+        height: 100%;
+    }
+
+    .img-box img {
+        width: 180px;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    .authority-list .box {
+        padding: 0;
+    }
+
+    .authority-list .content-block {
+        float: left;
+        width: 100%;
+        padding: 10px 10px;
+    }
+
+    .overme {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        height: 25px;
+    }
+
+    .collapsible {
+        cursor: pointer;
+    }
+    /*.collapsible {
+        background-color: #777;
+        color: white;
+        cursor: pointer;
+        padding: 18px;
+        width: 100%;
+        border: none;
+        text-align: left;
+        outline: none;
+        font-size: 15px;
+    }*/
+
+    /*.active, .collapsible:hover {
+            background-color: #555;
+        }*/
+
+    .coll_content {
+        padding: 0 18px 10px;
+        display: none;
+        overflow: hidden;
+        background-color: #f1f1f1;
+    }
+
+    .deactivate {
+        background-color: #9b9b99 !important;
+    }
+</style>
+<script type="text/javascript">
+    function EndPlacement(id, value) {
+        if (confirm("Are you sure you want to change the placement for this child?"))
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("EndPlacement", "Home",new {area="" })",
+                data: { ID: id, IsPlacement: value },
+                cache: false,
+                success: function (responce) {
+                    if (responce.status == true) {
+                        showAlert("success", responce.message);
+                        window.location.reload();
+                    }
+                    else
+                        showAlert("error", responce.message);
+                }
+            });
+    }
+
+    function SetExnand(e) {
+        $(e).closest(".row").find(".coll_content").toggleClass("active");
+        if ($(e).closest(".row").find(".coll_content").css("display") == "" || $(e).closest(".row").find(".coll_content").css("display") == "none") {
+            $(e).closest(".row").find(".coll_content").css("display", "block")
+        }
+        else {
+            $(e).closest(".row").find(".coll_content").css("display", "none");
+        }
+        if ($(e).closest(".row").find("i").hasClass("fa-chevron-down")) {
+            $(e).closest(".row").find("i").removeClass("fa-chevron-down");
+            $(e).closest(".row").find("i").addClass("fa-chevron-up");
+        }
+        else {
+            $(e).closest(".row").find("i").removeClass("fa-chevron-up");
+            $(e).closest(".row").find("i").addClass("fa-chevron-down");
+        }
+    }
+
+    //var coll = document.getElementsByClassName("collapsible");
+    //var i;
+
+    //for (i = 0; i < coll.length; i++) {
+    //    coll[i].addEventListener("click", function () {
+    //        this.classList.toggle("active");
+    //        var content = this.nextElementSibling;
+    //        if (content.style.display === "block") {
+    //            content.style.display = "none";
+    //        } else {
+    //            content.style.display = "block";
+    //        }
+    //    });
+    //}
+</script>

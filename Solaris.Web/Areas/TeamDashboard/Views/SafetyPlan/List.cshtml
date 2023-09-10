@@ -1,0 +1,157 @@
+﻿@model List<Solaris.DAL.SafetyPlanGet_Result>
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Safety plan list</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = localAuthority.NewID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="row">
+                            <div class="col-sm-10" style="padding-top:25px;"><span class="note-red">Note : please tick all reports required, to send in a single email</span></div>
+                            <div class="col-sm-2 text-right"><a href="javascript:void(0);" class="btn-primary right" onclick="OpenEmailModel();">Email</a></div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive" style="overflow-x:initial">
+                                <table class="table" id="tblDataList">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:3%;"></th>
+                                            <th style="width:15%;">Client name</th>
+                                            <th style="width:15%;">Date of review</th>
+                                            <th style="width:15%;">
+                                                Social worker
+                                            </th>
+                                            <th style="width:15%;">
+                                                Key worker
+                                            </th>
+                                            <th style="width:15%;">
+                                                GP
+                                            </th>
+                                            <th style="width:15%;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                        if (Model != null && Model.Count() > 0)
+                                        {
+                                            foreach (var data in Model)
+                                            {
+                                                    <tr>
+                                                        <td><input type="checkbox" id="chkSelect" data-val="@data.ID" /></td>
+                                                        <td>@data.ClientName</td>
+                                                        <td>@data.DateOfReview</td>
+                                                        <td>@data.SocialWorker</td>
+                                                        <td>@data.KeyWorker</td>
+                                                        <td>@data.GP</td>
+                                                        <td>
+                                                            @if ((userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsEdit == true).Count() > 0))
+                                                        {
+                                                                <text>
+                                                                    <a href="@Url.Action("Add", "SafetyPlan", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAuthorityCareID, viewType = "edit" })">Edit</a> |
+                                                                </text>
+                                                        }
+                                                            @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0)
+                                                        {
+                                                                <text>
+                                                                    <a href="@Url.Action("Add", "SafetyPlan", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAuthorityCareID, viewType = "view" })">View</a> |
+                                                                </text>
+                                                        }
+                                                            @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0)
+                                                        {
+                                                                <text>
+                                                                    <a href="@Url.Action("GeneratePDF", "Print", new { area="",@NewID = data.ID, LocalAuthorityCareID = data.LocalAuthorityCareID,type=Convert.ToInt32(enumReportType.SafetyPlan) })">Download</a> |
+                                                                </text>
+                                                        }
+                                                            @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsDelete == true).Count() > 0)
+                                                        {
+                                                                <text>
+                                                                    <a href="javascript:void(0)" onclick="Delete(@data.ID);">Delete</a>
+                                                                </text>
+                                                        }
+                                                            @if ((userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 12 && c.IsView == true).Count() > 0) && (data.IsPublish == null || data.IsPublish == false))
+                                                        {
+                                                                <text>
+                                                                    &nbsp;|&nbsp;<label class="error">Unpublished</label>
+                                                                </text>
+                                                        }
+                                                        </td>
+                                                    </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                                <tr>
+                                                    <td colspan="4" class="text-center">No Data Found</td>
+                                                </tr>
+                                        }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@Html.Partial("~/Views/shared/_Email.cshtml", new Solaris.Modal.Models.EmailSendModel())
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<script type="text/javascript">
+    function Delete(ID) {
+        if (confirm("Are you sure you want to delete this report?")) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Delete", "SafetyPlan", new {area= "TeamDashboard" })",
+                data: { ID: ID },
+                cache: false,
+                success: function (responce) {
+                    if (responce > 0)
+                        window.location.reload();
+                }
+            });
+        }
+    }
+
+    function SendEmail() {
+        if ($("#frmSendEmail").valid()) {
+            var data = [];
+            $("#tblDataList input[type=checkbox]:checked").each(function () {
+                data.push({ ID: $(this).data("val"), ToEmail: $("#ToEmail").val() })
+            });
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("SendReport", "SafetyPlan", new {area= "TeamDashboard" })",
+                data: { ModelList: data },
+            cache: false,
+            success: function (responce) {
+                if (responce == "True") {
+                    showAlert("success", "Email sent successfully!");
+                    $("#emailSendModal").modal("hide");
+                }
+                else {
+                    showAlert("error", "Email sending failed!");
+                }
+            }
+        });
+    }
+    }
+</script>

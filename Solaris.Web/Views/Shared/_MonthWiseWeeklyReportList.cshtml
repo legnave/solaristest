@@ -1,0 +1,133 @@
+﻿@model Solaris.Modal.Models.LocalAuthorityCareListViewModel
+@using Solaris.Web.Helpers;
+@{
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+    int imgid = 0;
+    int logImg = 0;
+    int weekImg = 0;
+}
+@{
+
+    foreach (var data in Model.profileViewModel.lstMonths)
+    {
+        { Model.IsFirst = true; }
+        <div class="row div-weekly-report @Html.Raw(Model.IsFirst == true ? "border-dashed-top" : "")" data-month="@data.month" data-year="@data.year">
+            <div class="col-sm-6 col-xs-12">
+                <a href="#" class="monthly-report" target="_blank">&nbsp;</a>
+                <span>@Html.Raw(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(data.month) + "-" + data.year)</span>
+                <div class="weekly-reports-raw float">
+
+                    @foreach (var report in data.lstWeeklyReport)
+                    {
+                        <div class="report-col">
+                            <img class="img-responsive" src="~/content/images/folder.png" alt="">
+                            <a href="@Html.Raw(!Model.IsPrint && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 3 && c.IsView == true).Count() > 0) ? Url.Action("ViewReport", "WeeklyReport", new { area = "TeamDashboard", ID = report.NewID, LocalAuthorityCareID = report.LocalAuthorityCareID, IsProfilePage = true }) : "javascript:void(0)")" class="folder-link"> <img class="img-responsive" src="/content/images/@Html.Raw(report.IsPublish.HasValue && report.IsPublish.Value == true ? "tick-green.png" : "tick-red.png") " alt="" /> </a>
+                            <a href="@Html.Raw(!Model.IsPrint && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 3 && c.IsView == true).Count() > 0) ? Url.Action("ViewReport", "WeeklyReport", new { area = "TeamDashboard", ID = report.NewID, LocalAuthorityCareID = report.LocalAuthorityCareID, IsProfilePage = true }) : "javascript:void(0)")" class="link-more">@Html.Raw(report.FromDate.Value.ToString("MMM") + " " + report.FromDate.Value.ToString("dd") + "-" + report.ToDate.Value.ToString("dd"))</a>
+                        </div>
+                    }
+                    @for (int i = data.lstWeeklyReport.Count(); i < 4; i++)
+                    {
+                        <div class="report-col">
+                            <img class="img-responsive" src="~/content/images/folder.png" alt="">
+                            <a href="#" class="folder-link"> <img class="img-responsive" src="" alt="" /> </a>
+                            <a href="#" class="link-more">&nbsp;&nbsp;&nbsp;</a>
+                        </div>
+                    }
+
+                </div>
+            </div>
+            <div class="col-sm-2 col-xs-12 text-center gallary-row">
+                <a href="#" class="monthly-report" target="_blank">Daily log gallery</a>
+                <div class="row">
+                    <div class="col-sm-12 col-xs-12 thumb">
+                        @if (data.lstDailyLogs != null && data.lstDailyLogs.Any(c=>c.IsRelevent==true))
+                        {
+                            { logImg = 0; }
+                            foreach (var log in data.lstDailyLogs.Where(c => c.IsRelevent == true))
+                            {
+                                if (!string.IsNullOrEmpty(log.FileName1))
+                                {
+                                    <a class="thumbnail img-wrap" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/DailyLog/@log.FileName1" data-target="#image-gallery" style='@Html.Raw(Model.IsFirst ? "" : "display:none")' data-log-id="@logImg">
+                                        <img class="img-thumbnail" src="/content/images/DailyLog/@log.FileName1" alt=" " data-date="@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("d"):"")"/>
+                                    </a>
+                                    { Model.IsFirst = false; imgid = imgid + 1; logImg = logImg + 1; }
+                                }
+                                if (!string.IsNullOrEmpty(log.FileName2))
+                                {
+                                    <a class="thumbnail img-wrap" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/DailyLog/@log.FileName2" data-target="#image-gallery" style='@Html.Raw(Model.IsFirst ? "" : "display:none")' data-log-id="@logImg">
+                                        <img class="img-thumbnail" src="/content/images/DailyLog/@log.FileName2" alt=" "  data-date="@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("d"):"")"/>
+                                    </a>
+                                    { Model.IsFirst = false; imgid = imgid + 1; logImg = logImg + 1; }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            <a class="thumbnail" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/defaultimg.png" data-target="#image-gallery" data-log-id="@logImg">
+                                <img class="img-thumbnail" src="/content/images/defaultimg.png" alt=" " />
+                                @{ imgid = imgid + 1; }
+                            </a>
+                                    }
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:5px;">
+                    <div class="col-sm-6 col-xs-6">
+                        <button type="button" class="btn btn-secondary float-left log-previous" style="display: inline-block;float:left">
+                            <i class="fa fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="col-sm-6 col-xs-6">
+                        <button type="button"  class="btn btn-secondary float-right log-next" style="float:right;">
+                            <i class="fa fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4 col-xs-12 text-center weekrow">
+                @*@if (Model.IsFirst == false)
+                    {
+
+
+                    }*@
+                <a href="#" class="monthly-report" target="_blank">Optional monthly gallery</a>
+                <div class="row ">
+                    @{ weekImg = 0;}
+                    @foreach (var report in data.lstProfileImages)
+                    {
+                        <div class="col-sm-6 col-xs-6 thumb" style='@Html.Raw(weekImg>=2? "display:none":"")'>
+                            <a class="thumbnail img-wrap" href="javascript:void(0);" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="@Html.Raw(string.IsNullOrEmpty(report.FileName)?"/content/images/defaultimg.png":"/content/images/Gallery/" + report.FileName)" data-target="#image-gallery" data-week-id="@weekImg">
+                                @*<span class="close" title="Delete image" data-id="@report.ID" onclick="DeleteImage(this,event);">&times;</span>*@
+                                <img class="img-thumbnail" src="@Html.Raw(string.IsNullOrEmpty(report.FileName)?"/content/images/defaultimg.png":"/content/images/Gallery/" + report.FileName) " alt=" " />
+                            </a>
+                        </div>
+                        { imgid = imgid + 1; weekImg = weekImg + 1; }
+                    }
+                    @for (int i = data.lstProfileImages.Count(); i < 2; i++)
+                    {
+                        <div class="col-sm-6 col-xs-6 thumb">
+                            <a class="thumbnail" href="#" data-image-id="@imgid" data-toggle="modal" data-title="" data-image="/content/images/defaultimg.png" data-target="#image-gallery" data-week-id="@weekImg">
+                                <img class="img-thumbnail" src="/content/images/defaultimg.png" alt=" " />
+                            </a>
+                        </div>
+                        { imgid = imgid + 1; }
+                    }
+                </div>
+                <div class="row" style="margin-bottom:5px;">
+                    <div class="col-sm-6 col-xs-6">
+                        <button type="button" class="btn btn-secondary float-left week-previous" style="display: inline-block;float:left;display:none">
+                            <i class="fa fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="col-sm-6 col-xs-6 pull-right">
+                        <button type="button" class="btn btn-secondary float-right week-next" style="float:right;@Html.Raw(weekImg==3?"":"display:none;")" dd="@weekImg">
+                            <i class="fa fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+
+}

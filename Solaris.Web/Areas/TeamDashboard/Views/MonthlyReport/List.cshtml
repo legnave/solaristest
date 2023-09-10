@@ -1,0 +1,111 @@
+﻿@model Solaris.Modal.Models.MonthlyReportViewModels
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Monthly Report List</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-6">Report Period</th>
+                                        <th class="col-sm-2">Created By</th>
+                                        <th class="col-sm-2">Is Published</th>
+                                        <th class="col-sm-2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.lstMonthlyReportDetails.Count() > 0)
+                                        {
+                                            foreach (var data in Model.lstMonthlyReportDetails)
+                                            {
+                                                <tr>
+                                                    <td>@Html.Raw(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(data.Month) + "-" + data.Year) </td>
+                                                    <td>@data.CreatedBy</td>
+                                                    <td>@data.IsPublish</td>
+                                                    <td>
+                                                        @if ((userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 9 && c.IsEdit == true).Count() > 0))
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("Add", "MonthlyReport", new { @ID = data.ID, LocalAuthorityCareID = data.LocalAuthorityCareID, viewType = "edit" })">Edit</a> |
+                                                            </text>
+                                                        }
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 9 && c.IsView == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("ViewReport", "MonthlyReport", new { @ID = data.ID, LocalAuthorityCareID=data.LocalAuthorityCareID,viewType = "view" })">View</a> |
+                                                            </text>
+                                                        }
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 9 && c.IsDelete == true).Count() > 0)
+                                                        {
+                                                            <a href="javascript:void(0)" onclick="Delete(@data.ID);">Delete</a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="4" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style type="text/css">
+    td, th {
+        /*height: 50px;*/
+        padding: 10px;
+    }
+
+    /*table {
+        border: 2px solid rgba(48, 117, 88, 1);
+        border-radius: 5px;
+        width: 100%;
+        padding: 10px;
+    }*/
+
+    .margin-5x {
+        margin-top: 5px;
+    }
+</style>
+<script type="text/javascript">
+    function Delete(ID) {
+        if (confirm("Are you sure you want to delete this report?")) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Delete", "MonthlyReport", new {area= "TeamDashboard" })",
+                data: { ID: ID },
+                cache: false,
+                success: function (responce) {
+                    if (responce > 0)
+                        window.location.reload();
+                }
+            });
+        }
+    }
+</script>

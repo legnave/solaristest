@@ -1,0 +1,309 @@
+﻿@model Solaris.Modal.Models.AccidentReportViewModels
+@using Solaris.Web.Helpers;
+
+<div class="inner-forms float" style="margin-top:10px;">
+    <div class="profile-creator">
+        <div class="">
+            <div class="float lac-report">
+                <div class="col-sm-12 col-xs-12 pull-left">
+                    <div class="form-group left">
+                        <label class="full-width">Created by</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.FullName</label>
+
+                    </div>
+                    <div class="form-group right">
+                        <label class="full-width">Creation date</label>
+                        <label class="lable-inline">@Html.Raw(Model.accidentReportDetails.CreatedDate.HasValue? Model.accidentReportDetails.CreatedDate.Value.ToString("d"):"")</label>
+
+                    </div>
+                    <div class="form-group left">
+                        <label class="full-width">Name of young person:</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.NameOfYoungPerson</label>
+
+                    </div>
+                    <div class="form-group right">
+                        <label class="full-width">Staff on duty:</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.StaffOnDuty</label>
+
+                    </div>
+                    <div class="form-group left">
+                        <label class="full-width">Date/Time of incident:</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.DateOfIncident.ToString("d")</label>
+
+                    </div>
+                    <div class="form-group right">
+                        <label class="full-width">Names of others involved</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.NameOfOtherInvolved</label>
+
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="full-width">Unit address</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.UnitAddress</label>
+
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="full-width">What led up to the incident</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.LedUpToTheIncident</label>
+
+                    </div>
+                    @*<div class="form-group full-width">
+                            <label class="full-width">Report Due Date</label>
+                            @Html.TextBoxFor(c => c.accidentReportDetails.ReportDueDate, "{0:d}", new { @class = "form-control  required date_picker", @rows = "3" })
+                            @Html.HiddenFor(c=>c.accidentReportDetails.ReportDueDate)
+                        </div>*@
+                    <div class="form-group full-width">
+                        <label class="full-width">Narrate incident</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.NarrateIncident</label>
+                        <div class="note-error float">
+                            <strong>Staff guide:</strong>
+                            Please include details of any injuries to anyone involved and the details of any emergency treatment necessary as a result of the incident. Also include any new risks to all people residing at the unit.
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="full-width">Is this a repeat injury</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.IsThisRepeatInquiry</label>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="full-width">Self harm or Accident</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.SelfHarmOfIncident</label>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="full-width">Has the cause of the injury / accident been removed?</label>
+                        <label class="lable-inline">@Model.accidentReportDetails.HasAccidentHasBeenRemoved</label>
+                    <div class="note-error float">
+                        <strong>Staff guide:</strong>s
+                        Please include details of any injuries to anyone else involved and the details of any emergency treatment necessary as a result of the incident. Also include any new risks to all people residing at the unit.
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label class="full-width">Medical action taken or to be taken</label>
+                    <label class="lable-inline">@Model.accidentReportDetails.ActionToBeTaken</label>
+                </div>
+                <h3>Incident reported to:</h3>
+                <div class="form-group left">
+                    <label class="full-width">Unit manager - include name:</label>
+                    <div class="row">
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            <label class="lable-inline">@Model.accidentReportDetails.UnitManager</label>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Police</label>
+                    <div class="row">
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            <label class="lable-inline">@Model.accidentReportDetails.Police</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group left">
+                    <label class="full-width">Social worker</label>
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            <label class="lable-inline">@Model.accidentReportDetails.SocialWorker</label>
+                        </div>
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                    </div>
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Young person's family - Name & relationship</label>
+                    <div class="row">
+                        @*<div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Time">
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <input class="form-control full-width" type="text" placeholder="Date">
+                            </div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            <label class="lable-inline">@Model.accidentReportDetails.FamilyYoungPerson</label>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label class="full-width">Witness Names:</label>
+                    <label class="lable-inline">@Model.accidentReportDetails.WitnessName</label>
+                </div>
+                <h3>Manager's comments</h3>
+                <div class="form-group left">
+                    <label class="full-width">Name</label>
+                    <label class="lable-inline">@Model.accidentReportDetails.ManagerName</label>
+                </div>
+                <div class="form-group right">
+                    <label class="full-width">Job Title</label>
+                    <label class="lable-inline">@Model.accidentReportDetails.JobTitle</label>
+                </div>
+                <div class="form-group left">
+                    <label class="full-width">Comment</label>
+                    <label class="lable-inline">@Model.accidentReportDetails.ManagerComment</label>
+
+                </div>
+                @*<button type="submit" class="btn-primary clear">Email</button>*@
+                <span class="seprator float"></span>
+
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Managers Name/Signature</label>
+                                <label class="lable-inline">@Model.accidentReportDetails.ManagerName1</label>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label>Date</label>
+                                <label class="lable-inline">@Html.Raw(Model.accidentReportDetails.ManagerDate1.HasValue ? Model.accidentReportDetails.ManagerDate1.Value.ToString("d") : "")</label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Managers Name/Signature</label>
+                                <label class="lable-inline">@Model.accidentReportDetails.ManagerName2</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                <label class="lable-inline">@Html.Raw(Model.accidentReportDetails.ManagerDate2.HasValue ? Model.accidentReportDetails.ManagerDate2.Value.ToString("d") : "")</label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Witness Signature</label>
+                                <label class="lable-inline">@Model.accidentReportDetails.WitnessSignature1</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                <label class="lable-inline">@Html.Raw(Model.accidentReportDetails.WitnessSignatureDate1.HasValue ? Model.accidentReportDetails.WitnessSignatureDate1.Value.ToString("d") : "")</label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Witness Signature</label>
+                                <label class="lable-inline">@Model.accidentReportDetails.WitnessSignature2</label>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                <label class="lable-inline">@Html.Raw(Model.accidentReportDetails.WitnessSignatureDate2.HasValue ? Model.accidentReportDetails.WitnessSignatureDate2.Value.ToString("d") : "")</label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Witness Signature</label>
+                                <label class="lable-inline">@Model.accidentReportDetails.WitnessSignature3</label>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="">
+                                <label class="control-label">Date</label>
+                                <label class="lable-inline">@Html.Raw(Model.accidentReportDetails.WitnessSignatureDate3.HasValue ? Model.accidentReportDetails.WitnessSignatureDate3.Value.ToString("d") : "")</label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3>Upload Full Size Photos</h3>
+                <div id="images">
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.accidentReportDetails.FileName1, new { @id = "hdnFileName1" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.FilleTitle1, new { @id = "hdnFilleTitle1" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.OriginalFileName1, new { @id = "hdnOriginalFileName1" })
+                        <div class="gallery">
+                            <a href="javascript:void(0);" class="thumbnail" data-image-id="1" data-toggle="modal" data-title="" data-image="@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FileName1) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName1)" data-target="#image-gallery">
+                                <img src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName1) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName1))" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle1) ? "Add title of the image here" : Model.accidentReportDetails.FilleTitle1) </div>
+                        </div>
+                    </div>
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.accidentReportDetails.FileName2, new { @id = "hdnFileName2" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.FilleTitle2, new { @id = "hdnFilleTitle2" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.OriginalFileName2, new { @id = "hdnOriginalFileName2" })
+                        <div class="gallery">
+                            <a href="javascript:void(0);" class="thumbnail" data-image-id="2" data-toggle="modal" data-title="" data-image="@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FileName2) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName2)" data-target="#image-gallery">
+                                <img src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName2) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName2))" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle2) ? "Add title of the image here" : Model.accidentReportDetails.FilleTitle2) </div>
+                        </div>
+                    </div>
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.accidentReportDetails.FileName3, new { @id = "hdnFileName3" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.FilleTitle3, new { @id = "hdnFilleTitle3" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.OriginalFileName3, new { @id = "hdnOriginalFileName3" })
+                        <div class="gallery">
+
+                            <a href="javascript:void(0);" class="thumbnail" data-image-id="3" data-toggle="modal" data-title="" data-image="@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FileName3) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName3)" data-target="#image-gallery">
+                                <img src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName3) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName3))" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle3) ? "Add title of the image here" : Model.accidentReportDetails.FilleTitle3) </div>
+                        </div>
+                    </div>
+                    <div class="responsive" style="position:relative">
+                        @Html.HiddenFor(c => c.accidentReportDetails.FileName4, new { @id = "hdnFileName4" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.FilleTitle4, new { @id = "hdnFilleTitle4" })
+                        @Html.HiddenFor(c => c.accidentReportDetails.OriginalFileName4, new { @id = "hdnOriginalFileName4" })
+                        <div class="gallery">
+                            <a href="javascript:void(0);" class="thumbnail" data-image-id="1" data-toggle="modal" data-title="" data-image="@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FileName4) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName4)" data-target="#image-gallery">
+                                <img src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName4) ? "/content/images/defaultimg.png" : "/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName4))" alt="Forest" width="600" height="400">
+                            </a>
+                            <div class="desc">@Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle4) ? "Add title of the image here" : Model.accidentReportDetails.FilleTitle4) </div>
+                        </div>
+                    </div>
+                </div>
+                @*<button type="submit" class="btn-primary clear" style="float:left">Submit</button>*@
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+    </div>

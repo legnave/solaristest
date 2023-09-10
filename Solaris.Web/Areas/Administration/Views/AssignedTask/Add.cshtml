@@ -1,0 +1,138 @@
+﻿
+@model Solaris.Modal.Models.CommandCenterReportsViewModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+@*@using (Html.BeginForm("Add", "AssignedTask", FormMethod.Post, new { @autocomplete = "off" }))*@
+@using (Ajax.BeginForm("Add", "AssignedTask", new AjaxOptions
+{//GetPatients is name of method in PatientController
+    InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+    OnSuccess = "callback(data);"
+    //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+}, new { @id = "frmAssignedTask" }))
+{
+    <section>
+        <div class="main-banner">
+            <div class="container">
+                <h1>Assign tasks</h1>
+                <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = localAuthority.NewID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+                
+            </div>
+        </div>
+        <div class="myraw inner-content" style="padding-top:0px;">
+            <div class="container">
+                <div class="right">
+                    @if (Model.viewType != "view")
+                    {
+                        <button type="submit" class="btn-primary clear">Save</button>
+                    }
+                </div>
+                <div class="inner-forms float" style="margin-top:10px;">
+                    <div class="row">
+                        <div class="float">
+                            <div class="col-sm-12 col-xs-12 pull-left">
+                                <div class="col-sm-4 col-xs-12 pull-left">
+                                    @{
+                                        for (int i = 0; i < Model.lstReportDetails.Count(); i++)
+                                        {
+                                            @Html.HiddenFor(c => c.lstReportDetails[i].ID)
+                                            @Html.HiddenFor(c => c.lstReportDetails[i].ReportID)
+                                            <div class="form-group">
+                                                <input type="text" style="display:none">
+                                                <input type="password" style="display:none">
+                                                <label class="full-width">@Html.Raw(Model.lstReportDetails[i].Name.First().ToString().ToUpper() + String.Join("", Model.lstReportDetails[i].Name.ToLower().Skip(1)))</label>
+                                                @Html.DropDownListFor(c => c.lstReportDetails[i].StaffID, Model.lstStaffDetails, "Select", new { @value = Model.lstReportDetails[i].StaffID, @class = "form-control" })
+                                                @Html.ValidationMessageFor(c => c.lstReportDetails[i].StaffID)
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                                <div class="col-sm-4 col-xs-12 pull-left">
+                                    @{
+                                        for (int i = 0; i < Model.lstReportDetails.Count(); i++)
+                                        {
+                                            <div class="form-group">
+                                                <input type="text" style="display:none">
+                                                <input type="password" style="display:none">
+                                                <label class="full-width">Report due date</label>
+                                                @Html.TextBoxFor(c => c.lstReportDetails[i].ReportDueDate, "{0:d}", new { @class = "form-control DatePicker", autocomplete = "off" })
+                                                @Html.ValidationMessageFor(c => c.lstReportDetails[i].ReportDueDate)
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                                @if (Model.viewType != "view")
+                                {
+                                    <button type="submit" class="btn-primary clear">Save</button>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+                                        }
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <style type="text/css">
+        input[type="text"] {
+            height: 44px;
+        }
+    </style>
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/iCheck")
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            if ('@Model.viewType' == 'view') {
+                IsViewMode = true;
+                $('input, textarea, button, select').attr('disabled', 'disabled');
+            }
+            //$(".datepicker").datetimepicker({ format: dateFormat, timepicker: false });
+            $("select").each(function (e) {
+                $(this).val($(this).attr("value"));
+            });
+            $.validator.methods.date = function (value, element) {
+                return true;
+            };
+            for (var i = 0; i <= 8; i++) {
+                $("#lstReportDetails_" + i + "__ReportDueDate").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+            }
+        });
+
+        function callback(data) {
+            if (data.status == true) {
+                if (IsAutoLogout === false) {
+                    window.location.reload();
+                }
+                IsAutoLogout = false;
+                //showAlert("success", data.message);
+            }
+            else {
+                showAlert("error", data.message);
+            }
+        }
+
+        function SubmitAutoSaveForm() {
+            if (IsViewMode == false) {
+                $("#frmAssignedTask").submit();
+            }
+        }
+    </script>
+}
+
+
+

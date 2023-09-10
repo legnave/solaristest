@@ -1,0 +1,38 @@
+﻿@model List<Solaris.DAL.DailyLogsGetRelaventToWeeklyReport_Result>
+<div class="col-sm-12 col-xs-12 left">
+    @{
+        if (Model == null || Model.Count() == 0)
+        {
+            <div class="text-center">No log found</div>
+        }
+        else
+        {
+            bool isRoot = true;
+            foreach (var log in Model)
+            {
+
+                <div class="float @Html.Raw(isRoot ? "" : "daily-log-page")" id="log_@log.ID">
+
+                    <div class="form-group">
+                        <input type="hidden" id="hdnIsPublished" value="@log.IsPublish" />
+                        <div class="col-sm-2">Time Stamp:</div>
+                        <div class="col-sm-4"> <span id="LogDate">@Html.Raw(log.LogDate.HasValue?log.LogDate.Value.ToString("dd/MM/yyyy hh:mm") :"")</span></div>                        
+                        <div class="col-sm-3">Staff On Duty :</div>
+                        <div class="col-sm-3"><span id="LogName">@Html.Raw(string.IsNullOrEmpty(log.StaffOnDuty) ? "-" : log.StaffOnDuty)</span> </div>
+                        
+                    </div>
+                    <div class="col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <p id="Log_Description">@log.Description</p>
+                        </div>
+                    </div>
+                </div>
+                isRoot = false;
+                <span class="seprator float"></span>
+            }
+
+        }
+    }
+</div>
+
+

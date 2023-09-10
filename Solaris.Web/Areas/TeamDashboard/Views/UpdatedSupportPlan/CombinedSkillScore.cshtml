@@ -1,0 +1,261 @@
+﻿@model Solaris.Modal.Models.UpdatedSupportPlanAddModel
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner1" style="padding:10px;">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial"> COMBINED SKILLS PROGRESSION SCORE (CSPS)</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + Model.localAuthorityDetails.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@Model.localAuthorityDetails.Name - @Html.Raw((Model.weeklyReports.FromDate.HasValue? Model.weeklyReports.FromDate.Value.ToString("d"):"") + " to " +  (Model.weeklyReports.ToDate.HasValue?Model.weeklyReports.ToDate.Value.ToString("d"):""))</h1>
+                </div>
+                <div class="right">
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + Model.localAuthorityDetails.Photo) " class="img-responsive" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="myraw inner-content" style="padding-top:20px;font-family:Arial;">
+        <div class="container">
+
+            <div class="left">
+                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#selfCareModal" title="<span class='note-red'>
+                                    <b>Staff guide:</b> This CPSC represents a snapshot of  the combined scoring of all development targets achieved as recorded from the latest weekly report. <br />
+                                    <b>Default priority value</b> is the  value point attributed to a personal skill based on the level of importance it represents in the life of a young person and their future as a young adult. Some personal skills are deemed more important than others and therefore require a high value added to the weekly score.
+                                </span>"><i class="fa fa-line-chart"></i> See staff guide</a>
+            </div>
+
+            <div class="right">
+                <a href="@Url.Action("TeamDashboard", "Home", new { area = "", localAuthorityCareID = Model.localAuthorityDetails.NewID})" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+            </div>
+
+            <div class="row" style="margin-top:70px;">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="row">
+                            <div class="table-responsive" style="overflow-x:initial">
+                                <table class="table table-bordered table-striped" id="tblDataList">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:35%;">
+                                                <b style="font-size:15px;">Skills development</b><br /><span style="font-size: 12px; font-style: italic;">
+                                                    Target independent skills development
+                                                </span>
+                                            </th>
+                                            <th style="width:20%;"><b style="font-size:15px;">Skills priority value</b><br /><span style="font-size:12px;font-style:italic;">&nbsp;</span></th>
+                                            <th style="width:20%;"><b style="font-size:15px;">Latest weekly report</b><br /><span style="font-size: 12px; font-style: italic;">score (1-10)</span></th>
+                                            <th style="width:25%;" class="bg-brown">
+                                                <b style="font-size:15px;">Outcome Score </b><br /><span style="font-size: 12px; font-style: italic;">(Priority value + latest weekly report score)</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            Decimal total = 0;
+                                            if (Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count > 0)
+                                            {
+                                                foreach (var data in Model.lstProgressionTargets.Where(c => c.TypeID != 9 && c.TypeID != 10))
+                                                {
+                                                    int DefalutValue = 0;
+                                                    int WeeklyScore = 0;
+                                                    switch (data.TypeID)
+                                                    {
+                                                        case 1:
+                                                            DefalutValue = 6;
+                                                            WeeklyScore = Model.weeklyReports.PersonalHygieneScore;
+                                                            break;
+                                                        case 2:
+                                                            DefalutValue = 6;
+                                                            WeeklyScore = Model.weeklyReports.CookingScore;
+                                                            break;
+                                                        case 12:
+                                                            DefalutValue = 4;
+                                                            WeeklyScore = Model.weeklyReports.GeneralBudgetingScore ?? 0;
+                                                            break;
+                                                        case 3:
+                                                            DefalutValue = 7;
+                                                            WeeklyScore = Model.weeklyReports.EmotionalWelbeingScore;
+                                                            break;
+                                                        case 4:
+                                                            DefalutValue = 7;
+                                                            WeeklyScore = Model.weeklyReports.SocialInteractionScore;
+                                                            break;
+                                                        case 11:
+                                                            DefalutValue = 6;
+                                                            WeeklyScore = Model.weeklyReports.CoOperationCompilanceScore ?? 0;
+                                                            break;
+                                                        case 5:
+                                                            DefalutValue = 8;
+                                                            WeeklyScore = Model.weeklyReports.PhysicalHealthScore;
+                                                            break;
+                                                        case 7:
+                                                            DefalutValue = 5;
+                                                            WeeklyScore = Model.weeklyReports.KnowledgeOfLocalResourcesScore ?? 0;
+                                                            break;
+                                                        case 8:
+                                                            DefalutValue = 8;
+                                                            WeeklyScore = Model.weeklyReports.EducationTrainingScore;
+                                                            break;
+                                                        case 6:
+                                                            DefalutValue = 7;
+                                                            WeeklyScore = Model.weeklyReports.EmployementScore;
+                                                            break;
+
+
+
+                                                    }
+                                                    <tr>
+                                                        <td><b style="font-size:13px;">@data.Name</b></td>
+                                                        <td>
+                                                            @DefalutValue
+                                                        </td>
+                                                        <td>
+                                                            @WeeklyScore
+                                                        </td>
+                                                        <td  class="bg-brown">
+                                                            @Html.Raw(DefalutValue + WeeklyScore)
+                                                            @{
+                                                                total += DefalutValue + WeeklyScore;
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                }
+                                                <text>
+                                                    <tr>
+                                                        <td><b style="font-size:13px;">Appointments</b></td>
+                                                        <td>4</td>
+                                                        <td>@Model.AppointmentScore</td>
+                                                        <td  class="bg-brown">@Html.Raw(Model.AppointmentScore + 4)</td>
+                                                        @{
+                                                            total += Model.AppointmentScore + 4;
+                                                        }
+                                                    </tr>
+                                                    <tr style="background-color:green;color:white">
+                                                        <td colspan="3">Total</td>
+                                                        <td>@total</td>
+                                                    </tr>
+                                                </text>
+                                            }
+                                            else
+                                            {
+                                                <tr>
+                                                    <td colspan="4" class="text-center">No Data Found</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style type="text/css">
+
+    .bg-brown {
+        background-color: #FFD966;
+    }
+    .main-banner1 {
+        float: left;
+        width: 100%;
+        background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+        background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        margin-top: 150px;
+    }
+
+    .banner-conn {
+        float: left;
+        width: 100%;
+        text-align: left;
+    }
+
+        .banner-conn .left {
+            margin-top: 10px;
+        }
+
+
+        .banner-conn .right .btn-primary {
+            top: -20px;
+            position: relative;
+            margin-right: 15px;
+        }
+
+        .banner-conn .my-pro {
+            width: 150px;
+            /*height: auto;*/
+            margin: 0;
+            position: relative;
+            bottom: -15px;
+        }
+
+    .my-pro {
+        width: 150px;
+        height: 150px;
+        float: none;
+        margin: -40px auto 0;
+        display: inline-block;
+        border: 5px solid #ffffff;
+        box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+    }
+
+    .banner-conn .my-pro img {
+        height: 100%;
+        width: 100%;
+        padding: 0px;
+        object-fit: cover;
+    }
+
+    .banner-conn img {
+        height: 75px;
+    }
+
+    .banner-conn h1 {
+        font-size: 20px;
+        position: relative;
+        top: inherit;
+        left: inherit;
+        transform: inherit;
+        width: auto;
+        display: inline-block;
+        float: left;
+        clear: both;
+        padding: 10px 0;
+        text-transform: capitalize;
+        color: #333333;
+    }
+
+    #tblDataList td, #tblDataList th {
+        border: solid black 1px;
+    }
+
+</style>
+@section scripts
+{
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(document).tooltip({
+                content: function () {
+                    return $(this).prop('title');
+                }
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,142 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.DAL.SafetyPlanGet_Result
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="4"><h1>Safety Plan</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;" colspan="2"><b>Current level of physical / emotional risk</b> </td>
+                <td colspan="2"><input type="checkbox" checked disabled style="height:30px" />&nbsp;@Model.CurrentLevelOfPhysical</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;" colspan="2"><b>Physical /emotional risk without intervention</b> </td>
+                <td colspan="2"><input type="checkbox" checked disabled style="height:30px" />&nbsp;@Model.EmotionalRiskWithoutIntervention</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;"><b>Name of Child</b> </td>
+                <td colspan="3">@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Describe risk to safety</b></td>
+                <td colspan="3">@Html.Raw(Model.SafetyPlanForWhatRisk)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Client Name</b></td>
+                <td colspan="3">@Html.Raw(Model.ClientName)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Date Of Review</b></td>
+                <td colspan="3">@Html.Raw(Model.DateOfReview)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Key Worker</b></td>
+                <td style="width:300px">@Html.Raw(Model.KeyWorker)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.KeyWorkerEmail)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>social Worker</b></td>
+                <td style="width:300px">@Html.Raw(Model.SocialWorker)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.SocialWorkerEmail)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Solicitors Contact</b></td>
+                <td style="width:300px">@Html.Raw(Model.SolicitorsContact)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.SolicitorsContactEmail)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>GP</b></td>
+                <td style="width:300px">@Html.Raw(Model.GP)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.GpEmail)</td>
+            </tr>
+
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Police Contact</b></td>
+                <td style="width:300px">@Html.Raw(Model.PoliceContact)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.PoliceContactEmail)</td>
+            </tr>
+
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Misper Unit</b></td>
+                <td style="width:300px">@Html.Raw(Model.MisperUnit)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.MisperUnitEmail)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>YOS</b></td>
+                <td style="width:300px">@Html.Raw(Model.Yos)</td>
+                <td style="padding:10px;width:150px;"><b>Email/Phone</b></td>
+                <td>@Html.Raw(Model.YosEmail)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;">
+                <th style="text-align:left;"><h1>Current emotional state and general mood</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="padding:10px;">@Html.Raw(Model.CurrentRiskBahaviour)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;">
+                <th style="text-align:left;"><h1>Current risk behaviour and effects on child</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="padding:10px;">@Html.Raw(Model.CurrentRiskBahaviour)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;">
+                <th style="text-align:left;"><h1>Risk Management</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">People resources to manage risk</td>
+            </tr>
+            <tr style="min-height:40px;">
+                <td style="padding:10px;">@Html.Raw(Model.PeopleResourcesToRisk)</td>
+            </tr>
+            <tr style="border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">Measures taken to manage risk</td>
+            </tr>
+            <tr style="min-height:40px;">
+                <td style="padding:10px;">@Html.Raw(Model.MeasuresTakenToManageRisk)</td>
+            </tr>
+            <tr style="border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">Time frame to action risk measures</td>
+            </tr>
+            <tr style="min-height:40px;">
+                <td style="padding:10px;">@Html.Raw(Model.TimeFrameToActionRisk)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

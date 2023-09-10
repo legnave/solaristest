@@ -1,0 +1,87 @@
+﻿@model Solaris.Modal.Models.MissingAbsentLogAddModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Missing/absent log list</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area = "", @LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                @{
+                    foreach (var year in Model.lstYears)
+                    {
+                        <div class="col-sm-4 col-xs-12" style="background-color:#327e83;padding:5px;">
+                            <label class="control-label text-center col-sm-12 dz-size" style="padding-top:10px;"><a style="color:white;font-size:25px;" href="javascript:void(0);">@year.Value</a><a title="View Report" class="yearview" href="@Html.Raw(Url.Action("YearList", "MissingAbsentLog", new { area= "TeamDashboard", LocalAuthorityCareID =Model.LocalAuthorityCareID, Year=Convert.ToInt32(year.Value) }))"><i class="fa fa-eye"></i></a></label>
+                            <div class="table-responsive" style="overflow-x:initial;margin-top:50px;">
+                                <div id="@year">
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<style type="text/css">
+    .yearview,.yearview:hover {
+        float: right;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+    }
+</style>
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts/Plugins/treeview/bootstrap-treeview.js")"></script>
+    <script type="text/javascript">
+
+        @{
+            foreach (var year in Model.lstYears)
+            {
+
+        @:var abc_@year = [
+            foreach (var month in Model.LstMonths)
+            {
+            <text>
+            {
+                text: '@month.Value',
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "@Html.Raw(Url.Action("MonthList", "MissingAbsentLog", new { area= "TeamDashboard", LocalAuthorityCareID =Model.LocalAuthorityCareID, Month= Convert.ToInt32(month.Key),Year=year }))",
+                selectable: false,
+                tags: ['@Model.LogList.Where(c => c.LogDate.Year == year.Value && c.LogDate.Month == Convert.ToInt32(month.Key)).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: false
+                }
+
+            },
+            </text>
+        }
+        @:];
+                                @:$('#' + '@year').treeview({ data: abc_@year, showTags: true, enableLinks: true });
+                                        }
+            }
+    </script>
+}
+

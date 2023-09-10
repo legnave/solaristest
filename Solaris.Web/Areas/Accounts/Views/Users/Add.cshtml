@@ -1,0 +1,327 @@
+﻿@model Solaris.Modal.Models.UserDetailsModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Add", "Users", FormMethod.Post, new { @autocomplete = "off" }))
+{
+    @Html.HiddenFor(c => c.ID)
+    @Html.HiddenFor(c => c.LocalAuthorityCareID)
+    <section>
+        <div class="main-banner">
+            <div class="container">
+                <h1>Create user</h1>
+                <a href="@Url.Action("List","Users", new { area="Accounts",LocalAuthorityCareID=Model.LocalAuthorityCareID})" class="btn-primary right"><i class="fa fa-reply"></i>  Return to List</a>
+            </div>
+        </div>
+        <div class="myraw inner-content">
+            <div class="container">
+                <div class="row">
+                    <div class="profile-creator float lac-report">
+                        <div class="col-sm-12 col-xs-12 pull-left">
+                            <div class="form-group">
+                                <input type="text" style="display:none">
+                                <input type="password" style="display:none">
+                                <label class="full-width">User name</label>
+                                @Html.TextBoxFor(c => c.UserName, new { @class = "form-control required", @value = "", @autocomplete = "off" })
+                                @Html.ValidationMessageFor(c => c.UserName)
+                            </div>
+                            <div class="form-group">
+                                @*<label class="full-width">Password</label>
+                                    @Html.PasswordFor(c => c.Password, new { @class = "form-control required", @autocomplete = "off", @id = "txtPassword" })
+                                    @Html.ValidationMessageFor(c => c.Password)*@
+                                <label class="full-width">Password</label>
+                                <div class="col-sm-8 col-xs-8" style="padding-left:0px;">
+                                    @Html.PasswordFor(c => c.Password, new { @class = "form-control required", @autocomplete = "off", @id = "txtPassword" })
+                                    @Html.ValidationMessageFor(c => c.Password)
+                                </div>
+                                <div class="col-sm-4 col-xs-4" style="margin-top:10px;">
+                                    <input type="checkbox" id="chkShowPassword" /> Show password
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="full-width">Full name</label>
+                                @Html.TextBoxFor(c => c.FullName, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(c => c.FullName)
+                            </div>
+                            <div class="form-group">
+                                <label class="full-width">Email ID</label>
+                                @Html.TextBoxFor(c => c.EmailID, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(c => c.EmailID)
+                            </div>
+                            <div class="form-group">
+                                <label class="full-width">Phone no</label>
+                                @Html.TextBoxFor(c => c.PhoneNo, new { @class = "form-control" })
+                            </div>
+                            <div class="form-group">
+                                <label class="full-width">User role</label>
+                                @Html.HiddenFor(c => c.IsSuperAdmin, new { @id = "hdnSuperAdmin" })
+                                @Html.DropDownListFor(c => c.UserType, Model.lstUserRoles, new { @id = "ddlUserRoles", @class = "form-control" })
+                            </div>
+                            <div class="form-group">
+                                @Html.CheckBoxFor(c => c.IsActive, new { @id = "chkIsActive" })<label class="control-label" for="chkIsActive">&nbsp;Is active</label>
+
+                            </div>
+                            @*<div class="form-group">
+                                    @Html.CheckBoxFor(c => c.IsSuperAdmin, new { @id = "chkIsSuperAdmin" })<label class="control-label" for="chkIsSuperAdmin">&nbsp;Is SuparAdmin</label>
+
+                                </div>*@
+
+                            @*<div class="form-group full-width">
+                                    <h3>User Permissions <div class="pull-right" style="font-size:15px;">Select All <input type="checkbox" id="chkSelectAll" /></div></h3>
+                                </div>*@
+                            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                <li class="nav-item active">
+                                    <a class="nav-link" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">User permission</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Local authorities</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="myTabContent">
+                                <div class="tab-pane fade active in" id="home" role="tabpanel" aria-labelledby="home-tab">
+                                    <div class="table-responsive" style="overflow-x:initial" id="div_User_Permissions">
+                                        <table class="table">
+                                            <thead>
+                                                <tr><td colspan="2"><div><label>&nbsp;Allow manage&nbsp;</label>@Html.CheckBoxFor(c => c.AllowManage, new { @class = "i-checks" })</div></td><td colspan="3"><div class="pull-right" style="font-size:15px;">Select all <input type="checkbox" id="chkSelectAll" /></div></td></tr>
+                                                <tr>
+                                                    <th style="width:20%">Name</th>
+                                                    <th style="width:10%">Add</th>
+                                                    <th style="width:10%">Edit</th>
+                                                    <th style="width:10%">Delete</th>
+                                                    <th style="width:10%">View</th>
+                                                    <th style="width:10%">Publish</th>
+                                                    <th style="width:10%">External report view</th>
+                                                    <th style="width:10%">External report add</th>
+                                                    <th style="width:10%">External report delete</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    for (int i = 0; i < Model.lstUserPermission.Count; i++)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                @Html.HiddenFor(c => c.lstUserPermission[i].ModuleID)
+                                                                @Html.Raw(Model.lstUserPermission[i].ModuleName.First().ToString().ToUpper() + string.Join("",Model.lstUserPermission[i].ModuleName.ToLower().ToString().Skip(1)))
+                                                            </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsAdd, new { @class = "i-checks" })</td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsEdit, new { @class = "i-checks" }) </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsDelete, new { @class = "i-checks" }) </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsView, new { @class = "i-checks" }) </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsPublish, new { @class = "i-checks published" }) </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsExternalReport, new { @class = "i-checks" }) </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsExternalReportAdd, new { @class = "i-checks" }) </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstUserPermission[i].IsExternalReportDelete, new { @class = "i-checks" }) </td>
+                                                        </tr>
+                                                    }
+                                                }
+
+
+                                            </tbody>
+                                        </table>
+
+
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                                    <div class="table-responsive" style="overflow-x:initial" id="div_User_Permissions">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="col-sm-4">Name</th>
+                                                    <th class="col-sm-2">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    for (int i = 0; i < Model.lstLocalAithorities.Count; i++)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                @Html.HiddenFor(c => c.lstLocalAithorities[i].LocalAuthorityID)
+                                                                @Model.lstLocalAithorities[i].Name
+                                                            </td>
+                                                            <td>@Html.CheckBoxFor(c => c.lstLocalAithorities[i].IsSelected)</td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary clear">Submit</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+                                                    }
+
+@section Styles {
+
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+
+    <style type="text/css">
+        .profile-creator .pull-left .form-group.full-width,
+        .form-group.full-width {
+            width: 100%;
+        }
+
+        .full-width {
+            /*float: left;*/
+            width: 100%;
+        }
+
+        .form-group {
+            margin: 0 0 20px;
+            display: inline-block;
+        }
+
+            .form-group:nth-child(2n) {
+                float: right;
+            }
+
+        clear {
+            float: left;
+            clear: both;
+            display: inline-block;
+        }
+
+        input[type="text"] {
+            height: 44px;
+        }
+    </style>
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/iCheck")
+    <script type="text/javascript">
+        $("#chkIsSuperAdmin").click(function () {
+            $("#div_User_Permissions").find('input:checkbox').not(this).prop('checked', this.checked);
+            if (this.checked == true) {
+                $("#div_User_Permissions").find('input:checkbox').attr('disabled', 'disabled');
+            }
+            else {
+                $("#div_User_Permissions").find('input:checkbox').removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').not('#chkIsSuperAdmin').prop('checked', true);
+            }
+        });
+
+        $("#ddlUserRoles").change(function () {
+            BindPermission();
+        });
+
+        function BindPermission() {
+
+            if ($("#ddlUserRoles").val() == 1) {
+                $("#div_User_Permissions").find('input:checkbox').attr('disabled', 'disabled');
+                $("#chkSelectAll").attr('disabled', 'disabled');
+                $("#chkSelectAll").prop('checked', true);
+                $("#div_User_Permissions").find('input:checkbox').not('#chkIsSuperAdmin').prop('checked', true);
+                $("#profile").find('input:checkbox:not(.published)').prop('checked', true);
+                //$('.i-checks').iCheck('check');
+            }
+            else if ($("#ddlUserRoles").val() == 3)
+            {
+                $("#chkSelectAll").removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').not('#chkIsSuperAdmin').prop('checked', false);
+                SetPermissionForStaffUser();
+            }
+            else if ($("#ddlUserRoles").val() == 4) {
+                $("#chkSelectAll").removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').not('#chkIsSuperAdmin').prop('checked', false);
+                SetPermissionForGuestUser();
+            }
+            else {
+                $("#chkSelectAll").removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').removeAttr('disabled');
+                $("#div_User_Permissions").find('input:checkbox').not('#chkIsSuperAdmin').prop('checked', true);
+                $("#profile").find('input:checkbox:not(.published)').prop('checked', true);
+                //$('.i-checks').iCheck('check');
+                //$('.i-checks').iCheck('uncheck');
+            }
+        }
+
+        $(document).ready(function () {
+            //$('.i-checks').iCheck({
+            //    checkboxClass: 'icheckbox_square-blue'
+            //});
+            //$('.i-checks').iCheck('uncheck');
+            BindPermission();
+            $('#chkShowPassword').click(function () {
+                $(this).is(':checked') ? $('#txtPassword').attr('type', 'text') : $('#txtPassword').attr('type', 'password');
+            });
+
+        });
+
+        $("#chkSelectAll").change(function () {
+            if ($(this).prop('checked')) {
+                $("#div_User_Permissions").find('input[type=checkbox]').prop('checked', "checked");
+            }
+            else {
+                $("#div_User_Permissions").find('input[type=checkbox]').removeAttr('checked');
+            }
+        });
+
+        function SetPermissionForGuestUser()
+        {
+            $("#div_User_Permissions tbody").find("tr:eq(0)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(2)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(3)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(4)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(5)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(6)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(7)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(8)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(9)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(10)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(11)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(12)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(13)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(22)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(26)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(27)").find("td:eq(4)").find('input:checkbox').prop('checked', true);
+            $("#profile").find('input:checkbox:not(.published)').prop('checked', false);
+        }
+
+        function SetPermissionForStaffUser() {
+            $("#div_User_Permissions tbody").find("tr:eq(0)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(1)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(2)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(3)").find('input:checkbox:not(.published)').prop('checked', true);
+            //$("#div_User_Permissions tbody").find("tr:eq(3)").find('td:eq(6)').find('input:checkbox').prop('checked', true);
+            //$("#div_User_Permissions tbody").find("tr:eq(3)").find('td:eq(7)').find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(3)").find('td:last').find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(4)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(5)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(6)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(7)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(8)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(9)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(10)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(11)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(12)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(13)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(14)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(22)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(23)").find('input:checkbox:not(.published)').prop('checked', true);
+            //$("#div_User_Permissions tbody").find("tr:eq(14)").find('td:eq(4)').find('input:checkbox').prop('checked', true);
+            //$("#div_User_Permissions tbody").find("tr:eq(14)").find('td:last').find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(24)").find('td:eq(4)').find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(24)").find('td:last').find('input:checkbox').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(26)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#div_User_Permissions tbody").find("tr:eq(27)").find('input:checkbox:not(.published)').prop('checked', true);
+            $("#profile").find('input:checkbox:not(.published)').prop('checked', true);
+        }
+    </script>
+}

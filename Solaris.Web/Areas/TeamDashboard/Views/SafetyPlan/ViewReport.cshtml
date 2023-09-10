@@ -1,0 +1,302 @@
+﻿@model Solaris.DAL.SafetyPlanGet_Result
+@{
+    ViewBag.Title = "ViewReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Specific Safety Plan</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to team Dashboard</a>
+            @*<a href="#" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to profile</a>
+                <a href="#" class="btn-primary shadownone right"><i class="fa fa-floppy-o"></i> Save</a>*@
+        </div>
+    </div>
+    <div class="inner-content">
+        <div class="container">
+            <div class="right">
+                <a href="#" class="btn-primary clear" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                <a href="#" class="btn-primary " onclick="print();"><i class="fa fa-print"></i> Print</a>
+            </div>
+            <div class="row">
+                <form class="float" id="frmView">
+                    <div class="profile-creator float risk-assessment risk-view">
+                        <div class="col-sm-12 col-xs-12 pull-left">
+                            <div class="form-group full-width">
+                                <div class="funkyradio radio-box lbl">
+                                    <h6>Current level of physical/Emotional risk</h6>
+                                    <div class="funkyradio-default">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Minimal", new { @checked = "checked", @id = "CurrentLevelOfPhysicala", @disabled = "disabled" })
+
+                                        <label>Minimal</label>
+                                    </div>
+                                    <div class="funkyradio-primary">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Medium", new { @id = "CurrentLevelOfPhysicalb", @disabled = "disabled" })
+                                        <label>Medium</label>
+                                    </div>
+                                    <div class="funkyradio-warning">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Severe", new { @id = "CurrentLevelOfPhysicalc", @disabled = "disabled" })
+                                        <label>Severe</label>
+                                    </div>
+                                    <div class="funkyradio-danger">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Threat to life", new { @id = "CurrentLevelOfPhysicald", @disabled = "disabled" })
+                                        <label>Threat to life</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <div class="funkyradio radio-box lbl">
+                                    <h6>Physical/Emotional risk without intervention</h6>
+                                    <div class="funkyradio-default">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Minimal", new { @checked = "checked", @id = "EmotionalRiskWithoutInterventiona", @disabled = "disabled" })
+                                        <label>Minimal</label>
+                                    </div>
+                                    <div class="funkyradio-primary">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Medium", new { @id = "EmotionalRiskWithoutInterventionb", @disabled = "disabled" })
+                                        <label>Medium</label>
+                                    </div>
+                                    <div class="funkyradio-warning">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Severe", new { @id = "EmotionalRiskWithoutInterventionc", @disabled = "disabled" })
+                                        <label>Severe</label>
+                                    </div>
+                                    <div class="funkyradio-danger">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Threat to life", new { @id = "EmotionalRiskWithoutInterventiond", @disabled = "disabled" })
+                                        <label>Threat to life</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <label class="full-width">Safety plan for what risk?</label>
+                                <p class="form-control">@Model.SafetyPlanForWhatRisk</p>
+                            </div>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <label class="full-width">Client Name</label>
+                                <p class="form-control">@Model.ClientName</p>
+                            </div>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <label class="full-width">Date Of Review</label>
+                                <p class="form-control">@Model.DateOfReview</p>
+                            </div>
+                            @*<div class="form-group right">
+                                    <label class="full-width">Report Due Date</label>
+                                    <p class="form-control">@Html.Raw(Model.ReportDueDate.HasValue?Model.ReportDueDate.Value.ToString("d"):"-") </p>
+                                </div>*@
+
+                            <div class="form-group left">
+                                <label class="full-width">Key Worker</label>
+                                <p class="form-control">&nbsp;@Model.KeyWorker</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.KeyWorkerEmail</p>
+                            </div>
+
+                            <div class="form-group left">
+                                <label class="full-width">Social Worker</label>
+                                <p class="form-control">@Model.KeyWorker</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.KeyWorkerEmail</p>
+                            </div>
+
+                            <div class="form-group left">
+                                <label class="full-width">Solicitors Contact</label>
+                                <p class="form-control">@Model.SolicitorsContact</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.SolicitorsContactEmail</p>
+                            </div>
+
+                            <div class="form-group left">
+                                <label class="full-width">GP</label>
+                                <p class="form-control">@Model.GP</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.GpEmail</p>
+                            </div>
+
+                            <div class="form-group left">
+                                <label class="full-width">Police Contact</label>
+                                <p class="form-control">@Model.PoliceContact</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.PoliceContactEmail</p>
+                            </div>
+
+                            <div class="form-group left">
+                                <label class="full-width">Misper Unit</label>
+                                <p class="form-control">@Model.MisperUnit</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.MisperUnitEmail</p>
+                            </div>
+
+                            <div class="form-group left">
+                                <label class="full-width">YOS</label>
+                                <p class="form-control">@Model.Yos</p>
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/Phone</label>
+                                <p class="form-control">@Model.YosEmail</p>
+                            </div>
+                            <h3>Current emotional state and general mood</h3>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <p class="form-control">@Model.CurrentEmotionalRisk &nbsp;</p>
+                            </div>
+                            <h3>Current risk behaviour and effects on child</h3>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <p class="form-control">@Model.CurrentRiskBahaviour &nbsp;</p>
+                            </div>
+                            <h3>Risk Management</h3>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <label class="full-width">People resources to manage risk</label>
+                                <p class="form-control">@Model.PeopleResourcesToRisk</p>
+                            </div>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <label class="full-width">Measures taken to manage risk</label>
+                                <p class="form-control">@Model.MeasuresTakenToManageRisk</p>
+                            </div>
+                            <div class="form-group full-width" style="display:inline-block;width:100%;">
+                                <label class="full-width">Time frame to action risk measures</label>
+                                <p class="form-control">@Model.TimeFrameToActionRisk</p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email Report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "SafetyPlan", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="NewID" type="hidden" value="@Model.LocalAuthorityCareID" />
+
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                <input name="ToEmail" type="text" class="form-control required"/>                                
+                                @Html.ValidationMessage("ToEmail")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<style type="text/css">
+    .funkyradio.radio-box.lbl {
+        margin: 0px;
+        height: 102px;
+    }
+
+        .funkyradio.radio-box.lbl.view {
+            height: auto;
+            margin-top: 10px;
+        }
+
+        .funkyradio.radio-box.lbl label {
+            padding: 0 12px 0 0px;
+            height: 36px;
+            width: auto;
+            font-size: 14px;
+            margin-top: 10px !important;
+        }
+
+        .funkyradio.radio-box.lbl h6 {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .funkyradio.radio-box.lbl.view h6 {
+            font-weight: 500;
+        }
+
+    .risk-assessment p.form-control {
+        min-height: 46px;
+    }
+
+    .funkyradio-primary input[type="radio"]:checked ~ label::before, .funkyradio-primary input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-primary label::before {
+        color: #fff;
+        background-color: #337ab7;
+    }
+
+    .funkyradio-warning input[type="radio"]:checked ~ label::before, .funkyradio-warning input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-warning label::before {
+        color: #fff;
+        background-color: #f0ad4e;
+    }
+
+    .funkyradio-danger input[type="radio"]:checked ~ label::before, .funkyradio-danger input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-danger label::before {
+        color: #fff;
+        background-color: #d9534f;
+    }
+
+    .form-control {
+        border-bottom: none;
+    }
+
+    #frmView .form-group {
+        margin: 0 0 20px;
+        display: inline-block;
+    }
+    #frmView {
+        margin-top:20px;
+    }
+    /*.full-width {
+        float: left;
+        width: 100%;
+    }*/
+</style>
+@section scripts
+{
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        var commentType = "SafetyPlan";
+        var reportLink = window.location.href;
+        var reportContent = "";
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "SafetyPlan", new {area= "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID, viewType="print"}))', '_blank');
+            win.focus();
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+    </script>
+}

@@ -1,0 +1,276 @@
+﻿@model Solaris.Modal.Models.CommandCenterDataModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Control Room</h1>
+        </div>
+    </div>
+    <div class="float padding30 bg-gray">
+        <div class="container">
+            <div class="indicated-raw float">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th class="bg-red"></th>
+                            <th class="col-sm-2">Overdue</th>
+                            <th class="bg-dyellow"></th>
+                            <th class="col-sm-2">Nearly Due</th>
+                            <th class="bg-green"></th>
+                            <th class="col-sm-2">Completed</th>
+                            <th class="bg-gray-light"></th>
+                            <th>In Progress</th>
+                            <th class="bg-white"></th>
+                            <th>Unassigned</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="inner-forms float">
+                @{
+                    foreach (var data in Model.lstLocalAuthorityCareList)
+                    {
+                        var LacReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType==1).FirstOrDefault();
+                        LacReportData = LacReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : LacReportData;
+
+                        var LacNotesData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 2).FirstOrDefault();
+                        LacNotesData = LacNotesData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : LacNotesData;
+
+
+                        var CareSupportPlanReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 3).FirstOrDefault();
+                        CareSupportPlanReportData = CareSupportPlanReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : CareSupportPlanReportData;
+
+                        var PEPReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 4).FirstOrDefault();
+                        PEPReportData = PEPReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : PEPReportData;
+
+                        var WeeklyReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 5).FirstOrDefault();
+                        WeeklyReportData = WeeklyReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : WeeklyReportData;
+
+                        var MonthlyReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 6).FirstOrDefault();
+                        MonthlyReportData = MonthlyReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : MonthlyReportData;
+
+                        var RiskAssessmentReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 7).FirstOrDefault();
+                        RiskAssessmentReportData = RiskAssessmentReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : RiskAssessmentReportData;
+
+                        var SafetyPlanReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 8).FirstOrDefault();
+                        SafetyPlanReportData = SafetyPlanReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : SafetyPlanReportData;
+
+                        var IncidentReportData = Model.lstReportData.Where(c => c.LocalAuthorityCareID == data.NewID && c.ReportType == 9).FirstOrDefault();
+                        IncidentReportData = IncidentReportData == null ? new Solaris.DAL.CommandCenterBulkReportDetailsGet_Result() : IncidentReportData;
+                        <div class="manage-task-raw float">
+                            <p class="note-red">Click coloured sections to assign or manage tasks</p>
+                            <div class="indicate-raw table-responsive float table-bordered" data-id="@data.NewID">
+                                <table class="table buttons">
+                                    <tr>
+                                        <th rowspan="3" class="img-box" style="width:152px;">
+                                            <img class="img-responsive" style="line-height:140px;vertical-align:middle" src="@Html.Raw(!string.IsNullOrEmpty(data.Photo)?Url.Content("~/Content/Images/LocalAuthorityPhoto/" +data.Photo) :"")" alt="Client Photo" />
+                                        </th>                                      
+
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(WeeklyReportData.IsPublish,WeeklyReportData.ReportDueDate,Model.DueDays,WeeklyReportData.StaffID)) col1" data-reportType="5">
+                                            <div class="col-sm-2 col-xs-12 left">Weekly Report</div>
+                                        </th>
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(MonthlyReportData.IsPublish,MonthlyReportData.ReportDueDate,Model.DueDays, MonthlyReportData.StaffID)) col2" data-reportType="6"><div class="col-sm-2 col-xs-12 left">Monthly Report</div></th>
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(CareSupportPlanReportData.IsPublish,CareSupportPlanReportData.ReportDueDate,Model.DueDays, CareSupportPlanReportData.StaffID)) col3" data-reportType="3"><div class="col-sm-2 col-xs-12 left">Care/Support Plan</div></th>
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(LacReportData.IsPublish,LacReportData.ReportDueDate,Model.DueDays, LacReportData.StaffID)) col4" data-reportType="1"><div class="col-sm-2 col-xs-12 left">LAC Report</div></th>
+                                        @*<th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(LacNotesData.IsPublish,LacNotesData.ReportDueDate,Model.DueDays, LacNotesData.StaffID)) col5" data-reportType="2"><div class="col-sm-2 col-xs-12 left">LAC Notes</div></th>*@
+                                    </tr>
+                                    <tr>
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(LacNotesData.IsPublish,LacNotesData.ReportDueDate,Model.DueDays, LacNotesData.StaffID)) col5" data-reportType="2"><div class="col-sm-2 col-xs-12 left">LAC Notes</div></th>
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(SafetyPlanReportData.IsPublish,SafetyPlanReportData.ReportDueDate,Model.DueDays, SafetyPlanReportData.StaffID)) col6" data-reportType="8"><div class="col-sm-6 col-xs-12 left">Safety Plan</div></th>
+                                        
+                @*<th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(IncidentReportData.IsPublish,IncidentReportData.ReportDueDate,Model.DueDays, IncidentReportData.StaffID)) col7" data-reportType="9">
+                                            <div class="col-sm-6 col-xs-12 left">
+                                                Incident Report
+                                            </div>
+                                            
+                                        </th>*@
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(RiskAssessmentReportData.IsPublish,RiskAssessmentReportData.ReportDueDate,Model.DueDays, RiskAssessmentReportData.StaffID)) col1" data-reportType="7"><div class="col-sm-6 col-xs-12 left">Risk Assessment</div></th>
+                                        <th class="@Html.Raw(Solaris.Modal.Models.common.GetSTatusClass(PEPReportData.IsPublish,PEPReportData.ReportDueDate,Model.DueDays, PEPReportData.StaffID)) col2" data-reportType="4"><div class="col-sm-6 col-xs-12 left">PEP Report</div></th>
+                                        @*<td class="bg-white col3">
+                                                <div class="col-sm-6 col-xs-12 left">Missing Child Resources </div>
+                                                <div class="right"><img class="img-responsive ic-tick" src="~/Content/images/grey-cross.png" alt="" /></div>
+                                            </td>*@
+                                        @*<td class="bg-red col4"><div class="col-sm-6 col-xs-12 left">Progression targets</div></td>
+                                            <td class="bg-dyellow col5"><div class="col-sm-12 col-xs-12 left">Independent living skills assessment</div></td>
+                                            <td class="bg-white col6">
+                                                <div class="col-sm-6 col-xs-12 left">
+                                                    PEP
+                                                </div>
+                                                <div class="right">
+                                                    <img class="img-responsive ic-tick" src="~/Content/images/grey-cross.png" alt="" />
+                                                </div>
+                                            </td>
+                                            <td class="bg-white col7">
+                                                <div class="col-sm-6 col-xs-12 left">Miscell aneous  </div>
+                                                <div class="right">
+                                                    <img class="img-responsive ic-tick" src="~/Content/images/grey-cross.png" alt="" />
+                                                </div>
+                                            </td>*@
+                                    </tr>
+                                    <tr>
+                                        @*<td></td>*@
+                                        <td colspan="7" style="text-align:left;" class="td-title"><span>@data.Name</span></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="indicate-cols table-responsive float">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <td style="vertical-align:middle;"><img class="img-responsive" alt="Authority Logo" src="@Html.Raw(!string.IsNullOrEmpty(data.Logo)?Url.Content("~/Content/Images/LocalAuthorityPhoto/" +data.Logo) :Url.Content("~/Content/Images/logo.png"))" width="200" style="box-shadow: 5px 5px gray;padding: 5px;border: solid black 1px;text-align:center;border-radius:5px;" /></td>
+                                            <td style="vertical-align:middle;">Medical registration<img class="img-responsive ic-tick" src="~/Content/Images/@Html.Raw(data.MedicalRegistration == 1 ? "green-tick.png" : (data.MedicalRegistration == 2 ? "red-cross.png" : "yello-tick(1).png"))" alt="" /></td>
+                                            <td style="vertical-align:middle;">In Education/ Training<img class="img-responsive ic-tick" src="~/Content/Images/@Html.Raw(data.InEducationTraining == 1 ? "green-tick.png" : (data.InEducationTraining == 2 ? "red-cross.png" : "yello-tick(1).png"))" alt="" /></td>
+                                            <td style="vertical-align:middle;">Job ready<img class="img-responsive ic-tick" src="~/Content/Images/@Html.Raw(data.JobReady == 1 ? "green-tick.png" : (data.JobReady == 2 ? "red-cross.png" : "yello-tick(1).png"))" alt="" /></td>
+                                            <td style="vertical-align:middle;">Full independence<img class="img-responsive ic-tick" src="~/Content/Images/@Html.Raw(data.FullIndependence == 1 ? "green-tick.png" : (data.FullIndependence == 2 ? "red-cross.png" : "yello-tick(1).png"))" alt="" /></td>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                        @*<span class="seprator float"></span>*@
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Assigned Task</h4>
+            </div>
+            <form action="@Url.Content("~/Administration/AssignedTask/AssignTask")" area="" data-ajax="true" data-ajax-success="CloseDailog(data);" id="form0" method="post" novalidate="novalidate">
+                <div class="modal-body">
+                    <table class="table">
+                        <tr>
+                            <td>
+                                <label id="reportTitle">LAC Report</label>
+                            </td>
+                            <td>
+                                @Html.HiddenFor(c => c.ReportType, new { @id = "hdnReportType" })
+                                @Html.HiddenFor(c => c.LocalAuthorityCareID, new { @id = "hdnLocalAuthorityCareID" })
+                                @Html.DropDownListFor(c => c.StaffID, Model.lstStaff, "Select", new { @id = "ddlStaffList", @class = "form-control required" })
+                                @Html.ValidationMessageFor(c=>c.StaffID)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label>Report Due Date</label>
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(c=>c.ReportDueDate, "{0:d}", new  { @id="txtReportDueDate",@class="form-control", autocomplete = "off" })
+                                @Html.ValidationMessageFor(c=>c.ReportDueDate)
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Assign</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <style type="text/css">
+        .ic-tick {
+            width: 28px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .manage-task-raw {
+            border: solid black 1px;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .indicate-cols {
+            vertical-align: middle;
+        }
+
+        td, th {
+            text-align: left !important;
+            vertical-align: middle !important;
+        }
+
+        .img-box img {
+            max-width: 120px;
+            max-height: 150px !important;
+        }
+
+        .td-title {
+            font-size: 18px !important;
+            font-weight: bold;
+        }
+
+        .buttons td, .buttons th {
+            cursor: pointer;
+        }
+
+        .modal th, .modal td {
+            border-top: none !important;
+        }
+
+        .bg-gray-light {
+            background-color: lightgray;
+        }
+    </style>
+}
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts/jquery-ui.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    <script type="text/javascript">
+        $(".buttons th").click(function () {
+            var reportType = $(this).attr("data-reportType");
+            var id = $(this).closest(".indicate-raw").attr("data-id");
+            $("")
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GetAssignedTaskDetails", "AssignedTask", new {area= "Administration" })",
+                data: { ReportType: reportType, LocalCareAuthorityID: id },
+                cache: false,
+                success: function (responce) {                   
+                    $("#reportTitle").text(responce.data.Name)
+                    if (responce != null && responce.data.StaffID > 0) {
+                        $("#ddlStaffList").val(responce.data.StaffID);
+                    }
+                    else {
+                        $("#ddlStaffList").val("");
+                    }
+                    $("#txtReportDueDate").val(responce.ReportDueDate);
+                    $("#hdnReportType").val(reportType);
+                    $("#hdnLocalAuthorityCareID").val(id);
+                    $("#myModal").modal("show");
+                }
+            });
+        });
+
+        function CloseDailog(responce) {
+            if (responce.status == true) {
+                $("#myModal").modal("hide");
+                showAlert("success", "Assigned task successfully");
+            }
+        }
+
+        $(document).ready(function () {
+            $("#txtReportDueDate").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+        });
+    </script>
+}

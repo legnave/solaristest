@@ -1,0 +1,566 @@
+﻿@model Solaris.DAL.RiskAssessmentGet_Result
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "ViewReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Risk assessment</h1>
+            <a href="@Url.Action("List", "RiskAssessment", new { @area = "TeamDashboard", LocalAuthorityCareID = Model.LocalCareAuthorityID})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to List</a>
+            @*<a href="#" class="btn-primary shadownone right"><i class="fa fa-floppy-o"></i> Save</a>*@
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                @if (Model == null)
+                {
+                    <label>No data found</label>
+                }
+                else
+                {
+                    <div class="right">
+                        <a href="#" class="btn-primary clear" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                        <a href="#" class="btn-primary " onclick="print();"><i class="fa fa-print"></i> Print</a>
+                    </div>
+                    <form class="float">
+                        <div class="profile-creator float risk-assessment risk-view">
+                            <div class="col-sm-12 col-xs-12 pull-left">
+                                <div class="form-group">
+                                    <label class="full-width">Client Name</label>
+                                    <p class="form-control">@localAuthority.Name</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="full-width">Date of creation:</label>
+                                    <p class="form-control" id="spnReportContent">@Model.CreatedDate.ToString("d")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="full-width">Created by:</label>
+                                    <p class="form-control">@Model.CreatedBy</p>
+                                </div>
+                                @*<div class="form-group">
+                                        <label class="full-width">Report Due Date</label>
+                                        <p class="form-control">@Html.Raw(Model.ReportDueDate.HasValue?Model.ReportDueDate.Value.ToString("d"):"-")</p>
+                                    </div>*@
+                                <h3>Harm to self</h3>
+                                <div class="form-group left">
+                                    <label class="full-width">Physical self injury</label>
+                                    <p class="form-control">@Model.PhysicalSelfInjury</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.PhysicalSelfInjuryRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.PhysicalSelfInjuryRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.PhysicalSelfInjuryRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="radio" id="radio1" checked="checked" />
+                                            <label for="radio1">@Model.PhysicalSelfInjuryRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Drug abuse</label>
+                                    <p class="form-control">@Model.DrugAbuse</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.DrugAbuseRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.DrugAbuseRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.DrugAbuseRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="DrugAbuseRiskLevel" id="radio3" checked="checked" />
+                                            <label for="radio3">@Model.DrugAbuseRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Alcohol abuse</label>
+                                    <p class="form-control">@Model.AlcoholAbuse</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.AlcoholAbuseRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.AlcoholAbuseRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.AlcoholAbuseRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="AlcoholAbuseRiskLevel" id="radio2a" checked="checked" />
+                                            <label for="radio2a">@Model.AlcoholAbuseRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Deliberate starvation</label>
+                                    <p class="form-control">@Model.DeliberateStarvation</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.DeliberateStarvationRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.DeliberateStarvationRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.DeliberateStarvationRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="DeliberateStarvationRiskLevel" id="radio2a" checked="checked" />
+                                            <label for="radio2a">@Model.DeliberateStarvationRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Deliberately missing</label>
+                                    <p class="form-control">@Model.DeliberatelyMissing</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.DeliberatelyMissingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.DeliberatelyMissingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.DeliberatelyMissingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="DeliberatelyMissingRiskLevel" id="radio4c" checked="checked" />
+                                            <label for="radio4c">@Model.DeliberatelyMissingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Self neglect</label>
+                                    <p class="form-control">@Model.SelfNeglect</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.SelfNeglectRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.SelfNeglectRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.SelfNeglectRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="SelfNeglectRiskLevel" id="radio2d" checked="checked" />
+                                            <label for="radio2d">@Model.SelfNeglectRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Suicidal ideation</label>
+                                    <p class="form-control"> @Model.SuicidalIdeation</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.SuicidalIdeationRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.SuicidalIdeationRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.SuicidalIdeationRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="SuicidalIdeationRiskLevel" id="radio4e" checked="checked" />
+                                            <label for="radio4e">@Model.SuicidalIdeationRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Suicidal behaviour</label>
+                                    <p class="form-control">@Model.SuicidalNBehaviour</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.SuicidalNBehaviourRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.SuicidalNBehaviourRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.SuicidalNBehaviourRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="SuicidalNBehaviourRiskLevel" id="radio2d" checked="checked" />
+                                            <label for="radio2d">@Model.SuicidalNBehaviourRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="full-width">Describe risk of harm to self</label>
+                                    <p class="form-control">@Model.DescribeRiskOfHarmToSelf</p>
+                                </div>
+                                <h3>Risk management - risks to self</h3>
+                                <div class="form-group left">
+                                    <label class="full-width">People resources to manage risk</label>
+                                    <p class="form-control">@Model.SelfPeopleResourcesToManageRisk</p>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Measures taken to manage risk</label>
+                                    <p class="form-control">@Model.SelfMeasuresTakenToManageRiskSelf</p>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Time frame to action risk measures</label>
+                                    <p class="form-control">@Model.SelfTimeFrameToActionRiskMeasures</p>
+                                </div>
+                                <h3>Risk of harm/exploitation from others</h3>
+                                <div class="form-group left">
+                                    <label class="full-width">Physical injury</label>
+                                    <p class="form-control">@Model.OthersPhysicalInjury</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersPhysicalInjuryRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersPhysicalInjuryRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersPhysicalInjuryRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersPhysicalInjuryRiskLevel" id="radio3g" checked="checked" />
+                                            <label for="radio3g">@Model.OthersPhysicalInjuryRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Drug abuse</label>
+                                    <p class="form-control">@Model.OthersDrugAbuseOther</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersDrugAbuseOtherRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersDrugAbuseOtherRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersDrugAbuseOtherRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersDrugAbuseOtherRiskLevel" id="radio4h" checked="checked" />
+                                            <label for="radio4h">@Model.OthersDrugAbuseOtherRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Alcohol abuse</label>
+                                    <p class="form-control">@Model.OthersAlcoholbuseOther</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersAlcoholbuseOtherRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersAlcoholbuseOtherRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersAlcoholbuseOtherRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersAlcoholbuseOtherRiskLevel" id="radio1i" checked="checked" />
+                                            <label for="radio1i">@Model.OthersAlcoholbuseOtherRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Sexual exploitation/assault</label>
+                                    <p class="form-control">@Model.OthersSexualExploitation</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersSexualExploitationRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersSexualExploitationRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersSexualExploitationRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersSexualExploitationRiskLevel" id="radio1j1" checked="checked" />
+                                            <label for="radio1j1">@Model.OthersSexualExploitationRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Criminalising</label>
+                                    <p class="form-control">@Model.OthersCriminalising</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersCriminalisingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersCriminalisingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersCriminalisingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersCriminalisingRiskLevel" id="radio4k" checked="checked" />
+                                            <label for="radio4k">@Model.OthersCriminalisingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Religious/political radicalisation</label>
+                                    <p class="form-control">@Model.OthersReligious</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersReligiousRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersReligiousRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersReligiousRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersReligiousRiskLevel" id="radio3l3" checked="checked" />
+                                            <label for="radio3l3">@Model.OthersReligiousRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Gang grooming/affiliation</label>
+                                    <p class="form-control">@Model.OthersGangGrooming</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersGangGroomingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersGangGroomingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersGangGroomingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersGangGroomingRiskLevel" id="radio4m" checked="checked" />
+                                            <label for="radio4m">@Model.OthersGangGroomingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Stalking (relationships)</label>
+                                    <p class="form-control">@Model.OthersStalking</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OthersStalkingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OthersStalkingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OthersStalkingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OthersStalkingRiskLevel" id="radio2n" checked="checked" />
+                                            <label for="radio2n">@Model.OthersStalkingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Cyber bullying/identity theft</label>
+                                    <p class="form-control">@Model.OtherCyberBullying</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OtherCyberBullyingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OtherCyberBullyingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OtherCyberBullyingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OtherCyberBullyingRiskLevel" id="radio2n" checked="checked" />
+                                            <label for="radio2n">@Model.OtherCyberBullyingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Financial abuse</label>
+                                    <p class="form-control">@Model.OtherFinancialAbuse</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OtherFinancialAbuseRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OtherFinancialAbuseRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OtherFinancialAbuseRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OtherFinancialAbuseRiskLevel" id="radio4k" checked="checked" />
+                                            <label for="radio4k">@Model.OtherFinancialAbuseRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Psychological/emotional abuse - bullying</label>
+                                    <p class="form-control">@Model.OtherPsychological</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.OtherPsychologicalRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.OtherPsychologicalRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.OtherPsychologicalRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="OtherPsychologicalRiskLevel" id="radio3l4" checked="checked" />
+                                            <label for="radio3l4">@Model.OtherPsychologicalRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Describe risks of harm /expoiltation by others</label>
+                                    <p class="form-control">@Model.DescribeRisksOfHarmYP</p>
+                                </div>
+                                <h3>Risk management - risks to young person by others</h3>
+                                <div class="form-group full-width">
+                                    <label class="full-width">People resources to manage risk</label>
+                                    <p class="form-control">@Model.YPPeopleResourcesToManageRisk</p>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="full-width">Measures taken to manage risk</label>
+                                    <p class="form-control">@Model.YPMeasuresTakenToManageRisk</p>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="full-width">Time frame to action risk measures</label>
+                                    <p class="form-control">@Model.YPTimeFrameToActionRisk</p>
+                                </div>
+                                <h3>Risk of harm/exploitation to others</h3>
+                                <div class="form-group left">
+                                    <label class="full-width">Physical injury</label>
+                                    <p class="form-control">@Model.RiskPhysicalHarm</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskPhysicalHarmRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskPhysicalHarmRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskPhysicalHarmRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskPhysicalHarmRiskLevel" id="radio4m" checked="checked" />
+                                            <label for="radio4m">@Model.RiskPhysicalHarmRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Drug abuse</label>
+                                    <p class="form-control">@Model.RiskGrugAbuse</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskGrugAbuseRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskGrugAbuseRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskGrugAbuseRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskGrugAbuseRiskLevel" id="radio4m" checked="checked" />
+                                            <label for="radio4m">@Model.RiskGrugAbuseRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Alcohol abuse</label>
+                                    <p class="form-control">@Model.RiskAlcoholAbuse</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskAlcoholAbuseRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskAlcoholAbuseRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskAlcoholAbuseRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskAlcoholAbuse" id="radio3l5" checked="checked" />
+                                            <label for="radio3l5">@Model.RiskAlcoholAbuseRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Cyber bullying/identity theft</label>
+                                    <p class="form-control">@Model.RiskCyberBullying</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskCyberBullyingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskCyberBullyingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskCyberBullyingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskCyberBullyingRiskLevel" id="radio3l6" checked="checked" />
+                                            <label for="radio3l6">@Model.RiskCyberBullyingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Criminalising</label>
+                                    <p class="form-control">@Model.RiskCriminalising</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskCriminalisingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskCriminalisingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskCriminalisingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskCriminalisingRiskLevel" id="radio1j2" checked="checked" />
+                                            <label for="radio1j2">@Model.RiskCriminalisingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Religious/political radicalisation</label>
+                                    <p class="form-control">@Model.RiskReligious</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskReligiousRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskReligiousRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskReligiousRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskReligiousRiskLevel" id="radio1j3" checked />
+                                            <label for="radio1j3">@Model.RiskReligiousRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Gang grooming/affiliation</label>
+                                    <p class="form-control">@Model.RiskGangGrooming</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskGangGroomingRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskGangGroomingRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskGangGroomingRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskGangGroomingRiskLevel" id="radio1j4" checked="checked" />
+                                            <label for="radio1j4">@Model.RiskGangGroomingRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Sexual exploitation/assault</label>
+                                    <p class="form-control">@Model.RiskSexualExploitation</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskSexualExploitationRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskSexualExploitationRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskSexualExploitationRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskSexualExploitationRiskLevel" id="radio3l7" checked="checked" />
+                                            <label for="radio3l7">@Model.RiskSexualExploitationRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Financial exploitation</label>
+                                    <p class="form-control">@Model.RiskFinancialExploitation</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskFinancialExploitationRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskFinancialExploitationRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskFinancialExploitationRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskFinancialExploitationRiskLevel" id="radio4k" checked="checked" />
+                                            <label for="radio4k">@Model.RiskFinancialExploitationRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Arson/property damage</label>
+                                    <p class="form-control">@Model.RiskPropertyDamage</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskPropertyDamageRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskPropertyDamageRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskPropertyDamageRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskPropertyDamageRiskLevel" id="radio4k" checked="checked" />
+                                            <label for="radio4k">@Model.RiskPropertyDamageRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Religious/political radicalisation</label>
+                                    <p class="form-control">@Model.RiskReligious</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskReligiousRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskReligiousRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskReligiousRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskReligiousRiskLevel" id="radio311" checked="checked" />
+                                            <label for="radio311">@Model.RiskReligiousRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Theft</label>
+                                    <p class="form-control">@Model.RiskTheft</p>
+                                    <div class="funkyradio radio-box lbl view">
+                                        <h6>Level of risk</h6>
+                                        <div class="@Html.Raw(Model.RiskTheftRiskLevel.ToLower() == "nil" ? "funkyradio-default" : Model.RiskTheftRiskLevel.ToLower() == "minimal" ? "funkyradio-primary" : Model.RiskTheftRiskLevel.ToLower() == "medium" ? "funkyradio-warning" : "funkyradio-danger")">
+                                            <input type="radio" name="RiskTheftRiskLevel" id="radio3l2" checked="checked" />
+                                            <label for="radio3l2">@Model.RiskTheftRiskLevel</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="full-width">Describe risks of harm /exploitation to others.</label>
+                                    <p class="form-control">-</p>
+                                </div>
+                                <h3>Risk management - risks to young person to others</h3>
+                                <div class="form-group full-width">
+                                    <label class="full-width">People resources to manage risk</label>
+                                    <p class="form-control">@Model.YOPeopleResourcesToManageRisk</p>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="full-width">Measures taken to manage risk</label>
+                                    <p class="form-control">>@Model.YOMeasuresTakenToRisk</p>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="full-width">Time frame to action risk measures</label>
+                                    <p class="form-control">@Model.YOTimeToAction</p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email Report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "RiskAssessment", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="NewID" type="hidden" value="@Model.LocalCareAuthorityID" />
+                <input name="ID" type="hidden" value="@Model.ID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                <input name="ToEmail" type="text" class="form-control required" />
+                                @Html.ValidationMessage("ToEmail")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<style type="text/css">
+    .funkyradio.radio-box.lbl {
+        margin: 0px;
+        height: 102px;
+    }
+
+        .funkyradio.radio-box.lbl.view {
+            height: auto;
+            margin-top: 10px;
+        }
+
+        .funkyradio.radio-box.lbl label {
+            padding: 0 12px 0 0px;
+            height: 36px;
+            width: auto;
+            font-size: 14px;
+            margin-top: 10px !important;
+        }
+
+        .funkyradio.radio-box.lbl h6 {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .funkyradio.radio-box.lbl.view h6 {
+            font-weight: 500;
+        }
+
+    .risk-assessment p.form-control {
+        min-height: 46px;
+    }
+
+    .funkyradio-primary input[type="radio"]:checked ~ label::before, .funkyradio-primary input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-primary label::before {
+        color: #fff;
+        background-color: #337ab7;
+    }
+
+    .funkyradio-warning input[type="radio"]:checked ~ label::before, .funkyradio-warning input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-warning label::before {
+        color: #fff;
+        background-color: #f0ad4e;
+    }
+
+    .funkyradio-danger input[type="radio"]:checked ~ label::before, .funkyradio-danger input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-danger label::before {
+        color: #fff;
+        background-color: #d9534f;
+    }
+
+    .form-control {
+        border-bottom: none;
+    }
+</style>
+
+
+@section Scripts{
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        var commentType = "RiskAssessment";
+        var reportLink = window.location.href;
+        var reportContent = $("#spnReportContent").text();
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "RiskAssessment", new {area= "TeamDashboard",ID=Model.ID, LocalAuthorityCareID = Model.LocalCareAuthorityID, viewType="print"}))', '_blank');
+            win.focus();
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+        }
+    </script>
+}

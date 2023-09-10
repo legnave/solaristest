@@ -1,0 +1,429 @@
+﻿@model Solaris.Modal.Models.WeeklyReportViewModel
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "TestReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string url = "";
+    if (Model.ViewType == "view")
+    {
+        url = Url.Action("ViewReport", "WeeklyReport", new { @area = "TeamDashboard" });
+    }
+    else
+    { url = Url.Action("Edit", "WeeklyReport", new { @area = "TeamDashboard" }); }
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Weekly Report List</h1>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+
+                @{
+                    foreach (var year in Model.lstYears)
+                    {
+                        <div class="col-sm-4 col-xs-12">
+                            <label class="control-label text-center col-sm-12 dz-size"><h2>@year.Value</h2></label>
+                            <div class="table-responsive" style="overflow-x:initial;margin-top:50px;">
+                                <div id="@year">
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<link href="~/Content/Plugins/treeview/bootstrap-treeview.css" rel="stylesheet" />
+<style type="text/css">
+    td, th {
+        /*height: 50px;*/
+        padding: 10px;
+    }
+
+    td {
+        border-top: 1px solid rgba(48, 117, 88, 1) !important;
+    }
+
+    table {
+        border: 1px solid rgba(48, 117, 88, 1);
+        border-radius: 5px;
+        width: 100%;
+        padding: 10px;
+    }
+
+    /*td {
+        border: 1px solid #ddd;
+    }*/
+    .margin-5x {
+        margin-top: 5px;
+    }
+
+        .margin-5x a {
+            text-decoration: underline;
+            padding-right: 15px;
+        }
+</style>
+@section scripts
+{
+    <script src="~/Scripts/Plugins/treeview/bootstrap-treeview.js"></script>
+    <script type="text/javascript">
+    @{
+        foreach (var year in Model.lstYears)
+        {
+            <text>
+        var abc_@year= [
+            {
+                text: "January",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 1).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 1))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "February",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 2).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 2))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "March",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 3).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month ==3))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "April",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 4).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 4))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "May",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 5).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 5))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "June",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 6).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 6))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "July",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 7).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 7))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "August",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 8).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 8))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "September",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 9).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 9))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "October",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 10).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 10))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+            {
+                text: "November",
+                //icon: "glyphicon glyphicon-stop",
+                //selectedIcon: "glyphicon glyphicon-stop",
+                color: "#000000",
+                backColor: "#FFFFFF",
+                href: "#node-1",
+                selectable: false,
+                tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 10).Count()'],
+                state: {
+                    checked: false,
+                    disabled: false,
+                    expanded: false,
+                    selected: false,
+                    showTags: true
+                },
+                nodes: [
+                    @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 11))
+        {
+            <text>
+            {
+                text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+            },
+            </text>
+        }
+                ]
+            },
+        {
+            text: "December",
+            //icon: "glyphicon glyphicon-stop",
+            //selectedIcon: "glyphicon glyphicon-stop",
+            color: "#000000",
+            backColor: "#FFFFFF",
+            href: "#node-1",
+            selectable: false,
+            tags: ['@Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 12).Count()'],
+            state: {
+                checked: false,
+                disabled: false,
+                expanded: false,
+                selected: false,
+                showTags: true
+            },
+            nodes: [
+                @foreach (var data in Model.lstWeeklyReport.Where(c => c.FromDate.Value.Year == year.Value && c.FromDate.Value.Month == 12))
+        {
+                <text>
+                    {
+                        text: "@Html.Raw(data.FromDate.Value.Day + common.GetDaySuffix(data.FromDate.Value.Day) + " to " + data.ToDate.Value.Day + common.GetDaySuffix(data.ToDate.Value.Day) + ",")",
+                        href: $("<textarea/>").html("@System.Net.WebUtility.HtmlDecode(Url.Content(url + "?ID=" + data.ID + "&LocalAuthorityCareID=" + data.LocalAuthorityCareID))").text()
+                    },
+                    </text>
+        }
+            ]
+        }
+        ];
+
+        $('#' + @year).treeview({ data:abc_@year , showTags: true, enableLinks: true });
+        </text>
+        }
+    }
+
+        
+        //$('#tree').treeview({ data: tree, showTags: true, enableLinks: true });
+    </script>
+
+}

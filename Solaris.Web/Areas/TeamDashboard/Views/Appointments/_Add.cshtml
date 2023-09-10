@@ -1,0 +1,115 @@
+﻿@model Solaris.Modal.Models.AppointmentAddModel
+@using Solaris.Web.Helpers;
+
+@using (Ajax.BeginForm("Add", "Appointments", new AjaxOptions
+{
+    InsertionMode = InsertionMode.ReplaceWith,
+    OnSuccess = "onSuccessCallBack(data);"
+}, new { @id = "frmAppointment" }))
+{
+    <input type="hidden" name="IsManager" value="false" id="hdnIsManager" />
+    @Html.HiddenFor(c => c.AppointmentDetails.ID, new { @id = "hdnId" })
+    @Html.HiddenFor(c => c.AppointmentDetails.LocalAuthorityCareID)
+    @*@Html.HiddenFor(c => c.AppointmentDetails.Type)*@
+
+    <div class="col-sm-12 col-xs-12" style="padding:0px;">
+        <div class="col-sm-6 col-xs-6">
+            <div class="form-group">
+                <label>Created by</label>
+                @Html.TextBoxFor(c => c.AppointmentDetails.FullName, new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(c => c.AppointmentDetails.FullName)
+            </div>
+        </div>
+        <div class="col-sm-6 col-xs-6">
+            <div class="form-group">
+                <label>Creation date</label>
+                @Html.TextBoxFor(c => c.AppointmentDetails.CreatedDate, "{0:d}", new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(c => c.AppointmentDetails.CreatedDate)
+            </div>
+        </div>
+        <div class="col-sm-6 col-xs-6">
+            <div class="form-group">
+                <label>Appointment date</label>
+                @Html.TextBoxFor(c => c.AppointmentDetails.Date, "{0:d}", new { @class = "form-control required", @id = "txtDate" })
+                @Html.ValidationMessageFor(c => c.AppointmentDetails.Date)
+            </div>
+        </div>
+        <div class="col-sm-2 col-xs-2">
+            <div class="form-group">
+                <label>Hour</label>
+                @Html.DropDownListFor(x => x.Hour, new SelectList(Model.HoursList), "Select Hour", new { @class = "form-control required" })
+                @Html.ValidationMessageFor(x => x.Hour)
+            </div>
+        </div>
+        <div class="col-sm-2 col-xs-2">
+            <div class="form-group">
+                <label>Minute</label>
+                @Html.DropDownListFor(x => x.Minute, new SelectList(Model.MinuteList), "Select Hour", new { @class = "form-control required" })
+                @Html.ValidationMessageFor(x => x.Minute)
+            </div>
+        </div>
+        <div class="col-sm-2 col-xs-2">
+            <div class="form-group">
+                <label>AM/PM</label>
+                @Html.DropDownListFor(x => x.HoursType, new SelectList(Model.HoursTypeList), "Select Hour", new { @class = "form-control required" })
+                @Html.ValidationMessageFor(x => x.HoursType)
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 col-xs-12" style="padding:0px;">
+        <div class="col-sm-6 col-xs-6">
+            <div class="form-group">
+                <label>Title</label>
+                @Html.TextBoxFor(c => c.AppointmentDetails.Title, new { @class = "form-control required" })
+                @Html.ValidationMessageFor(c => c.AppointmentDetails.Title)
+            </div>
+        </div>
+        <div class="col-sm-6 col-xs-6">
+            <div class="form-group">
+                <label>Appointment status</label>
+                <select id="ddlAppointments" class="form-control required" name="AppointmentDetails.Type">
+                    <option value="">Select</option>
+                    <option value="1">Booked</option>
+                    <option value="2">Attended</option>
+                    <option value="3">Missed</option>
+                    <option value="4">Deliberately missed</option>
+                    <option value="5">Cancelled appointments</option>
+                </select>
+                @Html.ValidationMessageFor(c => c.AppointmentDetails.Type)
+            </div>
+        </div>
+
+    </div>
+    <div class="col-sm-12 col-xs-12">
+        <div class="form-group">
+            <label>Name of staff making entry</label>
+            @Html.TextBoxFor(c => c.AppointmentDetails.StaffName, new { @class = "form-control required" })
+            @Html.ValidationMessageFor(c => c.AppointmentDetails.StaffName)
+        </div>
+    </div>
+    <div class="col-sm-12 col-xs-12">
+        <div class="form-group">
+            <label>Appointment with who?</label>
+            @Html.TextBoxFor(c => c.AppointmentDetails.AppointmentWithWho, new { @class = "form-control required" })
+            @Html.ValidationMessageFor(c => c.AppointmentDetails.AppointmentWithWho)
+        </div>
+    </div>
+    <div class="col-sm-12 col-xs-12">
+        <div class="form-group">
+            <label>Appointment address</label>
+            @Html.TextAreaFor(c => c.AppointmentDetails.Address, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="col-sm-12 col-xs-12">
+        <div class="form-group">
+            <label>Accompanied by who?</label>
+            @Html.TextBoxFor(c => c.AppointmentDetails.AccompaniedByWho, new { @class = "form-control" })
+        </div>
+    </div>
+        <div class="col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label>Additional appointment notes</label>
+                @Html.TextAreaFor(c => c.AppointmentDetails.Notes, new { @class = "form-control" })
+            </div>
+        </div>
+}

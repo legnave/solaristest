@@ -1,0 +1,306 @@
+﻿@model Solaris.Modal.Models.CareSupportPlanAddModel
+@using Solaris.Web.Helpers;
+<div class="inner-forms clear float" style="margin-top:10px;">
+    <form id="frmSupportPlan">
+        <div class="row" style="margin:0px;">
+            <div class="border-box" style="padding: 18px 10px 18px 0px;">
+                <div class="col-lg-6">
+                    <a id="btnCPSCScore" href="@Url.Action("CombinedSkillScore","UpdatedSupportPlan",new { area="TeamDashboard",LocalAuthorityCareID=Model.LocalAthorityCareID})" class="btn btngreen" style="margin: 0px; display: inline-block;"
+                       title="">
+                        View latest combined skill progression score <br />
+                        @if (Model.CSPSDetails.weeklyReports.FromDate.HasValue && Model.CSPSDetails.weeklyReports.ToDate.HasValue)
+                        {
+                            @Html.Raw((Model.CSPSDetails.weeklyReports.FromDate.HasValue ? Model.CSPSDetails.weeklyReports.FromDate.Value.ToString("d") : "") + " to " + (Model.CSPSDetails.weeklyReports.ToDate.HasValue ? Model.CSPSDetails.weeklyReports.ToDate.Value.ToString("d") : ""))
+                        }
+                    </a>
+                    @{
+                        Html.RenderPartial("~/Views/Home/_CSPS.cshtml", Model.CSPSDetails);
+                    }
+                </div>
+                <div class="col-lg-6">
+                    <label style="font-size:13px;">
+                        <b style="color:red">Staff guide:</b> This CPSC represents a snapshot of  the combined scoring of all development targets achieved as recorded from the latest weekly report. <br />
+                        <b style="color:red">Default priority value</b> is the  value point attributed to a personal skill based on the level of importance it represents in the life of a young person and their future as a young adult. Some personal skills are deemed more important than others and therefore require a high value added to the weekly score.
+                    </label>
+                    @*<table class="table table-bordered table-striped" style="border:solid">
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="4" style="text-align:center;border:solid black 1px;" title="<span class='note-red' style='width:200px;'>
+                                        <b>Staff guide:</b> This CPS represents a snapshot of  the combined scoring of all development targets achieved as recorded from the latest weekly report. <br />
+                                        <b>Default priority value</b> is the  value point attributed to a personal skill based on the level of importance it represents in the life of a young person and their future as a young adult. Some personal skills are deemed more important than others and therefore require a high value added to the weekly score.
+                                    </span>">
+                    See staff guide
+                </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>*@
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-xs-12" style="padding-top:15px;">
+                <div class="border-box">
+                    <div class="col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>Name of child</label>
+                            <label class="lable-inline">@Model.CareSupportPlanDetails.NameOfChild</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>Created by</label>
+                            <label class="lable-inline">@Model.CareSupportPlanDetails.FullName</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>Creation date</label>
+                            <label class="lable-inline">@Html.Raw(Model.CareSupportPlanDetails.CreatedDate.HasValue ? Model.CareSupportPlanDetails.CreatedDate.Value.ToString("d") : "")</label>
+
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>Placement date</label>
+                            <label class="lable-inline">@Model.CareSupportPlanDetails.PlacementDate.ToString("d")</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <label>Allocated keyworker</label>
+                            <label class="lable-inline">@Model.CareSupportPlanDetails.AllocatedKeyWorker</label>
+
+                        </div>
+                        <div class="form-group" style="line-height:50px;">
+                            <div class="col-sm-12">
+                                <label>What care/support plan in this?</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-3">
+                                @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsInitital1, new { @class = "i-checks" })
+                                <label>Initial</label>
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsUpdated1, new { @class = "i-checks" })
+                                <label>Updated</label>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <label>Date of next care/support plan review.</label>
+                            <label class="lable-inline">@Html.Raw(Model.CareSupportPlanDetails.NextDateOfReview.HasValue ? Model.CareSupportPlanDetails.NextDateOfReview.Value.ToString("d") : "")</label>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!--<div class="border-box margin-top">
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Allocated Keyworker</label>
+                    <label class="lable-inline">@Model.CareSupportPlanDetails.AllocatedKeyWorker</label>
+
+                </div>
+                <div class="form-group" style="line-height:20px;">
+                    <div class="col-sm-12">
+                        <label>&nbsp;</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xs-12">
+               
+                <div class="form-group">
+                    <label>Date of next care/support plan review.</label>
+                    <label class="lable-inline">@Html.Raw(Model.CareSupportPlanDetails.NextDateOfReview.HasValue ? Model.CareSupportPlanDetails.NextDateOfReview.Value.ToString("d") : "")</label>
+                </div>
+                <div class="form-group" style="line-height:50px;">
+                    <div class="col-sm-12">
+                        <label>What care/support plan in this?</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-3">
+                        @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsInitital1, new { @class = "i-checks" })
+                        <label>Initial</label>
+                    </div>
+                    <div class="col-sm-3">
+                        @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsUpdated1, new { @class = "i-checks" })
+                        <label>Updated</label>
+                    </div>
+                </div>-->
+                @*<div class="form-group" style="height:25px;">
+                        <div class="col-sm-6">
+                            <label>planned? </label>
+                        </div>
+                        <div class="col-sm-3" style="padding-left:0px;">
+                            @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsInitital3, new { @class = "i-checks" })
+                            <label>Initial</label>
+                        </div>
+                        <div class="col-sm-3">
+                            @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsUpdated3, new { @class = "i-checks" })
+                            <label>Updated</label>
+                        </div>
+                    </div>*@
+            <!--</div>
+        </div>-->
+        <h3>Placement Overview</h3>
+        <div class="border-box">
+            <div class="col-sm-12 col-xs-12 left">
+                <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                    <strong>Staff guide:</strong>
+                    Please describe the current needs and plans to improve better outcomes in this area of development.
+                </div>
+                <div class="form-group">
+                    <label class="lable-inline" style="word-break:break-all;"> @Model.CareSupportPlanDetails.PlacementOverview</label>
+                    <div class="note-error float" style="margin-top:0px;border-top:none">
+                        <h6>Maximum 600 words</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @{
+            for (int i = 0; i < Model.lstTargetDetails.Count; i++)
+            {
+                @*<div @Html.Raw(Model.lstTargetDetails[i].ProgressionTargetsTypeID == 9 || Model.lstTargetDetails[i].ProgressionTargetsTypeID == 10 ? "style='display:none'" : "")>*@
+                <div>
+                    <h3>@Model.lstTargetDetails[i].Name</h3>
+                    <div class="border-box">
+                        <div class="col-sm-12 col-xs-12 left">
+                            <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                <strong>Staff guide:</strong>
+                                @*Please describe the current needs and plans to improve better outcomes in this area of development.*@
+                                Please list barriers that  may prevent the client from achieving the self -  development targets and what measures of support to be taken to achieve them.
+                            </div>
+                            <div class="form-group">
+                                <label class="lable-inline">@Model.lstTargetDetails[i].Description</label>
+                                <div class="note-error float" style="margin-top:0px;border-top:none">
+                                    <h6>Maximum 600 words</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12 left" style="margin-top:20px">
+                            <div class="form-group">
+                                <label>Score out of 10 at start of placement</label>
+                                <label class="lable-inline">@Model.lstTargetDetails[i].ScoreAtPlacement</label>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12 left" style="margin-top:20px">
+                            <div class="form-group">
+                                <label>Target score for next 3 months</label>
+                                <label class="lable-inline">@Model.lstTargetDetails[i].ThreeMonthTarget</label>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        <h3>Health registration / examination</h3>
+        <div class="border-box">
+            <table class="table" id="Health_Examination">
+                <tr>
+                    <th class="col-lg-4">Appointment date</th>
+                    <th class="col-lg-4">Appointment type</th>
+                    <th class="col-lg-4">
+                        Status
+                        <div style="float:right"><span class="fa fa-plus-square-o" onclick="AddRow('1')" style="cursor:pointer;font-size:30px;" title="Add More"></span></div>
+                    </th>
+                </tr>
+                @{
+                    for (int i = 0; i < Model.lstHealthRegistration.Count(); i++)
+                    {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(c => c.lstHealthRegistration[i].ID)
+                                @Html.TextBoxFor(c => c.lstHealthRegistration[i].AppointmentDate, "{0:d}", new { @class = "form-control datepickers", autocomplete = "off" })
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(c => c.lstHealthRegistration[i].AppointmentType, new SelectList(Model.lstAppointmentType, "Value", "Name", Model.lstHealthRegistration[i].AppointmentType), new { @class = "form-control" })
+
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(c => c.lstHealthRegistration[i].Status, new SelectList(Model.lstAppintmentStatus, "Value", "Name", Model.lstHealthRegistration[i].Status), new { @class = "form-control" })
+
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+        <h3>Education/training enrolment</h3>
+        <div class="border-box" style="margin-bottom:10px;">
+            <table class="table" id="Education_Enrollment">
+                <tr>
+                    <th class="col-lg-4">Appointment date</th>
+                    <th class="col-lg-4">Course for enrolment & name of college/school</th>
+                    <th class="col-lg-4">
+                        Status
+                        <div style="float:right"><span class="fa fa-plus-square-o" onclick="AddRow('2')" style="cursor:pointer;font-size:30px;" title="Add More"></span></div>
+                    </th>
+                </tr>
+                @{
+                    for (int i = 0; i < Model.lstEducationEntrollment.Count(); i++)
+                    {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(c => c.lstEducationEntrollment[i].ID)
+                                @Html.TextBoxFor(c => c.lstEducationEntrollment[i].AppointmentDate, "{0:d}", new { @class = "form-control datepickers", autocomplete = "off" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(c => c.lstEducationEntrollment[i].CourseForEntrollment, new { @class = "form-control" })
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(c => c.lstEducationEntrollment[i].Status, new SelectList(Model.lstAppintmentStatus, "Value", "Name", Model.lstEducationEntrollment[i].Status), new { @class = "form-control" })
+                                @*<select class="form-control" name="@Html.NameFor(c=>c.lstEducationEntrollment[i].Status)">
+                                        <option value="Completed">Completed</option>
+                                        <option value="Scheduled">Scheduled</option>
+                                        <option value="Rescheduled">Rescheduled</option>
+                                    </select>*@
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+        @*<h3>What are the identified barriers to the child/YP's self-care and personal development?</h3>
+            <div class="border-box">
+                <div class="col-sm-12 col-xs-12 left">
+                    <div class="form-group">
+                        <label class="lable-inline" style="word-break:break-all;"> @Model.CareSupportPlanDetails.IndentifiedBarriers</label>
+                    </div>
+                </div>
+                <div class="note-error float">
+                    <h6>Maximum 250 words</h6>
+                </div>
+
+            </div>
+            <h3>What measures are planned to mitigate or overcome these barriers?</h3>
+            <div class="border-box">
+                <div class="col-sm-12 col-xs-12 left">
+                    <div class="form-group">
+                        <label class="lable-inline" style="word-break:break-all;"> @Model.CareSupportPlanDetails.OvercomeBarriers</label>
+
+                    </div>
+                </div>
+                <div class="note-error float">
+                    <h6>Maximum 250 words</h6>
+                </div>
+
+            </div>*@
+
+
+
+    </form>
+    @if (Model.type == "view")
+    {
+        @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+    }
+</div>

@@ -1,0 +1,225 @@
+﻿@model Solaris.Modal.Models.ProgressionTargetAddModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Set target progression</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.localAuthorityCareID })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content" style="padding-top:10px;">
+        <div class="container">
+            <div class="right">                
+                @if (Model.AllowDelete)
+                {
+                    <button type="button" class="btn-primary" onclick="Delete();">Delete</button>
+                }
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-xs-12 left">
+                    <form>
+                        <div class="form-group full-width">
+                            <label>Client Name :</label>
+                            <label>@UserSession.Current.Name</label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            @using (Html.BeginForm("Add", "ProgressionTargets", FormMethod.Post))
+            {
+                @Html.HiddenFor(c => c.localAuthorityCareID)
+                {
+                    for (int i = 0; i < Model.lstProgressionTypes.Count(); i++)
+                    {
+                        @Html.HiddenFor(c => c.lstProgressionTargets[i].ID)
+                        @Html.HiddenFor(c => c.lstProgressionTargets[i].TypeID)
+                        <div class="inner-forms float profile-summary">
+                            <h2>@Model.lstProgressionTypes[i].Name <a href="javascript:void(0);" class="btn-link"><i class="fa fa-pencil-square"></i>  Edit Scores / Targets</a> <a href="javascript:void(0);" class="btn-link"><i class="fa fa-floppy-o"></i>  Save</a></h2>
+                            <div class="scale-raw float">
+                                <div class="col-sm-12 col-xs-12">
+                                    <div class="row">
+                                        <div class="col-sm-6 col-xs-6e">
+                                            <label class="col-sm-4">Score at start of placement</label>
+                                            <div class="col-sm-8">
+                                                @Html.TextBoxFor(c => c.lstProgressionTargets[i].ScoreAtPlacement, new { @class = "form-control required" })
+                                                @Html.ValidationMessageFor(c => c.lstProgressionTargets[i].ScoreAtPlacement)
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-xs-12">
+                                            <label class="col-sm-4">Set 3 month target</label>
+                                            <div class="col-sm-8">
+                                                @Html.TextBoxFor(c => c.lstProgressionTargets[i].ThreeMonthTarget, new { @class = "form-control required" })
+                                                @Html.ValidationMessageFor(c => c.lstProgressionTargets[i].ScoreAtPlacement)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6 col-xs-6 progression-scale">
+                                            <label class="col-sm-4">Set 6 month target</label>
+                                            <div class="col-sm-8">
+                                                @Html.TextBoxFor(c => c.lstProgressionTargets[i].SixMonthTarget, new { @class = "form-control required" })
+                                                @Html.ValidationMessageFor(c => c.lstProgressionTargets[i].ScoreAtPlacement)
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-xs-6 progression-scale">
+                                            <label class="col-sm-4">Set 12 month target</label>
+                                            <div class="col-sm-8">
+                                                @Html.TextBoxFor(c => c.lstProgressionTargets[i].TwelveMonthTarget, new { @class = "form-control required" })
+                                                @Html.ValidationMessageFor(c => c.lstProgressionTargets[i].ScoreAtPlacement)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="javascript:void(0);" class="btn-primary shadownone" onclick="OpenScoreGuide(@i)"><i class="fa fa-line-chart"></i> see score guide</a>
+
+                            </div>
+                        </div>
+                    }
+                }
+
+                <button type="submit" class="btn-primary">Save Target</button>
+                <button type="button" class="btn-primary" onclick="window.location.href='@Url.Content("~/Home/TeamDashboard?localAuthorityCareID=" + @Model.localAuthorityCareID)'">Cancel</button>
+            }
+            @*@Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")*@
+
+
+        </div>
+    </div>
+</section>
+
+
+
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_AppointmentAttendanceScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_CooerationScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_CookingScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_EducationAttendanceScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_EductionScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_EmotionalWellBeingScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_KnowledgeOfLocalResourcesScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_ScocialInterectionScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_SelfCareScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_PhysicalHealthScoreGuide.cshtml")
+@Html.Partial("~/Areas/TeamDashboard/Views/WeeklyReport/_EmploymentScoreGuide.cshtml")
+@section Styles{
+    <style type="text/css">
+        .btn-primary.shadownone {
+            box-shadow: none;
+            -moz-box-shadow: none;
+            -webkit-box-shadow: none;
+            float: left;
+        }
+
+        .progression-scale {
+            margin-top: 10px;
+        }
+
+        .inner-forms.profile-summary {
+            margin-top: 20px;
+            border: 1px solid #327e83;
+            border-radius: 4px;
+            -moz-border-radius: 4px;
+            -webkit-border-radius: 4px;
+        }
+
+            .inner-forms.profile-summary .btn-link {
+                float: right;
+                margin: 0 0 0 10px;
+            }
+
+        .monthly-progression-raw .img-chart {
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .scale-raw {
+            margin-top: 10px;
+        }
+    </style>
+    <style type="text/css">
+        .modal-body ul {
+            list-style: none !important;
+            margin-left: 10px;
+            font-size: 15px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+            .modal-body ul li {
+                padding: 5px;
+            }
+
+        .modal-body h3 {
+            border-bottom: dashed black 1px;
+        }
+
+        .modal-body i {
+            font-size: 20px;
+        }
+
+        .modal-body {
+            max-height: 500px;
+            overflow: auto;
+        }
+    </style>
+}
+
+@section scripts
+{
+    <script type="text/javascript">
+        var commentType = "ProgressionTargets";
+        function OpenScoreGuide(type) {
+            if (type == 0) {
+                $("#selfCareModal").modal("show");
+            }
+            if (type == 1) {
+                $("#cookingModal").modal("show");
+            }
+            else if (type == 2) {
+                $("#emotionalWellBeingModal").modal("show");
+            }
+            else if (type == 3) {
+                $("#socialInteractionModal").modal("show");
+            }
+            else if (type == 4) {
+                $("#physicalHealthModal").modal("show");
+            }
+            else if (type == 5) {
+                $("#employmentModal").modal("show");
+            }
+            else if (type == 6) {
+                $("#knowledgeOfLocalResourcesModal").modal("show");
+            }
+            else if (type == 7) {
+                $("#educationModal").modal("show");
+            }
+            else if (type == 8) {
+                $("#educationAttendanceModal").modal("show");
+            }
+            else if (type == 9) {
+                $("#appintmentAttendanceModal").modal("show");
+            }
+            else if (type == 10) {
+                $("#cooperationModal").modal("show");
+            }
+        }
+
+        function Delete() {
+            if (confirm("Are you sure you want to delete this report?")) {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Delete", "ProgressionTargets", new {area= "TeamDashboard" })",
+                    data: { ID: 0 },
+                    cache: false,
+                    success: function (responce) {
+                        if (responce > 0)
+                            window.location.reload();
+                    }
+                });
+            }
+        }
+    </script>
+}

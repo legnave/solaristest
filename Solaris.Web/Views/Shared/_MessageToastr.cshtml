@@ -1,0 +1,49 @@
+﻿@if (TempData["SuccessMsg"] != null)
+{
+    <script type="text/javascript">
+        toastr.clear();
+        toastr.success('@TempData["SuccessMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}
+else if (TempData["WarningMsg"] != null)
+{
+    <script type="text/javascript">
+        toastr.clear();
+        toastr.warning('@TempData["WarningMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}
+else if (TempData["ErrorMsg"] != null)
+{
+    <script type="text/javascript">
+            toastr.clear();
+            toastr.error('@TempData["ErrorMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}
+else if (TempData["SuccessMsg"] != null)
+{
+    <script type="text/javascript">
+        toastr.clear();
+        toastr.success('@ViewData["SuccessMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}
+else if (ViewData["SuccessMsg"] != null)
+{
+    <script type="text/javascript">
+        toastr.clear();
+        toastr.success('@ViewData["SuccessMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}
+else if (ViewData["WarningMsg"] != null)
+{
+    <script type="text/javascript">
+        toastr.clear();
+        toastr.warning('@ViewData["WarningMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}
+else if (ViewData["ErrorMsg"] != null)
+{
+    <script type="text/javascript">
+            toastr.clear();
+            toastr.error('@ViewData["ErrorMsg"]', null, { "positionClass": "toast-top-center", "progressBar": true, });
+    </script>
+}

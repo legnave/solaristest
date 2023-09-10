@@ -1,0 +1,179 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.AccidentReportViewModels
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="4"><h1>Incident Report</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Name of young person:</b> </td>
+                <td colspan="3">@Model.accidentReportDetails.NameOfYoungPerson</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Staff on duty</b></td>
+                <td colspan="3">@Html.Raw(@Model.accidentReportDetails.StaffOnDuty)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Date/Time of incident</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.DateOfIncident.ToString("d"))</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Names of others involved</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.NameOfOtherInvolved)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Unit address</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.UnitAddress)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>What led up to the incident</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.LedUpToTheIncident)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="padding:10px;border-bottom:solid black 1px;" colspan="2"><b>Narrate incident</b></td>
+
+            </tr>
+            <tr style="padding:10px;">
+                <td colspan="2" style="padding:10px;line-height:30px;">@Html.Raw(Html.Encode(Model.accidentReportDetails.NarrateIncident).Replace("\n", "<br />"))</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th colspan="4"><h1>Incident reported to</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Unit manager - include name:</b> </td>
+                <td colspan="3">@Model.accidentReportDetails.UnitManager</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Police</b></td>
+                <td colspan="3">@Html.Raw(@Model.accidentReportDetails.Police)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Social worker</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.SocialWorker)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Young person's family - Name & relationship</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.FamilyYoungPerson)</td>
+            </tr>
+
+            <tr style="padding:10px;">
+                <td style="padding:10px;border-bottom:solid black 1px;" colspan="2"><b>Witness Names</b></td>
+            </tr>
+            <tr style="padding:10px;">
+                <td colspan="2" style="padding:10px;line-height:30px;">@Html.Raw(Html.Encode(Model.accidentReportDetails.WitnessName).Replace("\n", "<br />"))</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th colspan="4"><h1>Manager's comments</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Name</b> </td>
+                <td colspan="3">@Model.accidentReportDetails.ManagerName</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Job Title</b></td>
+                <td colspan="3">@Html.Raw(@Model.accidentReportDetails.JobTitle)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Comment</b></td>
+                <td colspan="3">@Html.Raw(Model.accidentReportDetails.ManagerComment)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Managers Name/Signature</b></td>
+                <td style="width:300px">@Html.Raw(Model.accidentReportDetails.ManagerName1)</td>
+                <td style="padding:10px;width:150px;"><b>Date</b></td>
+                <td>@Html.Raw(Model.accidentReportDetails.ManagerDate1.HasValue ? Model.accidentReportDetails.ManagerDate1.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Managers Name/Signature</b></td>
+                <td style="width:300px">@Html.Raw(Model.accidentReportDetails.ManagerName2)</td>
+                <td style="padding:10px;width:150px;"><b>Date</b></td>
+                <td>@Html.Raw(Model.accidentReportDetails.ManagerDate2.HasValue ? Model.accidentReportDetails.ManagerDate2.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Witness Signature</b></td>
+                <td style="width:300px">@Html.Raw(Model.accidentReportDetails.WitnessSignature1)</td>
+                <td style="padding:10px;width:150px;"><b>Date</b></td>
+                <td>@Html.Raw(Model.accidentReportDetails.WitnessSignatureDate1.HasValue ? Model.accidentReportDetails.WitnessSignatureDate1.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Witness Signature</b></td>
+                <td style="width:300px">@Html.Raw(Model.accidentReportDetails.WitnessSignature2)</td>
+                <td style="padding:10px;width:150px;"><b>Date</b></td>
+                <td>@Html.Raw(Model.accidentReportDetails.WitnessSignatureDate2.HasValue ? Model.accidentReportDetails.WitnessSignatureDate2.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Witness Signature</b></td>
+                <td style="width:300px">@Html.Raw(Model.accidentReportDetails.WitnessSignature3)</td>
+                <td style="padding:10px;width:150px;"><b>Date</b></td>
+                <td>@Html.Raw(Model.accidentReportDetails.WitnessSignatureDate3.HasValue ? Model.accidentReportDetails.WitnessSignatureDate3.Value.ToString("d") : "")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;font-size:25px;">
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;" colspan="4">
+                <b>Full Size Photos</b>
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName1) ? "~/content/images/defaultimg.png" : "~/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName1))" alt="Forest" width="300" height="300">
+            </td>
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName2) ? "~/content/images/defaultimg.png" : "~/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName2))" alt="Forest" width="300" height="300">
+            </td>
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName3) ? "~/content/images/defaultimg.png" : "~/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName3))" alt="Forest" width="300" height="300">
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle1) ? "Title of the image 1" : Model.accidentReportDetails.FilleTitle1)
+            </td>
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle2) ? "Title of the image 2" : Model.accidentReportDetails.FilleTitle2)
+            </td>
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle3) ? "Title of the image 3" : Model.accidentReportDetails.FilleTitle3)
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.accidentReportDetails.FileName4) ?  "~/content/images/defaultimg.png" : "~/Content/Images/AccidentReport/" + Model.accidentReportDetails.FileName4))" alt="Forest" width="300" height="300">
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.accidentReportDetails.FilleTitle4) ? "Title of the image 4" : Model.accidentReportDetails.FilleTitle4)
+            </td>
+        </tr>
+    </table>
+</div>

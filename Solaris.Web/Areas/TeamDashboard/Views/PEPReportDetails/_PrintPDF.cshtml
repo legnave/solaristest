@@ -1,0 +1,59 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.PEPReportAddModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>PEP Reports</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;"><b>Child Name </b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Name of Document</b></td>
+                <td>@Html.Raw(Model.pepReportDetails.NameOfDocument)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Date Of Plan</b></td>
+                <td>@Html.Raw(Model.pepReportDetails.DateOfPlan.HasValue ? Model.pepReportDetails.DateOfPlan.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Date Of Creation</b></td>
+                <td>@Html.Raw(Model.pepReportDetails.DateOfCreation.HasValue ? Model.pepReportDetails.DateOfCreation.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b>Created By</b></td>
+                <td>@Html.Raw(Model.pepReportDetails.CreatedBy)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="padding:10px;"><b>Report Details</b></td>
+                <td>@Html.Raw(Model.pepReportDetails.OtherDetails)</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+@if (!string.IsNullOrEmpty(Model.pepReportDetails.FileName))
+{
+    <div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+        <table style="width:100%;font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;">
+                <td style="padding:10px;font-size:30px;" colspan="4">
+                    <b>Images</b>
+                </td>
+            </tr>
+            <tr style="text-align:center;">
+                <td>
+                    <img src="@Url.Content(System.Configuration.ConfigurationManager.AppSettings["url"] +   "/Content/Images/PEPReports/" + Model.pepReportDetails.FileName)" />
+                </td>
+            </tr>
+        </table>
+    </div>
+}

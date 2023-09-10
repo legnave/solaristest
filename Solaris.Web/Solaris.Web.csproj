@@ -1,0 +1,793 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.props" Condition="Exists('..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9E211360-DEEA-48E8-AE09-B24DB399E5F0}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Solaris.Web</RootNamespace>
+    <AssemblyName>Solaris.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44300</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=7.1.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.7.1.0\lib\netstandard2.0\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Extensions.DependencyInjection, Version=8.0.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.Extensions.DependencyInjection.8.0.0\lib\netstandard2.0\Autofac.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="HiQPdf, Version=15.0.0.0, Culture=neutral, PublicKeyToken=acd8b62594985b24, processorArchitecture=MSIL">
+      <HintPath>..\packages\HiQPdf.15.0.8\lib\net40\HiQPdf.dll</HintPath>
+    </Reference>
+    <Reference Include="HiQPdf.Free">
+      <HintPath>..\packages\hiqpdf.free.10.0\lib\net40\HiQPdf.Free.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlRenderer, Version=1.5.0.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\HtmlRenderer.Core.1.5.0.5\lib\net45\HtmlRenderer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp.xmlworker">
+      <HintPath>..\packages\iTextsharp\itextsharp.xmlworker.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.7.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.8.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=7.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.7.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=7.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.7.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.1.7.4-rc\lib\net45\Rotativa.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.4.7.1\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.2.0\lib\net45\Microsoft.ApplicationInsights.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.0.6\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.2.0\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.2.0\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.2.0\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.2.0\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.2.0\lib\net45\Microsoft.AI.Web.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_GlobalResources\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Accounts\AccountsAreaRegistration.cs" />
+    <Compile Include="Areas\Accounts\Controllers\SettingsController.cs" />
+    <Compile Include="Areas\Accounts\Controllers\UsersController.cs" />
+    <Compile Include="Areas\Administration\AdministrationAreaRegistration.cs" />
+    <Compile Include="Areas\Administration\Controllers\AdminController.cs" />
+    <Compile Include="Areas\Administration\Controllers\AssignedTaskController.cs" />
+    <Compile Include="Areas\Administration\Controllers\LocalAthoritiesController.cs" />
+    <Compile Include="Areas\Administration\Controllers\LocationController.cs" />
+    <Compile Include="Areas\Administration\Controllers\StaffController.cs" />
+    <Compile Include="Areas\Administration\Controllers\UnitDetailsController.cs" />
+    <Compile Include="Areas\CommandCenter\CommandCenterAreaRegistration.cs" />
+    <Compile Include="Areas\CommandCenter\Controllers\ViewController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\AccidentReportController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\AppointmentsController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\AssessmentController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\BahaviourStatisitcsController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\CareSupportPlanController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\DailyLogController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\EmailTemplatesController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\IncidentReportController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\KeyworkActivityPlannerController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\KeyworkActivityPlannerReviewController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\LacNotesController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\LacReportController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\MailServerSettingController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\MiscellanousDetailsController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\MissingAbsentLogController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\MissingChildResourcesController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\MonthlyReportController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\MonthlyReportNewController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\PEPReportDetailsController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\ProgressionTargetsController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\RiskAssessmentController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\SafetyPlanController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\UpdatedSupportPlanController.cs" />
+    <Compile Include="Areas\TeamDashboard\Controllers\WeeklyReportController.cs" />
+    <Compile Include="Areas\TeamDashboard\TeamDashboardAreaRegistration.cs" />
+    <Compile Include="Common.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Common.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\FileController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LoginModel.cs" />
+    <Compile Include="Controllers\PrintController.cs" />
+    <Compile Include="Extension\UserAuthenticateExtension.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\CommonExtensions.cs" />
+    <Compile Include="Helpers\HMTLHelperExtensions.cs" />
+    <Compile Include="Helpers\UserSession.cs" />
+    <Compile Include="Models\LocalAuthorityModels.cs" />
+    <Compile Include="Models\PDFModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\App\b-style.css" />
+    <Content Include="Content\App\bootstrap-theme.min.css" />
+    <Content Include="Content\App\bootstrap.min.css" />
+    <Content Include="Content\App\contact-form.css" />
+    <Content Include="Content\App\dropzone\basic.css" />
+    <Content Include="Content\App\dropzone\dropzone.css" />
+    <Content Include="Content\App\FontAwesome\fontawesome.min.css" />
+    <Content Include="Content\App\responsive.css" />
+    <Content Include="Content\App\style.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Images\1.gif" />
+    <Content Include="Content\Images\2.png" />
+    <Content Include="Content\Images\3.png" />
+    <Content Include="Content\Images\4.png" />
+    <Content Include="Content\Images\activities_icon.jpg" />
+    <Content Include="Content\Images\alert bell.png" />
+    <Content Include="Content\Images\appointments.png" />
+    <Content Include="Content\Images\barking-dagenham.png" />
+    <Content Include="Content\Images\biebar.jpg" />
+    <Content Include="Content\Images\blank.gif" />
+    <Content Include="Content\Images\CAN-Reports.svg" />
+    <Content Include="Content\Images\close-folder.svg" />
+    <Content Include="Content\Images\colorpicker_background.png" />
+    <Content Include="Content\Images\colorpicker_hex.png" />
+    <Content Include="Content\Images\colorpicker_hsb_h.png" />
+    <Content Include="Content\Images\colorpicker_hsb_s.png" />
+    <Content Include="Content\Images\colorpicker_indic.gif" />
+    <Content Include="Content\Images\colorpicker_overlay.png" />
+    <Content Include="Content\Images\colorpicker_rgb_b.png" />
+    <Content Include="Content\Images\colorpicker_rgb_g.png" />
+    <Content Include="Content\Images\colorpicker_rgb_r.png" />
+    <Content Include="Content\Images\colorpicker_select.gif" />
+    <Content Include="Content\Images\colorpicker_submit.png" />
+    <Content Include="Content\Images\cross-gray.png" />
+    <Content Include="Content\Images\cross-red.png" />
+    <Content Include="Content\Images\custom_background.png" />
+    <Content Include="Content\Images\custom_hex.png" />
+    <Content Include="Content\Images\custom_hsb_b.png" />
+    <Content Include="Content\Images\custom_hsb_h.png" />
+    <Content Include="Content\Images\custom_hsb_s.png" />
+    <Content Include="Content\Images\custom_indic.gif" />
+    <Content Include="Content\Images\custom_rgb_b.png" />
+    <Content Include="Content\Images\custom_rgb_g.png" />
+    <Content Include="Content\Images\custom_rgb_r.png" />
+    <Content Include="Content\Images\custom_submit.png" />
+    <Content Include="Content\Images\daily-logs.svg" />
+    <Content Include="Content\Images\dark-cross.png" />
+    <Content Include="Content\Images\defaultimg.png" />
+    <Content Include="Content\Images\endedplacement.png" />
+    <Content Include="Content\Images\endedplacementnew.png" />
+    <Content Include="Content\Images\folder.png" />
+    <Content Include="Content\Images\SOLARIS_LOGO.png" />
+    <Content Include="Content\Images\green-tick.png" />
+    <Content Include="Content\Images\havering.jpg" />
+    <Content Include="Content\Images\EmailServerSetting.svg" />
+    <Content Include="Content\Images\icon-Assigned Task.png" />
+    <Content Include="Content\Images\icon-Daily Log.svg" />
+    <Content Include="Content\Images\icon-Local_Authorities.png" />
+    <Content Include="Content\Images\icon-location.png" />
+    <Content Include="Content\Images\icon-settings.svg" />
+    <Content Include="Content\Images\icon-StaffDetails.png" />
+    <Content Include="Content\Images\icon-unit.png" />
+    <Content Include="Content\Images\icon-children.png" />
+    <Content Include="Content\Images\icon-missingbsentlog.svg" />
+    <Content Include="Content\Images\incident-report.svg" />
+    <Content Include="Content\Images\LAC-note.svg" />
+    <Content Include="Content\Images\LAC-report.svg" />
+    <Content Include="Content\Images\logo.png" />
+    <Content Include="Content\Images\member.svg" />
+    <Content Include="Content\Images\miscellenous-reports.svg" />
+    <Content Include="Content\Images\missing-resources.svg" />
+    <Content Include="Content\Images\icon-missingbsentlog.png" />
+    <Content Include="Content\Images\monthly-progression.jpg" />
+    <Content Include="Content\Images\new-placement.svg" />
+    <Content Include="Content\Images\open-folder.svg" />
+    <Content Include="Content\Images\pep-reports.svg" />
+    <Content Include="Content\Images\progress.svg" />
+    <Content Include="Content\Images\progression-chart.jpg" />
+    <Content Include="Content\Images\red-cross.png" />
+    <Content Include="Content\Images\right-tick-org.png" />
+    <Content Include="Content\Images\right-tick.png" />
+    <Content Include="Content\Images\risk-assesment.svg" />
+    <Content Include="Content\Images\risk-impact.svg" />
+    <Content Include="Content\Images\safety-plan.svg" />
+    <Content Include="Content\Images\sample-profile.svg" />
+    <Content Include="Content\Images\sample.jpg" />
+    <Content Include="Content\Images\select.png" />
+    <Content Include="Content\Images\select2.png" />
+    <Content Include="Content\Images\slider.png" />
+    <Content Include="Content\Images\slub.jpg" />
+    <Content Include="Content\Images\social-care.svg" />
+    <Content Include="Content\Images\SOLARIS_LOGO11.png" />
+    <Content Include="Content\Images\SOLARIS_LOGO_BACK.jpg" />
+    <Content Include="Content\Images\southwork-counsil.png" />
+    <Content Include="Content\Images\Theresa-May.jpg" />
+    <Content Include="Content\Images\tibet-1.jpg" />
+    <Content Include="Content\Images\tibet-2.jpg" />
+    <Content Include="Content\Images\tibet-3.jpg" />
+    <Content Include="Content\Images\tibet-4.jpg" />
+    <Content Include="Content\Images\tibet-5.jpg" />
+    <Content Include="Content\Images\tibet-6.jpg" />
+    <Content Include="Content\Images\tibet-7.jpg" />
+    <Content Include="Content\Images\tibet-8.jpg" />
+    <Content Include="Content\Images\tibet-9.jpg" />
+    <Content Include="Content\Images\tick-green.png" />
+    <Content Include="Content\Images\tick-orange.png" />
+    <Content Include="Content\Images\tick.fw.png" />
+    <Content Include="Content\Images\user.svg" />
+    <Content Include="Content\Images\waltham-forest.png" />
+    <Content Include="Content\Images\weekly-report.jpg" />
+    <Content Include="Content\Images\weekly-report.svg" />
+    <Content Include="Content\Images\word.svg" />
+    <Content Include="Content\Images\wrong-tick-gray.png" />
+    <Content Include="Content\Images\wrong-tick.png" />
+    <Content Include="Content\Images\yello-tick%281%29.png" />
+    <Content Include="Content\Images\yello-tick.png" />
+    <Content Include="Content\Plugins\Colorpicker\colorpicker.css" />
+    <Content Include="Content\Plugins\Component\component.css" />
+    <Content Include="Content\Plugins\dataTables\datatables.min.css" />
+    <Content Include="Content\Plugins\fontawesome\fontawesome.css" />
+    <Content Include="Content\Plugins\iCheck\blue%402x.png" />
+    <Content Include="Content\Plugins\iCheck\blue.png" />
+    <Content Include="Content\Plugins\iCheck\custom.css" />
+    <Content Include="Content\Plugins\iCheck\green%402x.png" />
+    <Content Include="Content\Plugins\iCheck\green.png" />
+    <Content Include="Content\Plugins\JqueryDatetimePicker\jquery.datetimepicker.min.css" />
+    <Content Include="Content\Plugins\kendo\kendo.bootstrap.min.css" />
+    <Content Include="Content\Plugins\kendo\kendo.common-bootstrap.min.css" />
+    <Content Include="Content\Plugins\kendo\kendo.common.min.css" />
+    <Content Include="Content\Plugins\kendo\kendo.default.min.css" />
+    <Content Include="Content\Plugins\steps\jquery.steps.css" />
+    <Content Include="Content\Plugins\toastr\toastr.min.css" />
+    <Content Include="Content\Plugins\treeview\bootstrap-treeview.css" />
+    <Content Include="endedplacementnew.png" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Rotativa\help-wkhtmltoimage.txt" />
+    <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Rotativa\wkhtmltoimage.exe" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Scripts\App\addcarestatus.js" />
+    <Content Include="Scripts\App\bootstrap.min.js" />
+    <Content Include="Scripts\App\Calendar.js" />
+    <Content Include="Scripts\App\jquery.min.js" />
+    <Content Include="Scripts\App\jquery.validate.min.js" />
+    <Content Include="Scripts\App\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\App\main.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Content\Images\Solaris.docx" />
+    <Content Include="Areas\TeamDashboard\Views\web.config" />
+    <Content Include="Areas\TeamDashboard\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\DailyLog\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\DailyLog\View.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\View.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\DailyLog\_Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\DailyLog\_View.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\ProgressionTargets\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\ProgressionTargets\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacReport\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacReport\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacNotes\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacNotes\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\RiskAssessment\Add1.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\RiskAssessment\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\SafetyPlan\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\SafetyPlan\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\List.cshtml" />
+    <Content Include="Areas\Accounts\Views\web.config" />
+    <Content Include="Areas\Accounts\Views\Users\Add.cshtml" />
+    <Content Include="Areas\Accounts\Views\Users\Edit.cshtml" />
+    <Content Include="Areas\Accounts\Views\Users\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacReport\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\PEPReportDetails\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\PEPReportDetails\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MiscellanousDetails\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MiscellanousDetails\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingChildResources\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingChildResources\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Assessment\AssessmentList.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Assessment\Index.cshtml" />
+    <Content Include="Areas\CommandCenter\Views\web.config" />
+    <Content Include="Areas\CommandCenter\Views\View\Index.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\BahaviourStatisitcs\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\BahaviourStatisitcs\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReport\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReport\view.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReport\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\test.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_SelfCareScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_CookingScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_ScocialInterectionScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_EmotionalWellBeingScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_EductionScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_KnowledgeOfLocalResourcesScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_CooerationScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_EducationAttendanceScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_AppointmentAttendanceScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_EmploymentScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_PhysicalHealthScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MailServerSetting\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\EmailTemplates\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\EmailTemplates\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Shared\_AuthorisedComment.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_ReleventDailyLogs.cshtml" />
+    <Content Include="Areas\Accounts\Views\Settings\Manage.cshtml" />
+    <Content Include="Areas\Administration\Views\web.config" />
+    <Content Include="Areas\Administration\Views\Staff\List.cshtml" />
+    <Content Include="Areas\Administration\Views\Staff\Add.cshtml" />
+    <Content Include="Areas\Administration\Views\AssignedTask\Add.cshtml" />
+    <Content Include="Areas\Administration\Views\Location\List.cshtml" />
+    <Content Include="Areas\Administration\Views\Location\Add.cshtml" />
+    <Content Include="Areas\Administration\Views\Admin\AdminCenter.cshtml" />
+    <Content Include="Areas\Administration\Views\Admin\tt.cshtml" />
+    <Content Include="Areas\Administration\Views\UnitDetails\List.cshtml" />
+    <Content Include="Areas\Administration\Views\UnitDetails\Add.cshtml" />
+    <Content Include="Areas\Administration\Views\UnitDetails\_AddDailyLog.cshtml" />
+    <Content Include="Areas\Administration\Views\UnitDetails\ViewDetails.cshtml" />
+    <Content Include="Areas\Administration\Views\UnitDetails\LocalAuthorityCareUnitDetails.cshtml" />
+    <Content Include="Areas\Administration\Views\UnitDetails\DailyLogList.cshtml" />
+    <Content Include="Areas\Administration\Views\LocalAthorities\List.cshtml" />
+    <Content Include="Areas\Administration\Views\LocalAthorities\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\DailyLog\PrintLog.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\_Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\_Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\_view.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\_add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\ProgressionTargets\_ViewProgressionTargets.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MiscellanousDetails\print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\PEPReportDetails\print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReport\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacReport\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacNotes\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\RiskAssessment\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingChildResources\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\SafetyPlan\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\View.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_AppointmentAttendanceScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_CooerationScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_CookingScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_EducationAttendanceScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_EductionScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_EmotionalWellBeingScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_EmploymentScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_KnowledgeOfLocalResourcesScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_PhysicalHealthScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_ReleventDailyLogs.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_ScocialInterectionScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_SelfCareScoreGuide.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\SafetyPlan\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\RiskAssessment\List.cshtml" />
+    <Content Include="App_Browsers\qt.browser" />
+    <Content Include="Areas\TeamDashboard\Views\PEPReportDetails\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MiscellanousDetails\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingChildResources\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\SafetyPlan\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\IncidentReport\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\RiskAssessment\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\DailyLog\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacNotes\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MonthlyReportNew\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\LacReport\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Assessment\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\_Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\MonthList.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\MissingAbsentLog\YearList.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\_Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\_PrintPDF.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\YearList.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\Appointments\_List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\WeeklyReport\_Appointments.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\ViewReport.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\_Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\_Print.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\AccidentReport\_PrintPDF.cshtml" />
+    <Content Include="Areas\Administration\Views\Admin\ActivityLog.cshtml" />
+    <Content Include="Areas\Administration\Views\Admin\EmailLog.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\CareSupportPlan\Access.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\UpdatedSupportPlan\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\UpdatedSupportPlan\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\UpdatedSupportPlan\_Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\UpdatedSupportPlan\CombinedSkillScore.cshtml" />
+    <Content Include="Areas\Administration\Views\Admin\ActiveChildDetails.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\KeyworkActivityPlanner\List.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\KeyworkActivityPlanner\Add.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\KeyworkActivityPlannerReview\Review.cshtml" />
+    <Content Include="Areas\TeamDashboard\Views\RiskAssessment\Add.cshtml" />
+    <Content Include="Content\Images\Solaris Terms and Condition.pdf" />
+    <None Include="Properties\PublishProfiles\Solaris.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\Chart.js" />
+    <Content Include="Scripts\Chart.min.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery-ui.min.js" />
+    <Content Include="Scripts\jquery.datetimepicker.js" />
+    <Content Include="Scripts\Plugins\Component\classie.js" />
+    <Content Include="Scripts\Plugins\Component\gnmenu.js" />
+    <Content Include="Scripts\Plugins\dataTables\datatables.min.js" />
+    <Content Include="Scripts\Plugins\dataTables\dataTables.treeGrid.js" />
+    <Content Include="Scripts\Plugins\fullCalenderIO\core\main.js" />
+    <Content Include="Scripts\Plugins\fullCalenderIO\daygrid\main.js" />
+    <Content Include="Scripts\Plugins\fullCalenderIO\interaction\main.js" />
+    <Content Include="Scripts\Plugins\fullCalenderIO\list\main.js" />
+    <Content Include="Scripts\Plugins\fullCalenderIO\timegrid\main.js" />
+    <Content Include="Scripts\Plugins\moment\moment.js" />
+    <Content Include="Scripts\Plugins\session-timeout\bootstrap-session-timeout.js" />
+    <Content Include="Scripts\Plugins\session-timeout\bootstrap-session-timeout.min.js" />
+    <Content Include="Scripts\Plugins\steps\jquery.steps.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\Plugins\chartjs\Chart.js" />
+    <Content Include="Scripts\Plugins\chartjs\Chart.min.js" />
+    <Content Include="Scripts\Plugins\Colorpicker\colorpicker.js" />
+    <Content Include="Scripts\Plugins\JqueryDatetimePicker\jquery.datetimepicker.js" />
+    <Content Include="Scripts\Plugins\Kendo\kendo.all.min.js" />
+    <Content Include="Scripts\Plugins\Kendo\kendo.aspnetmvc.min.js" />
+    <Content Include="Scripts\Plugins\toastr\toastr.min.js" />
+    <Content Include="Scripts\Plugins\treeview\bootstrap-treeview.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\LocalAuthorityCareList.cshtml" />
+    <Content Include="Views\Home\ProfileCreator.cshtml" />
+    <Content Include="Views\Home\ViewProfile.cshtml" />
+    <Content Include="Views\Home\TeamDashboard.cshtml" />
+    <Content Include="Views\Shared\_MessageToastr.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Shared\_MonthWiseWeeklyReportList.cshtml" />
+    <Content Include="Views\Shared\_ExternalDocumentList.cshtml" />
+    <Content Include="Views\Home\List.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Home\print.cshtml" />
+    <Content Include="Views\Home\_ExterDocumentEmail.cshtml" />
+    <Content Include="Views\Shared\_Email.cshtml" />
+    <Content Include="Views\Shared\_EndedPlacement.cshtml" />
+    <Content Include="Views\Home\TeamDashboard1.cshtml" />
+    <Content Include="Views\Home\LocalAuthorityCareList1.cshtml" />
+    <Content Include="Views\Home\Index1.cshtml" />
+    <Content Include="Views\Shared\_primaryoutcomes.cshtml" />
+    <Content Include="Views\Home\_CSPS.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Accounts\Models\" />
+    <Folder Include="Areas\Accounts\Views\Shared\" />
+    <Folder Include="Areas\Administration\Models\" />
+    <Folder Include="Areas\Administration\Views\Shared\" />
+    <Folder Include="Areas\CommandCenter\Models\" />
+    <Folder Include="Areas\CommandCenter\Views\Shared\" />
+    <Folder Include="Areas\TeamDashboard\Models\" />
+    <Folder Include="Areas\TeamDashboard\Views\MontlyReportDetails\" />
+    <Folder Include="Content\Images\ClientLogo\" />
+    <Folder Include="Content\Images\DailyLog\" />
+    <Folder Include="Content\Images\ExternalDocuments\" />
+    <Folder Include="Content\Images\Gallery\" />
+    <Folder Include="Content\Images\IncidentReport\" />
+    <Folder Include="Content\Images\LocalAuthoritiesLogo\" />
+    <Folder Include="Content\Images\localAuthorityLogo\" />
+    <Folder Include="Content\Images\LocalAuthorityPhoto\" />
+    <Folder Include="Content\Images\MiscelliniousResources\" />
+    <Folder Include="Content\Images\MissingChildResources\" />
+    <Folder Include="Content\Images\PEPReports\" />
+    <Folder Include="Content\Images\UnitDetails\" />
+    <Folder Include="Content\Plugins\fullCalenderIO\" />
+    <Folder Include="ControllerFactory\" />
+    <Folder Include="Scripts\Plugins\dropzone\" />
+    <Folder Include="Scripts\Plugins\fontawesome\" />
+    <Folder Include="Scripts\Plugins\iCheck\" />
+    <Folder Include="Views\Base\" />
+    <Folder Include="Views\Default\" />
+    <Folder Include="Views\File\" />
+    <Folder Include="Views\Print\" />
+    <Folder Include="Views\Report\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Solaris.BLL\Solaris.BLL.csproj">
+      <Project>{f748c2d9-3924-4328-86bf-e590a6b64870}</Project>
+      <Name>Solaris.BLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Solaris.Common\Solaris.Common.csproj">
+      <Project>{9f3c85f9-d1c2-412d-aa80-32e943feaf8f}</Project>
+      <Name>Solaris.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Solaris.DAL\Solaris.DAL.csproj">
+      <Project>{28a77fb5-1561-473b-a234-eb5ad2d209d0}</Project>
+      <Name>Solaris.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Solaris.Modal\Solaris.Modal.csproj">
+      <Project>{2ecfe81c-b89d-48f8-aa23-625830cd1c00}</Project>
+      <Name>Solaris.Modal</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Resources.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Common.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Common.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51436</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:51436/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.2.4.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\NuGet.Build.Tasks.Pack.4.0.0\build\NuGet.Build.Tasks.Pack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\NuGet.Build.Tasks.Pack.4.0.0\build\NuGet.Build.Tasks.Pack.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.targets'))" />
+  </Target>
+  <Import Project="..\packages\NuGet.Build.Tasks.Pack.4.0.0\build\NuGet.Build.Tasks.Pack.targets" Condition="Exists('..\packages\NuGet.Build.Tasks.Pack.4.0.0\build\NuGet.Build.Tasks.Pack.targets')" />
+  <Import Project="..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.targets" Condition="Exists('..\packages\Microsoft.NET.Sdk.1.0.0-alpha-20161104-2\build\Microsoft.NET.Sdk.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

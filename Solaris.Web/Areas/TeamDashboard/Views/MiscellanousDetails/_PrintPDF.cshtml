@@ -1,0 +1,76 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.MisceliniourReportAddModel
+
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;min-height:100px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>Miscellaneous Report</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Child Name </b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Title of Report/Document</b></td>
+                <td>@Html.Raw(Model.MiscellanousDetail.NameOfDocument)</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Report Date</b></td>
+                <td>@Html.Raw(Model.MiscellanousDetail.DateOfCreation.HasValue ? Model.MiscellanousDetail.DateOfCreation.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Created By</b></td>
+                <td>@Html.Raw(Model.MiscellanousDetail.CreatedBy)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;min-height:100px;margin-top:20px;">
+    <table style="width:100%;font-size:25px;">        
+        <tr style="background-color:#2EA3AB;color:white;">
+            <td style="padding:10px;font-size:30px;" colspan="4">
+                <b>Full Size Photos</b>
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MiscellanousDetail.FileName1) ? "~/content/images/defaultimg.png" : "~/Content/Images/MiscelliniousResources/" + Model.MiscellanousDetail.FileName1))" alt="Forest" width="300" height="400">
+            </td>
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MiscellanousDetail.FileName2) ? "~/content/images/defaultimg.png" : "~/Content/Images/MiscelliniousResources/" + Model.MiscellanousDetail.FileName2))" alt="Forest" width="300" height="400">
+            </td>
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MiscellanousDetail.FileName3) ? "~/content/images/defaultimg.png" : "~/Content/Images/MiscelliniousResources/" + Model.MiscellanousDetail.FileName3))" alt="Forest" width="300" height="400">
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.MiscellanousDetail.FilleTitle1)? "Title of the image 1": Model.MiscellanousDetail.FilleTitle1)
+            </td>
+            <td style="padding:5px;">
+               @Html.Raw(string.IsNullOrEmpty(Model.MiscellanousDetail.FilleTitle2) ? "Title of the image 2" : Model.MiscellanousDetail.FilleTitle2)
+            </td>
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.MiscellanousDetail.FilleTitle3) ? "Title of the image 3" : Model.MiscellanousDetail.FilleTitle3)
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:20px;height:400px">
+                <img style="padding:20px;border:solid #2EA3AB 1px;" src="data:image/jpeg;base64,@Html.Raw(CommonExtensions.ImageToBase64(string.IsNullOrEmpty(Model.MiscellanousDetail.FileName4) ?  "~/content/images/defaultimg.png" : "~/Content/Images/MiscelliniousResources/" + Model.MiscellanousDetail.FileName4))" alt="Forest" width="300" height="400">
+            </td>
+        </tr>
+        <tr style="text-align:center">
+            <td style="padding:5px;">
+                @Html.Raw(string.IsNullOrEmpty(Model.MiscellanousDetail.FilleTitle4) ? "Title of the image 4" : Model.MiscellanousDetail.FilleTitle4)
+            </td>
+        </tr>
+    </table>
+</div>
+

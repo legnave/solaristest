@@ -1,0 +1,118 @@
+﻿@model Solaris.Modal.Models.MissingAbsentLogAddModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+  
+}
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Missing/absent log list</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area = "", @LocalAuthorityCareID = Model.LocalAuthorityCareID})" c class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr style="border-top:1px solid #ddd">
+                                        <td style="border-left:1px solid #ddd"><b>Year :</b></td>
+                                        <td colspan="2" style="border-right:1px solid #ddd">@Model.Year </td>
+                                        <td style="border-top:1px solid #ddd"><b>Unit name :</b></td>
+                                        <td style="border-right:1px solid #ddd">@Html.Raw(Model.UnitDetails != null ? Model.UnitDetails.Name : "")</td>
+                                        <td style="border-top:1px solid #ddd"><b>Key worker :</b> @Html.Raw(Model.LocalAuthorityDetails != null ? Model.LocalAuthorityDetails.KeyworkerName : "")</td>
+                                        @*<td  style="border-right:1px solid #ddd;"></td>*@
+                                        @*<td style="border-left:1px solid #ddd;"></td>*@
+                                    </tr>
+                                    <tr style="background-color:#327e83;color:white">
+                                        <td rowspan="2" style="border-left:1px solid #ddd"><b>Date</b></td>
+                                        <td colspan="2" style="text-align:center;border-left:1px solid #ddd"><b>Slept at the unit</b></td>
+                                        <td colspan="2" style="text-align:center;border-left:1px solid #ddd"><b>Absent from the unit</b></td>
+                                        <td style="border-left:1px solid #ddd;"><b>Reported missing</b></td>
+                                        @*<td colspan="2" style="text-align:center;border-left:1px solid #ddd"></td>
+                                            <td style="border-left:1px solid #ddd;border-right:1px solid #ddd;"></td>*@
+                                    </tr>
+                                    <tr style="background-color:#327e83;color:white">
+                                        <th style="width:10%;border-left:1px solid #ddd;">Yes total</th>
+                                        <th style="width:10%;border-left:1px solid #ddd;">No total</th>
+                                        <th style="width:20%;border-left:1px solid #ddd;">Authorised absense unit total</th>
+                                        <th style="width:20%;border-left:1px solid #ddd;">Unauthorised absense total</th>
+                                        <th style="width:20%;border-left:1px solid #ddd;">Reported missing total</th>
+                                        @*<th style="width:10%;border-left:1px solid #ddd;">EDT Ref number</th>
+                                            <th style="width:10%;border-left:1px solid #ddd;">Police CAD Number</th>
+                                            <th style="width:15%;border-left:1px solid #ddd;border-right:1px solid #ddd;">Action</th>*@
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+
+                                        foreach (var data in Model.LstMonths)
+                                        {
+                                            <tr>
+                                                <td>@data.Value</td>
+                                                <td>@Html.Raw(Model.LogList.Where(c => c.IsSleptAtUnit.HasValue && c.IsSleptAtUnit.Value == true && c.LogDate.Month == Convert.ToInt32(data.Key) && c.LogDate.Year == Model.Year).Count())</td>
+                                                <td>@Html.Raw(Model.LogList.Where(c => c.IsSleptAtUnit.HasValue && c.IsSleptAtUnit.Value == false && c.LogDate.Month == Convert.ToInt32(data.Key) && c.LogDate.Year == Model.Year).Count())</td>
+                                                <td>@Html.Raw(Model.LogList.Where(c => c.MissingType == 3 && c.LogDate.Month == Convert.ToInt32(data.Key) && c.LogDate.Year == Model.Year).Count())</td>
+                                                <td>@Html.Raw(Model.LogList.Where(c => c.MissingType == 2 && c.LogDate.Month == Convert.ToInt32(data.Key) && c.LogDate.Year == Model.Year).Count())</td>
+                                                <td>@Html.Raw(Model.LogList.Where(c => c.MissingType == 1 && c.LogDate.Month == Convert.ToInt32(data.Key) && c.LogDate.Year == Model.Year).Count())</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background-color:#327e83;color:white">
+                                        <td><b>Total</b></td>
+                                        <td><b>@Html.Raw(Model.LogList.Where(c => c.IsSleptAtUnit.HasValue && c.IsSleptAtUnit.Value==true && c.LogDate.Year == Model.Year).Count())</b></td>
+                                        <td><b>@Html.Raw(Model.LogList.Where(c => c.IsSleptAtUnit.HasValue && c.IsSleptAtUnit.Value == false && c.LogDate.Year == Model.Year).Count())</b></td>
+                                        <td><b>@Html.Raw(Model.LogList.Where(c => c.MissingType == 3 && c.LogDate.Year == Model.Year).Count())</b></td>
+                                        <td><b>@Html.Raw(Model.LogList.Where(c => c.MissingType == 2 && c.LogDate.Year == Model.Year).Count())</b></td>
+                                        <td><b>@Html.Raw(Model.LogList.Where(c => c.MissingType == 1 && c.LogDate.Year == Model.Year).Count())</b></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="row form-group">
+                            <div class="col-sm-4">Slept at the unit total : </div>
+                            <div class="col-sm-8">@Html.Raw(Model.LogList.Where(c => c.IsSleptAtUnit.HasValue && c.IsSleptAtUnit.Value == true).Count())</div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-4">Slept away from unit total : </div>
+                            <div class="col-sm-8">@Html.Raw(Model.LogList.Where(c => c.IsSleptAtUnit.HasValue && c.IsSleptAtUnit.Value == false).Count())</div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-4">Authorised absence total : </div>
+                            <div class="col-sm-8">@Html.Raw(Model.LogList.Where(c => c.MissingType == 3).Count())</div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-4">Unauthorised absence total : </div>
+                            <div class="col-sm-8">@Html.Raw(Model.LogList.Where(c => c.MissingType == 2).Count())</div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-4">Reported missing total : </div>
+                            <div class="col-sm-8">@Html.Raw(Model.LogList.Where(c => c.MissingType == 1).Count())</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<style type="text/css">
+    tbody td {
+        border: 1px solid #ddd;
+    }
+</style>
+

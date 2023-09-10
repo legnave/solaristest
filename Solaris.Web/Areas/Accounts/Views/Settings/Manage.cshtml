@@ -1,0 +1,195 @@
+﻿@model Solaris.Modal.Models.SettingDetailsModel
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models'
+@{
+    ViewBag.Title = "Manage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+@using (Html.BeginForm("Save", "Settings", FormMethod.Post, new { @autocomplete = "off" }))
+{
+    <section>
+        <div class="main-banner">
+            <div class="container">
+                <h1>Manage settings</h1>
+                <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration" })" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+            </div>
+        </div>
+        <div class="inner-content">
+            <div class="container">
+                <div class="right">
+                    <button type="submit" class="btn-primary" style="margin-bottom:10px;">Save</button>
+                </div>
+                <div class="inner-forms float">
+                    <div class="profile-creator float lac-report">
+                        <div class="col-sm-12 col-xs-12 pull-left" style="margin-bottom:10px;">
+                            <div class="row">
+                                @{
+                                    for (int i = 0; i < Model.lstSettingDetails.Count(); i++)
+                                    {
+                                        @Html.HiddenFor(c => c.lstSettingDetails[i].ID)
+                                        @Html.HiddenFor(c => c.lstSettingDetails[i].KeyName)
+                                        if (Model.lstSettingDetails[i].KeyName == enumSettingKeys.Logo.ToString())
+                                        {
+                                            @Html.HiddenFor(c => c.lstSettingDetails[i].Value, new { @id = "hdnClientLogo" })
+                                            <div class="form-group pb-2" style="padding-bottom:10px;">
+                                                <div class="authority-logo">
+                                                    <label>@Model.lstSettingDetails[i].Description</label>
+                                                    <div id="LogoFileDropzone" class="dropzone text-center dz-clickable" tabindex="5">
+                                                        <div id="ImageFilePreview" class="dropzone-previews"></div>
+                                                        <div class="dz-message" data-dz-message=""><span>Upload file here</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                        else if (Model.lstSettingDetails[i].KeyName == enumSettingKeys.IsMonthlyReport.ToString())
+                                        {
+                                            <div class="form-group">
+                                                <div class="row col-lg-12" style="margin-top:10px;">
+                                                    @Html.CheckBoxFor(c => c.IsMonthlyReport)
+                                                    <label class="control-label">@Model.lstSettingDetails[i].Description</label>
+                                                    @Html.ValidationMessageFor(c => c.IsMonthlyReport)
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="form-group">
+                                                <label class="control-label">@Model.lstSettingDetails[i].Description</label>
+                                                @Html.TextBoxFor(c => c.lstSettingDetails[i].Value, new { @class = "form-control required", @autocomplete = "off" })
+                                                @Html.ValidationMessageFor(c => c.lstSettingDetails[i].Value)
+                                            </div>
+                                        }
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary clear">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+                                    }
+
+@section Styles
+{
+    <link href="@Url.Content("~/Content/App/dropzone/dropzone.css")" rel="stylesheet" />
+    <style type="text/css">
+        .dz-remove {
+            display: inline-block !important;
+            width: 1.2em;
+            height: 1.2em;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            z-index: 1000;
+            font-size: 1.2em !important;
+            line-height: 1em;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid red !important;
+            border-radius: 1.2em;
+            color: red;
+            background-color: white;
+        }
+
+            .dz-remove:hover {
+                text-decoration: none !important;
+                opacity: 1;
+            }
+
+        .dz-image {
+            border: solid black 1px;
+            height: 175px !important;
+            width: 175px !important;
+        }
+
+
+            .dz-image img {
+                width: 100% !important;
+                height: 100% !important;
+            }
+
+        .dz-progress {
+            display: none;
+        }
+    </style>
+}
+@section scripts
+{
+    @Scripts.Render("~/plugins/dropZone")
+    <script type="text/javascript">
+        Dropzone.autoDiscover = false;
+        $('#LogoFileDropzone').dropzone({
+            url: "@Url.Action("UploadPhotos", "File", new { type = 5, area = "" })",
+            autoProcessQueue: true,
+            addRemoveLinks: true,
+            maxFiles: 1,
+            maxFilesize: 100, // Unit : MB
+            parallelUploads: 1,
+            uploadMultiple: true,
+            dictRemoveFile: 'x',
+            thumbnailHeight: 150,
+            dictCancelUpload: 'Cancel Upload',
+            dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+            dictRemoveFileConfirmation: 'Are you sure you want to delete this file?',
+            //previewTemplate: document.getElementById('preview-template').innerHTML,
+            init: function () {
+                @{
+                    var logo = Model.lstSettingDetails.Where(c => c.KeyName == enumSettingKeys.Logo.ToString()).FirstOrDefault().Value;
+                    if (!string.IsNullOrEmpty(logo))
+                    {
+                         <text>
+                var mockFile = { name: "@logo", type: 'image/png', serverID: 0, accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                this.emit("addedfile", mockFile);
+                this.createThumbnailFromUrl(mockFile, "@Url.Content("~/Content/Images/ClientLogo/" +logo)");
+                //this.emit("success", mockFile);
+                this.emit("complete", mockFile);
+                this.files.push(mockFile);
+                </text>
+                            }
+                    }
+                attachmentDropzone = this;
+                this.on("addedfile", function (file) {
+                    if (this.files.length) {
+                        var _i, _len, _ref = this.files.slice();
+                        for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                        {
+                            if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                this.removeFile(_ref[_i]);
+                            }
+                        }
+                    }
+
+                    if (this.files.length > this.options.maxFiles) {
+                        this.removeFile(file);
+                        return false;
+                    }
+                    // check for size
+                    var filecount = this.files.length - 1;
+                    var ext = this.files[filecount].name.split('.').pop();
+                    if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                        alert('Please upload valid file.');
+                        this.removeFile(file);
+                        return false;
+                    }
+                    else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                        alert('File size in increased.' + file.name);
+                        this.removeFile(file);
+                        return false;
+                    }
+
+                });
+                this.on("removedfile", function (file) {
+                    $("#hdnClientLogo").val("");
+                });
+            },
+            success: function (file, response) {
+                $("#hdnClientLogo").val(response.data.FileName);
+                file.previewElement.classList.add("dz-success");
+            }
+        });
+    </script>
+}

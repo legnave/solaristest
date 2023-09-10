@@ -1,0 +1,75 @@
+﻿
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Email log list</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table" id="tblEmailLog"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Styles
+{
+    <link href="~/Content/Plugins/dataTables/datatables.min.css" rel="stylesheet" />
+}
+@section scripts
+{
+    <script src="~/Scripts/Plugins/dataTables/datatables.min.js"></script>
+    <script type="text/javascript">
+        var ROOTPath = "";
+        $(document).ready(function () {
+            GetList();
+        });
+
+        function GetList() {
+            $(`#tblEmailLog tbody`).empty();
+
+            var URL = ROOTPath + '/Administration/Admin/EmailLog';
+            var PostData = { filterText: "" };
+            var dataObjectColumns = [
+                {
+                    name: "UserFullName", title: "User", "data": "UserFullName", width: '20%'
+                },
+                {
+                    name: "ModuleName", title: "Module", "data": "ModuleName", width: '10%'
+                },
+                 {
+                     name: "ProfileName", title: "Child profile name", "data": "ProfileName", width: '20%'
+                 },
+                {
+                    name: "strLogDate", title: "Date", "data": "strLogDate", width: '20%'
+                },
+                {
+                    name: "Email", title: "Sent email id", "data": "Email", width: '20%'
+                },
+                {
+                    name: "Subject", title: "Subject", "data": "Subject", width: '25%'
+                }
+            ];
+
+            DataTableCommon("tblEmailLog", URL, PostData, dataObjectColumns);
+            $('#tblEmailLog_wrapper').removeClass('form-inline');
+        }
+    </script>
+}
+

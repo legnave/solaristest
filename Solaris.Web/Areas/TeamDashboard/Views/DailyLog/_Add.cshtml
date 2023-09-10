@@ -1,0 +1,110 @@
+﻿@model Solaris.Modal.Models.DailyLogAddModel
+<input type="hidden" id="hdnIsAutoSave" />
+@Html.HiddenFor(c => c.dailyLog.ID, new { @id = "hdnLogID" })
+@Html.HiddenFor(c => c.dailyLog.LocalAuthorityCareID, new { @id = "hdnLocalAuthorityCareID" })
+@Html.HiddenFor(c => c.dailyLog.IsPublish, new { @id = "hdnIsPublish" })
+@Html.HiddenFor(c => c.searchDate, new { @id = "hdnSearchDate" })
+@Html.HiddenFor(c => c.dailyLog.FileName1, new { @id = "hdnFileName1" })
+@Html.HiddenFor(c => c.dailyLog.OriginalFileName1, new { @id = "hdnOriginalFileName1" })
+@Html.HiddenFor(c => c.dailyLog.FileName2, new { @id = "hdnFileName2" })
+@Html.HiddenFor(c => c.dailyLog.OriginalFileName2, new { @id = "hdnOriginalFileName2" })
+
+<div class="col-sm-12 col-xs-12 left">
+    <div class="row">
+        <div class="form-group" style="text-align:right">
+            <div class="form-check">
+                <label>
+                    @*<input type="hidden" name="dailyLog.IsRelevent" />
+                        <input name="dailyLog.IsRelevent" checked="" type="checkbox" id="chkLogRelevent"/>*@
+                    @Html.CheckBoxFor(c => c.dailyLog.IsRelevent, new { @class = "i-checks" })
+                    <span class="label-text">Relevant info for weekly report?</span>
+                </label>
+            </div>
+        </div>
+        @*<div class="form-group">
+                <label>Name</label>
+                @Html.TextBoxFor(c => c.dailyLog.LogName, new { @class = "form-control required", @id = "txtLogName" })
+                @Html.ValidationMessageFor(c => c.dailyLog.LogName)
+            </div>*@
+        @*<div class="form-group">
+                <label>Time Stamp</label>
+                @Html.TextBoxFor(c => c.dailyLog.LogDate, new { @class = "form-control required", @id = "txtLogDate" })
+                @Html.ValidationMessageFor(c => c.dailyLog.LogDate)
+            </div>*@
+        <div class="form-group">
+            <label>Created by</label>
+            @Html.TextBoxFor(c => c.dailyLog.FullName, new { @class = "form-control", @id = "txtUserName", @readonly = "readonly" })
+            @Html.ValidationMessageFor(c => c.dailyLog.FullName)
+        </div>
+        <div class="form-group">
+            <label>Creation date</label>
+            @Html.TextBox("ReportCreatedDate", "", new { @class = "form-control", @id = "txtReportCreatedDate", @readonly = "readonly" })
+            @Html.ValidationMessage("ReportCreatedDate")
+        </div>
+        <div class="form-group">
+            <label>Staff On duty</label>
+            @Html.TextBoxFor(c => c.dailyLog.StaffOnDuty, new { @class = "form-control", @id = "txtStaffOnDuty" })
+            @Html.ValidationMessageFor(c => c.dailyLog.StaffOnDuty)
+        </div>
+        <div class="form-group">
+            <label>Information</label>
+            @Html.TextAreaFor(c => c.dailyLog.Description, new { @class = "form-control required", @id = "txtDescription" })
+            @Html.ValidationMessageFor(c => c.dailyLog.Description)
+        </div>
+        
+        <div class="form-group">
+            <div class="authority-logo">
+                <div class="col-sm-6">
+                    <label>Upload image 1</label>
+                    <div id="div-upload1">
+                        <div id="LogoFileDropzone1" class="dropzone text-center dz-clickable" tabindex="5">
+                            <div id="ImageFilePreview" class="dropzone-previews"></div>
+                            <div class="dz-message" data-dz-message=""><span>Upload file here</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <label>Upload image 2</label>
+                    <div id="div-upload2">
+                        <div id="LogoFileDropzone2" class="dropzone text-center dz-clickable" tabindex="5">
+                            <div id="ImageFilePreview" class="dropzone-previews"></div>
+                            <div class="dz-message" data-dz-message=""><span>Upload file here</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6" style="padding-top:10px">
+                    <label>Description</label>
+                    <div id="div-upload1">
+                        @Html.TextAreaFor(c => c.dailyLog.Description1, new { @class = "form-control", @id = "txtDescription1", @style = "margin-top:0px;" })
+                    </div>
+                </div>
+                <div class="col-sm-6" style="padding-top:10px">
+                    <label>Description</label>
+                    <div id="div-upload2">
+                        @Html.TextAreaFor(c => c.dailyLog.Description2, new { @class = "form-control", @id = "txtDescription2", @style = "margin-top:0px;" })
+                    </div>
+                </div>
+                <div class="note-error float">
+                    Please upload maximum 2 images per log
+                </div>
+            </div>
+        </div>
+        <div class="note-error float">
+            <strong>Staff guide:</strong>
+            If the information is significant as content to be included in the weekly report please click the button above. The information will be highlighted and used as part of the weekly report. Such information includes activities that affect the skills development, credit to the YPs development, breach of rules or licence, missing incident, misconduct, injury or illness.
+        </div>
+
+        @if (Model.dailyLog.ID == 0)
+        {
+            if ((!Model.dailyLog.IsPublish.HasValue || (Model.dailyLog.IsPublish.HasValue && !Model.dailyLog.IsPublish.Value)))
+            {
+                <button type="submit" class="btn-primary clear" id="btnSave">Save</button>
+            }
+            if ((!Model.dailyLog.IsPublish.HasValue || (Model.dailyLog.IsPublish.HasValue && !Model.dailyLog.IsPublish.Value)))
+            {
+                <button type="button" id="btnPublish" class="btn-primary clear" onclick="PublishForm();">Publish</button>
+            }
+            @*<button type="button" class="btn-primary" id="btnCancel" onclick="window.location.href='/Home/LocalAuthorityCareList?localAuthorityID=1'">Cancel</button>*@
+        }
+    </div>
+</div>

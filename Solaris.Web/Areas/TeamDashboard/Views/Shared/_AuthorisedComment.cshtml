@@ -1,0 +1,63 @@
+﻿<form id="frmCommentDetails">
+
+    <div class="col-sm-12 col-xs-12 pull-left" style="margin-top:30px;border-top:solid #327e83 1px;">
+        <div class="border-box float" style="margin-top:30px;">
+            <h2 class="float">Authorised comments</h2>
+            <div class="row">
+                <div class="form-group">
+                    <label class="col-sm-12">Name</label>
+                    <div class="col-sm-5">
+                        <input type="text" class="form-control comment required" id="txtCommentName" name="CommentName" />
+                        @Html.ValidationMessage("CommentName")
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-12">Job title</label>
+                    <div class="col-sm-5">
+                        <input type="text" class="form-control comment required" id="txtCommentJobTitle" name="JobTitle" />
+                        @Html.ValidationMessage("JobTitle")
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-12">Organisation</label>
+                    <div class="col-sm-5">
+                        <input type="text" class="form-control comment" id="txtCommentOrganisation" name="Organisation" />
+                        @Html.ValidationMessage("Organisation")
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-12">Comments</label>
+                    <div class="col-sm-8">
+                        <textarea type="text" class="form-control comment required" id="txtCommentDetails" name="Comments"></textarea>
+                        @Html.ValidationMessage("Comments")
+                    </div>
+                    
+                </div>
+                <div class="note-error float">                   
+                    <strong>User Guide:</strong>
+                    Your comments/feedback will be received by management instantly and you should receive a response when necessary.
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn-primary clear" onclick="SendComment();">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+<style type="text/css">
+    .note-error {
+        background: no-repeat;
+        color: #E21C21;
+        font-size: 13px;
+        border-top: 1px dashed rgba(0, 0, 0, 0.35);
+        margin-top: 30px;
+        padding: 10px 0 0;
+        font-style: italic;
+    }
+</style>
+<script type="text/javascript">
+    var commentSendURL = '@Url.Action("SendAuthorisedComment", "Home", new { area = "" })'
+</script>

@@ -1,0 +1,331 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.Modal.Models.TeamDashboardViewModel
+@{
+    ViewBag.Title = "TeamDashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Admin centre</h1>
+            <div class="right">
+                <a href="@Url.Action("Index", "Home", new { @area = "", IsShowAll = true })" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Home</a>
+            </div>
+        </div>
+    </div>
+    @*<div class="main-banner1">
+            <div class="container">
+                <div class="banner-conn">
+                    <div class="left">
+                        <h1 style="font-size:16px;">Admin Center</h1><br />
+                        <img src="@Html.Raw(string.IsNullOrEmpty(localAuthority.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + localAuthority.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                        <h1 style="font-size:14px;">@localAuthority.Name</h1><br />
+                    </div>
+                    <div class="right">
+                        <div class="my-pro">
+                            <img src="@Html.Raw(string.IsNullOrEmpty(localAuthority.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + localAuthority.Photo) " class="img-responsive" alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+    <div class="myraw inner-content team">
+        <div class="container">
+            <div class="row">
+                @*<span class="seprator float"></span>*@
+                <div class="col-sm-3 col-xs-12 team-list" style="margin-top:30px;">
+                    <div class="box float">
+                        <h4>User Management</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/member.svg")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 16 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "Users", new { @area = "Accounts" })" class="btn-link"><i class="fa fa-plus-square"></i> Create</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 16 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Users", new { @area = "Accounts" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 16 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Users", new { @area = "Accounts" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Local Authorities</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-Local_Authorities.png")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 24 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "LocalAthorities", new { @area = "Administration" })" class="btn-link"><i class="fa fa-plus-square"></i> Create</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 24 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "LocalAthorities", new { @area = "Administration" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 24 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "LocalAthorities", new { @area = "Administration" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Child Profile</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-children.png")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("ProfileCreator", "Home", new { @area = "",IsNew=true })" class="btn-link"><i class="fa fa-plus-square"></i> Create</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Home", new { @area = "" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 1 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Home", new { @area = "" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Staff Management</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-StaffDetails.png")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 17 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "Staff", new { @area = "Administration" })" class="btn-link"><i class="fa fa-plus-square"></i> Create</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 17 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Staff", new { @area = "Administration" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 17 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Staff", new { @area = "Administration" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>EMail Server Setting</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/EmailServerSetting.svg")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 18 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "MailServerSetting", new { @area = "TeamDashboard" })" class="btn-link"><i class="fa fa-plus-square"></i> Create</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 18 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "MailServerSetting", new { @area = "TeamDashboard" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 18 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "MailServerSetting", new { @area = "TeamDashboard", viewtype = "view" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Email Templates</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/EmailTemplates.svg")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 19 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "EmailTemplates", new { @area = "TeamDashboard" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 19 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "EmailTemplates", new { @area = "TeamDashboard" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Settings</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-settings.svg")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 20 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Manage", "Settings", new { @area = "Accounts" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+
+
+                @*<div class="col-sm-3 col-xs-12 team-list">
+            <div class="box float">
+                <h4>Sites</h4>
+                <div class="img-box float">
+                    <img class="img-responsive" src="~/Content/Images/icon-location.png" alt="" width="100" height="100" />
+                </div>
+                <a href="@Url.Action("Add","Location",new {@area="Administration" })" class="btn-link"><i class="fa fa-edit"></i> Add</a>
+                <a href="@Url.Action("List","Location",new {@area="Administration" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                <a href="@Url.Action("List","Location",new {@area="Administration" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+            </div>
+        </div>*@
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Units</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-unit.png")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 21 && c.IsAdd == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("Add", "UnitDetails", new { @area = "Administration" })" class="btn-link"><i class="fa fa-edit"></i> Add</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 21 && c.IsEdit == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "UnitDetails", new { @area = "Administration" })" class="btn-link"><i class="fa fa-edit"></i> Edit</a>
+                        }
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 21 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("ViewDetails", "UnitDetails", new { @area = "Administration" })" class="btn-link"><i class="fa fa-eye"></i> View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Daily Log</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/icon-Daily Log.svg")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 22 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("DailyLogList", "UnitDetails", new { @area = "Administration" })" class="btn-link"><i class="fa fa-eye"></i>View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-xs-12 team-list">
+                    <div class="box float">
+                        <h4>Appointments</h4>
+                        <div class="img-box float">
+                            <img class="img-responsive" src="@Url.Content("~/Content/Images/appointments.png")" alt="" width="100" height="100" />
+                        </div>
+                        @if (Model.IsSuperAdmin || Model.lstPermission.Where(c => c.ModuleID == 27 && c.IsView == true).Count() > 0)
+                        {
+                            <a href="@Url.Action("List", "Appointments", new { @area = "TeamDashboard",LocalAuthorityCareID=new Guid(),IsAll=true,viewType="view" })" class="btn-link"><i class="fa fa-eye"></i>View</a>
+                        }
+                        <a href="javascript:void(0);" class="btn-link upload" style="visibility:hidden"><i class="fa fa-upload"></i> Upload external document</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {<link href="~/Content/App/dropzone/basic.css" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/App/dropzone/dropzone.css")" rel="stylesheet" />
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <style type="text/css">
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            margin-top: 150px;
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .left {
+                margin-top: 10px;
+            }
+
+
+            .banner-conn .right .btn-primary {
+                top: -20px;
+                position: relative;
+                margin-right: 15px;
+            }
+
+            .banner-conn .my-pro {
+                width: 150px;
+                /*height: auto;*/
+                margin: 0;
+                position: relative;
+                bottom: -30px;
+            }
+
+        .my-pro {
+            width: 150px;
+            height: 160px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn .my-pro img {
+            height: 100%;
+            width: 100%;
+            padding: 0px;
+            object-fit: cover;
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: capitalize;
+            color: #333333;
+        }
+
+        .modal-body {
+            height: 300px;
+            overflow: auto;
+        }
+
+        .box {
+            min-height:286px;
+        }
+    </style>
+
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/dropZone")
+
+}

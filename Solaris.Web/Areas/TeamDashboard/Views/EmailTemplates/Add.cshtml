@@ -1,0 +1,190 @@
+﻿@model Solaris.Modal.Models.EmailTemplateViewModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+@using (Html.BeginForm("Add", "EmailTemplates", FormMethod.Post))
+{
+    @Html.HiddenFor(c => c.templateDetails.ID)
+    <section>
+        <div class="main-banner">
+            <div class="container ">
+                <h1>Add email templates<br></h1>
+                <div class="right">
+                    <a href="@Url.Action("List", "EmailTemplates", new { area="TeamDashboard", @LocalAuthorityCareID = localAuthority.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to List</a>
+                </div>
+            </div>
+        </div>
+        <div class="myraw inner-content" style="padding-top:0px;">
+            <div class="container weekly-report">
+                <div class="right">
+                    <button type="submit" class="btn-primary clear btnsave">Save</button>
+                </div>
+                <div class="inner-forms float" style="margin-top:10px;">
+                    <div class="">
+                        @*<span class="seprator float"></span>*@
+                        <div class="col-sm-12 col-xs-12 left">
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12 left">
+                                    <div class="form-group">
+                                        <label>Template name</label>
+                                        @Html.TextBoxFor(c => c.templateDetails.TemplateName, new { @class = "form-control", @readonly = true })
+                                    </div>
+                                    @if (Model.templateDetails.TemplateType == 1)
+                                    {
+                                        <div class="form-group">
+                                            <label>To</label>
+                                            @Html.TextBoxFor(c => c.templateDetails.To, new { @class = "form-control required" })
+                                            @Html.ValidationMessageFor(c => c.templateDetails.To)
+                                        </div>
+                                    }
+                                    <div class="form-group" style="padding-top:25px;">
+                                        @Html.CheckBoxFor(c => c.templateDetails.Active)
+                                        <label>Active</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xs-12 left">
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        @Html.TextBoxFor(c => c.templateDetails.Subject, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.templateDetails.Subject)
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CC</label>
+                                        @Html.TextBoxFor(c => c.templateDetails.cc, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group;clearfix" style="width:100%;">
+                                    <table style="width:100%;">
+                                        <tr>
+                                            <td class="col-sm-9">@Html.TextAreaFor(m => m.EmailBody, new { @id = "editor", @class = "form-control", @style = "width: 100%; height: 400px", rows = "10", cols = "30" })</td>
+                                            <td class="form-list col-sm-3" style="overflow: auto;padding:0px;">
+                                                <div style="height:400px;overflow:scroll">
+                                                    <ul style="list-style: none;">
+                                                        @foreach (var data in Model.lstFields)
+                                                        {
+
+                                                            <li value="@data.Key">
+                                                                <label>@data.Key</label>
+                                                            </li>
+
+                                                        }
+
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary clear btnsave" style="display:inline-block">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+
+
+@section Styles
+{
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.default.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.common.min.css")" rel="stylesheet" />
+    <style type="text/css">
+        .form-list {
+            width: 20%;
+            border: 1px solid black;
+            border-radius: 5px;
+            float: left;
+            height: 400px;
+            margin-left: 10px;
+            top: 0;
+            width: 100%;
+        }
+
+            .form-list li {
+                padding-left: 10px;
+                line-height: 25px;
+            }
+
+                .form-list li:hover {
+                    background-color: whitesmoke;
+                    cursor: pointer;
+                }
+
+        .k-tool-icon {
+            background-image: url('@Url.Content("~/Content/Images/sprite.png")');
+        }
+    </style>
+}
+
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts/Plugins/Kendo/kendo.all.min.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#editor").kendoEditor({
+                tools: [
+                    "bold",
+                    "italic",
+                    "underline",
+                    "strikethrough",
+                    "justifyLeft",
+                    "justifyCenter",
+                    "justifyRight",
+                    "justifyFull",
+                    "insertUnorderedList",
+                    "insertOrderedList",
+                    "indent",
+                    "outdent",
+                    "createLink",
+                    "unlink",
+                    //"insertImage",
+                    //"insertFile",
+                    "subscript",
+                    "superscript",
+                    "createTable",
+                    "addRowAbove",
+                    "addRowBelow",
+                    "addColumnLeft",
+                    "addColumnRight",
+                    "deleteRow",
+                    "deleteColumn",
+                    "viewHtml",
+                    "formatting",
+                    "cleanFormatting",
+                    "fontName",
+                    "fontSize",
+                    "foreColor",
+                    "backColor",
+                    "print"
+                ]
+            });
+            if ('@Model.viewType' == "view") {
+                $("input,textarea,select").prop('disabled', true);
+                $(".btnsave").hide();
+                $($('#editor').data().kendoEditor.body).attr('contenteditable', false)
+            }
+        });
+
+        $('.form-list li').on('dblclick', function () {
+            if ('@Model.viewType' != "view") {
+                var element = $("#form-list li");
+                var editor = $("#editor").data("kendoEditor");
+                var fieldName = '{' + $(this).text().trim() + '}';
+                editor.exec("inserthtml", { value: fieldName });
+
+            }
+
+            //$("#FieldWithResList option:selected").removeAttr("selected");
+        });
+    </script>
+}
+

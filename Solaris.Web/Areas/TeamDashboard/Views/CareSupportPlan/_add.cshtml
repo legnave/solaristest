@@ -1,0 +1,273 @@
+﻿@model Solaris.Modal.Models.CareSupportPlanAddModel
+@using Solaris.Web.Helpers;
+<div class="inner-forms float" style="margin-top:10px;">
+    @*@using (Html.BeginForm("Add", "CareSupportPlan", FormMethod.Post, new { @id = "frmSupportPlan" }))*@
+    @using (Ajax.BeginForm("Add", "CareSupportPlan", new AjaxOptions
+    {//GetPatients is name of method in PatientController
+        InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+        OnSuccess = "callback(data);"
+        //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+    }, new { @id = "frmSupportPlan" }))
+    {
+        @Html.HiddenFor(c => c.CareSupportPlanDetails.ID)
+        @Html.HiddenFor(c => c.CareSupportPlanDetails.LocalAuthorityCareID)
+        @Html.HiddenFor(c => c.LocalAthorityCareID)
+        @Html.HiddenFor(c => c.IsTargetExist)
+        @Html.HiddenFor(c => c.CareSupportPlanDetails.IsPublish, new { @id = "hdnIsPublish" })
+        <div class="border-box">
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Name of child</label>
+                    @Html.TextBoxFor(c => c.CareSupportPlanDetails.NameOfChild, new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(c => c.CareSupportPlanDetails.NameOfChild)
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Created by</label>
+                    @Html.TextBoxFor(c => c.CareSupportPlanDetails.FullName, new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(c => c.CareSupportPlanDetails.FullName)
+                </div>
+
+            </div>
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Creation date</label>
+                    @Html.TextBoxFor(c => c.CareSupportPlanDetails.CreatedDate, "{0:d}", new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(c => c.CareSupportPlanDetails.CreatedDate)
+                </div>
+            </div>
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Placement date</label>
+                    @Html.TextBoxFor(c => c.CareSupportPlanDetails.PlacementDate, "{0:d}", new { @class = "form-control required datepicker", @id = "txtPlacementDate", autocomplete = "off" })
+                    @Html.ValidationMessageFor(c => c.CareSupportPlanDetails.PlacementDate)
+                </div>
+            </div>
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Allocated keyworker</label>
+                    @Html.TextBoxFor(c => c.CareSupportPlanDetails.AllocatedKeyWorker, new { @class = "form-control" })
+
+                </div>
+                <div class="form-group" style="line-height:50px;">
+                    <div class="col-sm-12">
+                        <label>What type of placement is this?</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsInitital2, new { @class = "i-checks" })
+                        <label>Emergency placement</label>
+                    </div>
+                    <div class="col-sm-6" style="padding-left:0px;">
+                        @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsUpdated2, new { @class = "i-checks" })
+                        <label>Planned</label>
+                    </div>
+                </div>
+                <div class="form-group" style="line-height:20px;">
+                    <div class="col-sm-12">
+                        <label>&nbsp;</label>
+                    </div>
+                </div>
+                @*<div class="form-group" style="line-height:50px;">
+                        <div class="col-sm-12">
+                            @Html.CheckBoxFor(c => c.CareSupportPlanDetails.IsDefault, new { @class = "i-checks" })
+                            <label>Is Default Report</label>
+                        </div>
+                    </div>*@
+            </div>
+            <div class="col-sm-6 col-xs-12">
+                <div class="form-group">
+                    <label>Date of next care/support plan review.</label>
+                    @Html.TextBoxFor(c => c.CareSupportPlanDetails.NextDateOfReview, "{0:d}", new { @class = "form-control required" })
+                    @Html.ValidationMessageFor(c => c.CareSupportPlanDetails.NextDateOfReview)
+                </div>
+            </div>
+        </div>
+
+        <h3>Placement Overview</h3>
+        <div class="border-box">
+            <div class="col-sm-12 col-xs-12 left">
+                <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                    <strong>Staff guide:</strong>
+                    Please describe the current needs and plans to improve better outcomes in this area of development.
+                </div>
+                <div class="form-group">
+                    @Html.TextAreaFor(c => c.CareSupportPlanDetails.PlacementOverview, new { @class = "form-control datalimit", rows = "3", maxlimit = "600" })
+                    <div class="note-error float" style="margin-top:0px;border-top:none">
+                        <h6>Maximum 600 words</h6>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        {
+            for (int i = 0; i < Model.lstTargetDetails.Count; i++)
+            {
+                @*<div @Html.Raw(Model.lstTargetDetails[i].ProgressionTargetsTypeID == 9 || Model.lstTargetDetails[i].ProgressionTargetsTypeID == 10 ? "style='display:none'" : "")>*@
+                <div>
+                    <h3>@Model.lstTargetDetails[i].Name</h3>
+                    <div class="border-box">
+                        <div class="col-sm-12 col-xs-12 left">
+                            <div class="note-error float" style="margin-top:0px;border-top:none;border-bottom:1px dashed rgba(0, 0, 0, 0.35);padding-bottom:10px;color:black;">
+                                <strong>Staff guide:</strong>
+                                @*Please describe the current needs and plans to improve better outcomes in this area of development.*@
+                                Please list barriers that  may prevent the client from achieving the self -  development targets and what measures of support to be taken to achieve them.
+                            </div>
+                            <div class="form-group">
+
+                                @Html.HiddenFor(c => c.lstTargetDetails[i].ID)
+                                @Html.HiddenFor(c => c.lstTargetDetails[i].ProgressionTypeID)
+                                @Html.HiddenFor(c => c.lstTargetDetails[i].ProgressionTargetsTypeID)
+                                @Html.TextAreaFor(c => c.lstTargetDetails[i].Description, new { @class = "form-control inputlimit", rows = "3" })
+                                <div class="note-error float" style="margin-top:0px;border-top:none">
+                                    <h6>Maximum 600 words</h6>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-sm-6 col-xs-12 left" style="margin-top:20px">
+                            <div class="form-group">
+                                <label>Score out of 10 at start of placement</label>
+                                @Html.TextBoxFor(c => c.lstTargetDetails[i].ScoreAtPlacement, new { @class = "form-control ptogrss-targets" })
+                                @*@if (!Model.IsTargetExist || 1 == 1)
+                                    {
+                                        @Html.ValidationMessageFor(c => c.lstTargetDetails[i].ScoreAtPlacement)
+                                    }*@
+                                @Html.ValidationMessageFor(c => c.lstTargetDetails[i].ScoreAtPlacement)
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12 left" style="margin-top:20px">
+                            <div class="form-group">
+                                <label>Target score for next 3 months</label>
+                                @Html.TextBoxFor(c => c.lstTargetDetails[i].ThreeMonthTarget, new { @class = "form-control ptogrss-targets" })
+                                @*@if (!Model.IsTargetExist || 1 == 1)
+                                    {
+                                        @Html.ValidationMessageFor(c => c.lstTargetDetails[i].ThreeMonthTarget)
+                                    }*@
+                                @Html.ValidationMessageFor(c => c.lstTargetDetails[i].ThreeMonthTarget)
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        <h3>Health registration / examination</h3>
+        <div class="border-box">
+            <table class="table" id="Health_Examination">
+                <tr>
+                    <th class="col-lg-4">Appointment date</th>
+                    <th class="col-lg-4">Appointment type</th>
+                    <th class="col-lg-4">
+                        Status
+                        <div style="float:right"><span class="fa fa-plus-square-o" onclick="AddRow('1')" style="cursor:pointer;font-size:30px;" title="Add More"></span></div>
+                    </th>
+                </tr>
+                @{
+                    for (int i = 0; i < Model.lstHealthRegistration.Count(); i++)
+                    {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(c => c.lstHealthRegistration[i].ID)
+                                @Html.TextBoxFor(c => c.lstHealthRegistration[i].AppointmentDate, "{0:d}", new { @class = "form-control datepickers", autocomplete = "off" })
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(c => c.lstHealthRegistration[i].AppointmentType, new SelectList(Model.lstAppointmentType, "Value", "Name", Model.lstHealthRegistration[i].AppointmentType), new { @class = "form-control" })
+                                @*<select class="form-control" name="@Html.NameFor(c=>c.lstHealthRegistration[i].AppointmentType)">
+                                        <option value="Dental">Dental</option>
+                                        <option value="GP registration">GP Registration</option>
+                                        <option value="Optician">Optician</option>
+                                    </select>*@
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(c => c.lstHealthRegistration[i].Status, new SelectList(Model.lstAppintmentStatus, "Value", "Name", Model.lstHealthRegistration[i].Status), new { @class = "form-control" })
+                                @*<select class="form-control" name="@Html.NameFor(c=>c.lstHealthRegistration[i].Status)">
+                                        <option value="Completed">Completed</option>
+                                        <option value="Scheduled">Scheduled</option>
+                                        <option value="Rescheduled">Rescheduled</option>
+                                    </select>*@
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+        <h3>Education/training enrolment</h3>
+        <div class="border-box" style="margin-bottom:10px;">
+            <table class="table" id="Education_Enrollment">
+                <tr>
+                    <th class="col-lg-4">Appointment date</th>
+                    <th class="col-lg-4">Course for enrolment & name of college/school</th>
+                    <th class="col-lg-4">
+                        Status
+                        <div style="float:right"><span class="fa fa-plus-square-o" onclick="AddRow('2')" style="cursor:pointer;font-size:30px;" title="Add More"></span></div>
+                    </th>
+                </tr>
+                @{
+                    for (int i = 0; i < Model.lstEducationEntrollment.Count(); i++)
+                    {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(c => c.lstEducationEntrollment[i].ID)
+                                @Html.TextBoxFor(c => c.lstEducationEntrollment[i].AppointmentDate, "{0:d}", new { @class = "form-control datepickers", autocomplete = "off" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(c => c.lstEducationEntrollment[i].CourseForEntrollment, new { @class = "form-control" })
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(c => c.lstEducationEntrollment[i].Status, new SelectList(Model.lstAppintmentStatus, "Value", "Name", Model.lstEducationEntrollment[i].Status), new { @class = "form-control" })
+                                @*<select class="form-control" name="@Html.NameFor(c=>c.lstEducationEntrollment[i].Status)">
+                                        <option value="Completed">Completed</option>
+                                        <option value="Scheduled">Scheduled</option>
+                                        <option value="Rescheduled">Rescheduled</option>
+                                    </select>*@
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+        @*<h3>What are the identified barriers to the child/YP's self-care and personal development?</h3>
+            <div class="border-box">
+                <div class="col-sm-12 col-xs-12 left">
+                    <div class="form-group">
+                        @Html.TextAreaFor(c => c.CareSupportPlanDetails.IndentifiedBarriers, new { @class = "form-control datalimit", rows = "3", maxlimit = "600" })
+                    </div>
+                </div>
+                <div class="note-error float">
+                    <h6>Maximum 600 words</h6>
+                </div>
+
+            </div>
+            <h3>What measures are planned to mitigate or overcome these barriers?</h3>
+                        <div class="border-box">
+                            <div class="col-sm-12 col-xs-12 left">
+                                <div class="form-group">
+                                    @Html.TextAreaFor(c => c.CareSupportPlanDetails.OvercomeBarriers, new { @class = "form-control datalimit", rows = "3", maxlimit = "600" })
+                                </div>
+                            </div>
+                            <div class="note-error float">
+                                <h6>Maximum 600 words</h6>
+                            </div>
+
+                        </div>*@
+        if (Model.type != "view")
+        {
+            <button type="submit" class="btn-primary" style="margin-top:10px;display:inline-block">Save</button>
+        }
+        //if ((UserSession.userDetails.IsSuperAdmin || Convert.ToBoolean(ViewBag.IsPublish) == true) && Model.type != "view" && (!Model.CareSupportPlanDetails.IsPublish.HasValue || (Model.CareSupportPlanDetails.IsPublish.HasValue && !Model.CareSupportPlanDetails.IsPublish.Value)))
+        if (Model.type != "view" && (UserSession.userDetails.IsSuperAdmin || Convert.ToBoolean(ViewBag.IsPublish) == true))
+        {
+            <button type="button" class="btn-primary" onclick="PublishForm();" style="display:inline-block">Publish</button>
+        }
+    }
+
+</div>
+

@@ -1,0 +1,51 @@
+﻿@model Solaris.Modal.Models.AppointmentAddModel
+@using Solaris.Web.Helpers;
+<div class="table-responsive" style="overflow-x:initial">
+    <table class="table" style="width:100%;">
+        <thead>
+            <tr>
+                <th style="width:10%;text-align:left;padding:5px;border-bottom:solid black 1px">Date</th>
+                <th style="width:10%;text-align:left;padding:5px;border-bottom:solid black 1px">Time</th>
+                <th style="width:20%;text-align:left;padding:5px;border-bottom:solid black 1px">Title</th>
+                <th style="width:20%;text-align:left;padding:5px;border-bottom:solid black 1px">Appointment with who?</th>
+                <th style="width:10%;text-align:left;padding:5px;border-bottom:solid black 1px">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                if (Model != null && Model.AppointmentList.Count() > 0)
+                {
+                    foreach (var data in Model.AppointmentList)
+                    {
+                        <tr>
+                            <td style="padding:5px;border-bottom:solid black 1px">@data.Date.ToString("d")</td>
+                            <td style="padding:5px;border-bottom:solid black 1px">@data.Date.ToString("HH:mm")</td>
+                            <td style="padding:5px;border-bottom:solid black 1px">@data.Title</td>
+                            <td style="padding:5px;border-bottom:solid black 1px">@data.AppointmentWithWho</td>
+                            <td style="padding:5px;border-bottom:solid black 1px">
+                                @if (data.Type == 2)
+                                {
+                                    @Html.Raw("Attended")
+                                }
+                                else if (data.Type == 3)
+                                {
+                                    @Html.Raw("Missed")
+                                }
+                                else if (data.Type == 4)
+                                {
+                                    @Html.Raw("Deliberately Missed")
+                                }
+                                else
+                                {
+                                    @Html.Raw("Booked")
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                }
+            }
+        </tbody>
+    </table>
+</div>
+

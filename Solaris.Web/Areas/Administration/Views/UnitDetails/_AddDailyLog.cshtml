@@ -1,0 +1,61 @@
+﻿@model Solaris.Modal.Models.DailyLogAddModel
+
+@Html.HiddenFor(c => c.dailyLog.ID, new { @id = "hdnLogID" })
+@Html.HiddenFor(c => c.dailyLog.IsPublish, new { @id = "hdnIsPublish" })
+@Html.HiddenFor(c => c.dailyLog.LocalAuthorityCareID, new { @id = "hdnLocalAuthorityCareID" })
+<div class="col-sm-12 col-xs-12 left">
+    <div class="row">
+        <div class="form-group" style="text-align:right">
+            <div class="form-check">
+                <label>
+                    @*<input type="hidden" name="dailyLog.IsRelevent" />
+                        <input name="dailyLog.IsRelevent" checked="" type="checkbox" id="chkLogRelevent"/>*@
+                    @Html.CheckBoxFor(c => c.dailyLog.IsRelevent, new { @class = "i-checks" })
+                    <span class="label-text">Relevant info for weekly report?</span>
+                </label>
+            </div>
+        </div>
+        @*<div class="form-group">
+                <label>Local Care Authority Name</label>
+                @Html.DropDownListFor(c => c.dailyLog.LocalAuthorityCareID,Model.LocalAuthorityCareList,"Select", new { @class = "form-control required",@id="ddlLocalAuthorityList" })
+                @Html.ValidationMessageFor(c => c.dailyLog.LocalAuthorityCareID)
+            </div>*@
+        @*<div class="form-group">
+            <label>Name</label>
+            @Html.TextBoxFor(c => c.dailyLog.LogName, new { @class = "form-control required", @id = "txtLogName" })
+            @Html.ValidationMessageFor(c => c.dailyLog.LogName)
+        </div>*@
+        @*<div class="form-group">
+            <label>Time Stamp</label>
+            @Html.TextBoxFor(c => c.dailyLog.LogDate, new { @class = "form-control required", @id = "txtLogDate" })
+            @Html.ValidationMessageFor(c => c.dailyLog.LogDate)
+        </div>*@
+        <div class="form-group">
+            <label>Staff on duty</label>
+            @Html.TextBoxFor(c => c.dailyLog.StaffOnDuty, new { @class = "form-control", @id = "txtStaffOnDuty" })
+            @Html.ValidationMessageFor(c => c.dailyLog.StaffOnDuty)
+        </div>
+        <div class="form-group">
+            <label>Information</label>
+            @Html.TextAreaFor(c => c.dailyLog.Description, new { @class = "form-control required", @id = "txtDescription" })
+            @Html.ValidationMessageFor(c => c.dailyLog.Description)
+        </div>
+        <div class="note-error float">
+            <strong>Staff guide:</strong>
+            If the information is significant as content to be included in the weekly report please click the button above. The information will be highlighted and used as part of the weekly report. Such information includes activities that affect the skills development, credit to the YPs development, breach of rules or licence, missing incident, misconduct, injury or illness.
+        </div>
+        @if (Model.dailyLog.ID == 0)
+        {
+            if ((!Model.dailyLog.IsPublish.HasValue || (Model.dailyLog.IsPublish.HasValue && !Model.dailyLog.IsPublish.Value)))
+            {
+                <button type="submit" class="btn-primary clear" id="btnSave">Save</button>
+            }
+            if ((!Model.dailyLog.IsPublish.HasValue || (Model.dailyLog.IsPublish.HasValue && !Model.dailyLog.IsPublish.Value)))
+            {
+                <button type="button" id="btnPublish" class="btn-primary clear" onclick="PublishForm();">Publish</button>
+            }
+            @*<button type="button" class="btn-primary" id="btnCancel" onclick="window.location.href='/Home/LocalAuthorityCareList?localAuthorityID=1'">Cancel</button>*@
+        }
+    </div>
+</div>
+

@@ -1,0 +1,79 @@
+﻿@using Solaris.Web.Helpers;
+@model List<Solaris.DAL.EmailTemplatesGet_Result>
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Email template list</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                  <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-2">Name</th>
+                                        <th class="col-sm-2">To</th>
+                                        <th class="col-sm-2">Subject</th>
+                                        <th class="col-sm-2">CC</th>
+                                        <th class="col-sm-2">Active</th>
+                                        <th class="col-sm-2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.Count() > 0)
+                                        {
+                                            foreach (var data in Model)
+                                            {
+                                                <tr>
+                                                    <td>@data.TemplateName</td>
+                                                    <td>@data.To</td>
+                                                    <td>@data.Subject</td>
+                                                    <td>@data.cc</td>
+                                                    <td>@data.Active</td>
+                                                    <td>
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 19 && c.IsEdit == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("Add", "EmailTemplates", new { @ID = data.ID, viewType = "edit" })">Edit</a> |
+                                                            </text>
+                                                        }
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 19 && c.IsView == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("Add", "EmailTemplates", new { @ID = data.ID, viewType = "view" })">View</a>
+                                                            </text>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="4" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

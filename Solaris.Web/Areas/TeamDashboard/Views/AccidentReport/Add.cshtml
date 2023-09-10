@@ -1,0 +1,595 @@
+﻿@model Solaris.Modal.Models.AccidentReportViewModels
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+<section>
+    @*<div class="main-banner">
+            <div class="container">
+                <h1>Incident Report</h1>
+                <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to team Dashboard</a>
+
+            </div>
+        </div>*@
+    <div class="main-banner1" style="padding:10px;">
+        <div class="container">
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial">Accident report</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + Model.localAuthorityDetails.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@Model.localAuthorityDetails.Name</h1>
+                </div>
+                <div class="right">
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Photo)?"/content/images/sample.jpg":"/content/images/LocalAuthorityPhoto/" + Model.localAuthorityDetails.Photo) " class="img-responsive" alt="" />
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="myraw inner-content" style="padding-top:0px;">
+        <input type="hidden" id="hdnIsAutoSave" value="false" />
+        <div class="container">
+            <div class="right">
+                <a href="#" class="btn-primary shadownone" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                <a href="@Url.Action("GeneratePDF", "Print", new {area="", @ID = Model.accidentReportDetails.NewID, LocalAuthorityCareID = Model.LocalAuthorityCareID,type=Convert.ToInt32(enumReportType.AccidentReport)})" class="btn-primary clear"><i class="fa fa-download"></i> Download</a>                
+                @if (Model.accidentReportDetails != null && Model.accidentReportDetails.ID > 0)
+                {
+                    if (Model.viewType == "view")
+                    {
+                        <a href="#" class="btn-primary shadownone" onclick="print();"><i class="fa fa-print"></i> Print</a>
+                    }
+                }
+                @if ((UserSession.userDetails.IsSuperAdmin || Model.IsPublish) && Model.viewType != "view")
+                {
+                    <button type="button" class="btn-primary clear" onclick="PublishForm();">Publish</button>
+                }
+                @if (Model.viewType != "view")
+                {
+                    <button type="submit" class="btn-primary clear" onclick="SubmitForm('Save');">Save</button>
+                    @*<button type="submit" class="btn-primary clear" onclick="SubmitForm('New');">Save And New</button>*@
+                }
+
+            </div>
+            @if (Model.viewType == "view")
+            {
+                @Html.Partial("_Print", Model)
+            }
+            else
+            {
+                @Html.Partial("_Add", Model)
+            }
+        </div>
+    </div>
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "AccidentReport", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                @Html.HiddenFor(c => c.accidentReportDetails.ID)
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.LocalAuthorityCareID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                @Html.TextBoxFor(c => c.ToEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.ToEmail)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="UploadImageModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <form id="frmUploadImage">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Upload image</h4>
+                </div>
+                <div class="modal-body" style="height:300px">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <input type="hidden" id="hdnUpoadID" />
+                            <div class="form-group">
+                                <label>Image title</label>
+                                <input id="txtImageTitle" type="text" class="form-control required" name="ImageTitle" />
+                                @Html.ValidationMessage("ImageTitle")
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Image</label>
+                                <div id="LogoFileDropzone" class="dropzone text-center dz-clickable" tabindex="5">
+                                    <div id="ImageFilePreview" class="dropzone-previews"></div>
+                                    <div class="dz-message" data-dz-message=""><span>Upload file here</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" onclick="SaveUploadedImage()">Save</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">View Images</h4>
+            </div>
+            <div class="modal-body" style="height:400px;">
+                <img id="image-gallery-image" class="img-responsive" src="~/Content/images/image2.jpg">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary float-left" id="show-previous-image">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <button type="button" id="show-next-image" class="btn btn-secondary float-right">
+                    <i class="fa fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <link href="~/Content/App/dropzone/dropzone.css" rel="stylesheet" />
+    <style type="text/css">
+        .profile-creator .pull-left .form-group.full-width, .form-group.full-width {
+            width: 100%;
+        }
+
+        .full-width {
+            float: left;
+            width: 100%;
+        }
+
+
+
+
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            margin-top: 150px;
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .left {
+                margin-top: 10px;
+            }
+
+
+            .banner-conn .right .btn-primary {
+                top: -20px;
+                position: relative;
+                margin-right: 15px;
+            }
+
+            .banner-conn .my-pro {
+                width: 150px;
+                /*height: auto;*/
+                margin: 0;
+                position: relative;
+                bottom: -15px;
+            }
+
+        .my-pro {
+            width: 150px;
+            height: 150px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn .my-pro img {
+            height: 100%;
+            width: 100%;
+            padding: 0px;
+            object-fit: cover;
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: none;
+            color: #333333;
+        }
+
+        #image-gallery-image {
+            margin: 0 auto;
+            height: 100%;
+        }
+
+        div.gallery {
+            border: 1px solid #ccc;
+        }
+
+            div.gallery:hover {
+                border: 1px solid #777;
+            }
+
+            div.gallery img {
+                width: 100%;
+                height: 250px;
+                border-bottom: 1px solid #ccc;
+                padding: 10px;
+            }
+
+        div.desc {
+            padding: 10px;
+            text-align: center;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .responsive {
+            padding: 0 10px;
+            float: left;
+            width: 25%;
+        }
+
+        @@media only screen and (max-width: 700px) {
+            .responsive {
+                width: 49.99999%;
+                margin: 6px 0;
+            }
+        }
+
+        @@media only screen and (max-width: 500px) {
+            .responsive {
+                width: 100%;
+            }
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .thumbnail {
+            margin-bottom: 0PX !important;
+        }
+    </style>
+}
+
+@section Scripts{
+    <script src="@Url.Content("~/Scripts/jquery-ui.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/dropZone")
+    <script type="text/javascript">
+        var commentType = "AccidentReport";
+        var reportLink = window.location.href;
+        var reportContent = $("#accidentReportDetails_DateOfIncident").val();
+        Dropzone.autoDiscover = false;
+        $('#LogoFileDropzone').dropzone({
+            url: "@Url.Action("UploadPhotos", "File", new { type = 9,area="" })",
+            autoProcessQueue: true,
+            addRemoveLinks: false,
+            maxFiles: 3,
+            maxFilesize: 100, // Unit : MB
+            parallelUploads: 1,
+            uploadMultiple: false,
+            dictRemoveFile: 'Remove File',
+            dictCancelUpload: 'Cancel Upload',
+            dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+            init: function () {
+                attachmentDropzone = this;
+                this.on("addedfile", function (file) {
+                    if (this.files.length) {
+                        var _i, _len, _ref = this.files.slice();
+                        for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                        {
+                            if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                this.removeFile(_ref[_i]);
+                            }
+                        }
+                    }
+
+                    if (this.files.length > this.options.maxFiles) {
+                        this.removeFile(file);
+                        return false;
+                    }
+                    // check for size
+                    var filecount = this.files.length - 1;
+                    var ext = this.files[filecount].name.split('.').pop();
+                    if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                        alert('Please upload valid file.');
+                        this.removeFile(file);
+                        return false;
+                    }
+                    else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                        alert('File size in increased.' + file.name);
+                        this.removeFile(file);
+                        return false;
+                    }
+
+                });
+                this.on("removedfile", function (file) {
+
+                    $("#hdnLogo").val("");
+                });
+            },
+            success: function (file, response) {
+                $(".disabledbtn").prop("disabled", false);
+                file.previewElement.classList.add("dz-success");
+                var len = $("#imgUploaded").find(".images").length;
+                if (response != undefined) {
+                    for (var i = 0; i < response.data.length; i++) {
+                        var obj = response.data[i];
+                        FileName = response.data[i].FileName;
+                        OriginalFileName == response.data[i].OriginalFileName;
+                        //$("#imgUploaded").append('<div class="images"><input name="lstImageDetails[' + len + '].FileName" type="hidden" value="' + obj.FileName + '"><input name="lstImageDetails[' + len + '].OriginalFileName" type="hidden" value="' + obj.OriginalFileName + '"></div>');
+                        len = len + 1;
+                    }
+                }
+            }
+        });
+
+        $(document).ready(function () {
+            $("#accidentReportDetails_DateOfIncident").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false }).datetimepicker("setDate", new Date());
+            $(".date_picker").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false }).datetimepicker("setDate", new Date());
+            $(".date_picker").datetimepicker("setDate", new Date());
+            if ('@Model.viewType' == "view") {
+                IsViewMode = true;
+                $("#frmAccidentReport input,#frmAccidentReport textarea").prop('disabled', true);
+            }
+            SaveDataWithInterval();
+        });
+
+        function PublishForm() {
+            if ($("#frmAccidentReport").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#hdnIsAutoSave").val("false");
+                $("#frmAccidentReport").submit();
+            }
+        }
+
+        function SubmitForm(actionType) {
+            $("#hdnActionType").val(actionType);
+            $("#hdnIsAutoSave").val("false");
+            $("#frmAccidentReport").submit();
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "AccidentReport", new {area= "TeamDashboard",ID=Model.accidentReportDetails.NewID, LocalAuthorityCareID=Model.LocalAuthorityCareID, viewType="print"}))', '_blank');
+            win.focus();
+        }
+
+        function OpenImageUploadModel(ctype) {
+            $("#UploadImageModal").modal("show");
+            $("#hdnUpoadID").val(ctype);
+            Dropzone.forElement('#LogoFileDropzone').removeAllFiles(true);
+            FileName = "";
+            OriginalFileName = "";
+            $("#txtImageTitle").val($("#hdnFilleTitle" + ctype).val());
+        }
+
+        function SaveUploadedImage() {
+            if ($("#frmUploadImage").valid()) {
+                var upid = $("#hdnUpoadID").val();
+                if (FileName) {
+                    $("#hdnFileName" + upid).val(FileName);
+                    $("#hdnOriginalFileName" + upid).val(OriginalFileName);
+                    $("#hdnFileName" + upid).closest(".responsive").find("img").attr("src", "/Content/Images/AccidentReport/" + FileName);
+                    $("#hdnFileName" + upid).closest(".responsive").find("i").show();
+
+                }
+                $("#hdnFilleTitle" + upid).val($("#txtImageTitle").val());
+                $("#hdnFileName" + upid).closest(".responsive").find(".desc").text($("#txtImageTitle").val());
+                $("#UploadImageModal").modal("hide");
+                Dropzone.forElement('#LogoFileDropzone').removeAllFiles(true);
+                FileName = "";
+                OriginalFileName = "";
+            }
+        }
+
+        function RemoveImages(type) {
+            if (confirm('Are you sure you want to delete?')) {
+                $("#hdnFilleTitle" + type).val("");
+                $("#hdnFileName" + type).val("");
+                $("#hdnOriginalFileName" + type).val("");
+                $("#hdnFileName" + type).closest(".responsive").find(".desc").text("Add title of the image here");
+                $("#hdnFileName" + type).closest(".responsive").find("i").hide();
+                $("#hdnFileName" + type).closest(".responsive").find("img").attr("src", "/content/images/defaultimg.png");
+                FileName = "";
+                OriginalFileName = "";
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        let modalId = $('#image-gallery');
+        $(document)
+          .ready(function () {
+              loadGallery(true, 'a.thumbnail');
+          });
+
+        function disableButtons(counter_max, counter_current) {
+            $('#show-previous-image, #show-next-image')
+              .show();
+            if (counter_max === counter_current) {
+                $('#show-next-image')
+                  .hide();
+            } else if (counter_current === 1) {
+                $('#show-previous-image')
+                  .hide();
+            }
+        }
+
+
+
+        function loadGallery(setIDs, setClickAttr) {
+            let current_image,
+              selector,
+              counter = 0;
+
+            $('#show-next-image, #show-previous-image')
+              .click(function () {
+                  if ($(this)
+                    .attr('id') === 'show-previous-image') {
+                      current_image--;
+                  } else {
+                      current_image++;
+                  }
+
+                  selector = $('[data-image-id="' + current_image + '"]');
+                  updateGallery(selector);
+              });
+
+            function updateGallery(selector) {
+                let $sel = selector;
+                current_image = $sel.data('image-id');
+                $('#image-gallery-title')
+                  .text($sel.data('title'));
+                $('#image-gallery-image')
+                  .attr('src', $sel.data('image'));
+                disableButtons(counter, $sel.data('image-id'));
+            }
+
+            if (setIDs == true) {
+                $('[data-image-id]')
+                  .each(function () {
+                      counter++;
+                      $(this)
+                        .attr('data-image-id', counter);
+                  });
+            }
+            $(setClickAttr)
+              .on('click', function () {
+                  updateGallery($(this));
+              });
+        }
+        //});
+
+        // build key actions
+        $(document)
+          .keydown(function (e) {
+              switch (e.which) {
+                  case 37: // left
+                      if ((modalId.data('bs.modal') || {})._isShown && $('#show-previous-image').is(":visible")) {
+                          $('#show-previous-image')
+                            .click();
+                      }
+                      break;
+
+                  case 39: // right
+                      if ((modalId.data('bs.modal') || {})._isShown && $('#show-next-image').is(":visible")) {
+                          $('#show-next-image')
+                            .click();
+                      }
+                      break;
+
+                  default:
+                      return; // exit this handler for other keys
+              }
+              e.preventDefault(); // prevent the default action (scroll / move caret)
+          });
+
+        function callback(data) {
+            if (data.status == true) {
+                if ($("#hdnIsAutoSave").val() == "false") {
+                    if (IsAutoLogout === false) {
+                        window.location.href = '@Url.Action("List", "AccidentReport", new { area= "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })'
+                    }
+                    IsAutoLogout = false;
+                    //showAlert("success", data.message);
+                }
+                else {
+                    $("#accidentReportDetails_ID").val(data.id);
+                }
+            }
+            else {
+                showAlert("error", data.message);
+            }
+        }
+
+        function SubmitAutoSaveForm() {
+            if (IsViewMode == false) {
+                $("#frmAccidentReport").submit();
+            }
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+    </script>
+}

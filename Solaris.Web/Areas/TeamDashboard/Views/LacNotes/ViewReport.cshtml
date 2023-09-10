@@ -1,0 +1,173 @@
+﻿@model Solaris.DAL.LacNotesGet_Result
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "ViewReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>LAC Notes</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.LocalCareAuthorityID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+
+            @*<img src="~/Content/Images/logo.png" class="img-responsive right" alt="" />*@
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="right">
+                    <a href="#" class="btn-primary " onclick="print();"><i class="fa fa-print"></i> Print</a>
+                    <a href="#" class="btn-primary clear" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+
+                </div>
+            </div>
+            <div class="row">
+                <form class="float">
+                    <span class="seprator float"></span>
+                    <div class="profile-creator float lac-report">
+                        <div class="col-sm-12 col-xs-12 pull-left">
+                            <div class="form-group  full-width">
+                                <label>Name Of Child</label>
+                                <label class="form-control" disabled>@UserSession.Current.Name</label>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Date:</label>
+                                <p class="form-control" id="spnReportContent">@Model.ReportDate.ToString("d")</p>
+                            </div>
+                            @*<div class="form-group full-width">
+                                    <label class="full-width">Report Due Date:</label>
+                                    <p class="form-control" id="spnReportContent">@Html.Raw(Model.ReportDueDate.HasValue?Model.ReportDueDate.Value.ToString("d"):"-") </p>
+                                </div>*@
+                            <div class="form-group full-width">
+                                <label class="full-width">Staff Involved</label>
+                                <p class="form-control">@Model.StaffInvolved</p>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Care Professionals Involved</label>
+                                <p class="form-control">@Model.CareProfessionalInvolved</p>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Details of LAC Review</label>
+                                <p class="form-control">@Model.DetailsOfLacReview</p>
+                            </div>
+                            @*<span class="seprator float"></span>*@
+                            @*<div class="form-group full-width">
+                                    <h3>Authorised Comments</h3>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Name</label>
+                                    <p class="form-control">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+                                </div>
+                                <div class="form-group right">
+                                    <label class="full-width">Job Title</label>
+                                    <p class="form-control">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+                                </div>
+                                <div class="form-group left">
+                                    <label class="full-width">Organisation</label>
+                                    <p class="form-control">Lorem ipsum dolor sit amet, consectetur adipiscing elit consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                                </div>*@
+                        </div>
+                    </div>
+                </form>
+            </div>
+            @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email Report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "LACNotes", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+            <input id="hdnSearchDatess" name="logDate" type="hidden">
+            <div class="modal-body" style="height:150px;">
+                <div class="col-sm-12 col-xs-12 left">
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Email ID</label>
+                            <input name="ToEmail" type="text" class="form-control required" />
+                            @Html.ValidationMessage("ToEmail")
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-default">Send</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<style type="text/css">
+    .seprator .form-group:nth-child(2n) {
+        float: right;
+    }
+
+    .full-width {
+        /*float: left;*/
+        width: 100% !important;
+    }
+
+    .clear {
+        float: left;
+        clear: both;
+        display: inline-block;
+    }
+
+    p.form-control {
+        line-height: 160%;
+        border-left: 0;
+        border-top: 0;
+        border-right: 0;
+        border-radius: 0;
+        height: auto;
+        padding: 0;
+        width: auto;
+        display: inline-block;
+        vertical-align: middle;
+        float: none;
+        border: none;
+        margin: 0px;
+        font-weight: 500;
+    }
+</style>
+
+@section Scripts{
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    
+    <script type="text/javascript">
+        var commentType = "LacNotes";
+        var reportLink = window.location.href;
+        var reportContent = $("#spnReportContent").text();
+
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "LacNotes", new {area= "TeamDashboard", LocalAuthorityCareID = Model.LocalCareAuthorityID, viewType="print"}))', '_blank');
+            win.focus();
+        }
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+        }
+    </script>
+}

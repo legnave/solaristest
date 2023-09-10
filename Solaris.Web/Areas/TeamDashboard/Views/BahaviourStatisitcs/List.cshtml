@@ -1,0 +1,82 @@
+﻿@model Solaris.Modal.Models.BehaviourStatisticsViewModel
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>BEHAVIOUR STATISTICS</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = Model.LocalAuthorityCareID})" class="btn-primary right"><i class="fa fa-reply"></i> Return to Dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            Client Name
+                                        </td>
+                                        <td>
+                                            Bullaying Once
+                                        </td>
+                                        <td>
+                                            Bullaying Multiple
+                                        </td>
+                                        <td>Actions</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach (Solaris.DAL.BehaviourStatisticsGet_Result obj in Model.lstBehaviourStatisticsDetails)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Html.Raw(obj.ClientName)
+                                            </td>
+                                            <td>
+                                                @Html.Raw(obj.BullyingOnce)
+                                            </td>
+                                            <td>
+                                                @Html.Raw(obj.BullyingMultiple)
+                                            </td>
+
+                                            <td>
+                                                @if (obj.IsPublish == true)
+                                                {
+                                                    <a href="@Url.Action("Add", "BahaviourStatisitcs", new { @ID = obj.ID, LocalAuthorityCareID = obj.LocalAuthorityCareID, viewType = "view" })">View</a>
+
+                                                }
+                                                else
+                                                {
+                                                    <a href="@Url.Action("Add", "BahaviourStatisitcs", new { @ID = obj.ID, LocalAuthorityCareID = obj.LocalAuthorityCareID, viewType = "edit"})">Edit</a>
+                                                    <text>&nbsp;&nbsp;</text>
+                                                    <a href="@Url.Action("Add", "BahaviourStatisitcs", new { @ID = obj.ID, LocalAuthorityCareID = obj.LocalAuthorityCareID, viewType = "view"})">View</a>
+                                                }
+                                            </td>
+                                            @*<td>
+                                                    <input type="button" value="View" class="btn-link" onclick="window.location.href ='@Url.Action("Index","Assessment")?UserID=@(obj.UID)&Mode=0'"/>
+
+                                                </td>
+                                                <td>
+                                                    <input type="button" value="Edit" class="btn-link"  onclick="window.location.href='@Url.Action("Index","Assessment")?UserID=@(obj.UID)&Mode=1'" />
+                                                </td>*@
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

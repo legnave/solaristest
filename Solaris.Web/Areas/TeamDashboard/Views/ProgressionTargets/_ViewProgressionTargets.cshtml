@@ -1,0 +1,123 @@
+﻿@model Solaris.Modal.Models.ProgressionTargetAddModel
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th><h3>Skill Development</h3></th>
+                <th><h3>Score at start of placement</h3></th>
+                <th>
+                    <h3>
+                        @if (Model.ProgressionType == 1)
+                        {
+                            <text>Agreed 3 Months Target</text>
+                        }
+                        else if (Model.ProgressionType == 2)
+                        {
+                            <text>Agreed 6 Months Target</text>
+                        }
+                        else if (Model.ProgressionType == 3)
+                        {
+                            <text>Agreed 12 Months Target</text>
+                        }
+                    </h3>
+                </th>
+                <th><h3>Achieved Targets</h3></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var data in Model.lstProgressionTargets)
+            {
+                <tr>
+                    <td> @data.Name</td>
+                    <td>@Html.Raw(data.ScoreAtPlacement * 10)%</td>
+                    <td>
+                        @if (Model.ProgressionType == 1)
+                        {
+                            <text>@Html.Raw(data.ThreeMonthTarget * 10)%</text>
+                        }
+                        else if (Model.ProgressionType == 2)
+                        {
+                            <text>@Html.Raw(data.SixMonthTarget * 10)%</text>
+                        }
+                        else if (Model.ProgressionType == 3)
+                        {
+                            <text>@Html.Raw(data.TwelveMonthTarget * 10)%</text>
+                        }
+                    </td>
+                    <td>
+                        @if (data.TypeID == 1)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.PersonalHygieneScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 2)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.CookingScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 3)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.EmotionalWelbeingScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 4)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.SocialInteractionScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 5)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.PhysicalHealthScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 6)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.EmployementScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 7)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.KnowledgeOfLocalResourcesScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 8)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.EducationTrainingScore * 10)%</text>
+                        }
+                        else if (data.TypeID == 9)
+                        {
+                            <text>@Html.Raw(0 * 10)%</text>
+                        }
+                        else if (data.TypeID == 10)
+                        {
+                            <text>@Html.Raw(0 * 10)%</text>
+                        }
+                        else if (data.TypeID == 11)
+                        {
+                            <text>@Html.Raw(Model.weeklyReportScore.CoOperationCompilanceScore * 10)%</text>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total</td>
+                <td>@Html.Raw(Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count() > 0 ? ((Model.lstProgressionTargets.Sum(c => c.ScoreAtPlacement) * 10) / Model.lstProgressionTargets.Count()) : 0)%</td>
+                <td>
+                    @if (Model.ProgressionType == 1)
+                    {
+                        <text>@Html.Raw(Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count() > 0 ? ((Model.lstProgressionTargets.Sum(c => c.ThreeMonthTarget) * 10) / Model.lstProgressionTargets.Count()) : 0)%</text>
+                    }
+                    else if (Model.ProgressionType == 2)
+                    {
+                        <text>@Html.Raw(Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count() > 0 ? ((Model.lstProgressionTargets.Sum(c => c.SixMonthTarget) * 10) / Model.lstProgressionTargets.Count()) : 0)%</text>
+                    }
+                    else if (Model.ProgressionType == 3)
+                    {
+                        <text>@Html.Raw(Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count() > 0 ? ((Model.lstProgressionTargets.Sum(c => c.TwelveMonthTarget) * 10) / Model.lstProgressionTargets.Count()) : 0)%</text>
+                    }
+                </td>
+                <td>50%</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+<div class="chart-raw float">
+    <div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');">
+
+    </div>
+</div>

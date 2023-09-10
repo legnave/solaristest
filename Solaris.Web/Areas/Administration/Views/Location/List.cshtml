@@ -1,0 +1,65 @@
+﻿@model Solaris.Modal.Models.LocationDetailsDataModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Sites List</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sm-4">Location Name</th>
+                                        <th class="col-sm-2">City</th>
+                                        <th class="col-sm-2">Pincode</th>
+                                        <th class="col-sm-2">Phone No</th>
+                                        <th class="col-sm-2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.lstLocationDetails.Count() > 0)
+                                        {
+                                            foreach (var data in Model.lstLocationDetails)
+                                            {
+                                                <tr>
+                                                    <td>@data.Name</td>
+                                                    <td>@data.City</td>
+                                                    <td>@data.Pincode</td>
+                                                    <td>@data.PhoneNo</td>
+                                                    <td>
+                                                        <a href="@Url.Action("Add", "Location", new {@area="Administration", @ID = data.ID, viewType = "edit" })">Edit</a> |
+                                                        <a href="@Url.Action("Add", "Location", new { @area="Administration",@ID = data.ID, viewType = "view" })">View</a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

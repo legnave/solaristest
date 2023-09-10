@@ -1,0 +1,105 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.DAL.MailServerDetailsGet_Result
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var localAuthority = UserSession.Current;
+}
+
+@using (Html.BeginForm("Add", "MailServerSetting", FormMethod.Post))
+{
+    @Html.HiddenFor(c => c.ID)
+    <section>
+        <div class="main-banner">
+            <div class="container ">
+                <h1>Mail server setting<br></h1>
+                <div class="right">
+                    <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+                </div>
+            </div>
+        </div>
+        <div class="myraw inner-content" style="padding-top:0px;">
+            <div class="container weekly-report">
+                <div class="right">
+                    <button type="submit" class="btn-primary btnsave clear">Save</button>
+                    @*<button type="button" class="btn-primary clear">Test Connection</button>*@
+                </div>
+                <div class="inner-forms float" style="margin-top:10px;">
+                    <div class="">
+                        @*<span class="seprator float"></span>*@
+                        <div class="col-sm-12 col-xs-12 left">
+                            
+                            <div class="row">
+                                <div class="col-sm-6 col-xs-12 left">
+                                    <div class="form-group">
+                                        <label>Name of server</label>
+                                        @Html.TextBoxFor(c => c.ServerName, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.ServerName)
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Reply to address</label>
+                                        @Html.TextBoxFor(c => c.ReplyToAddress, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.ReplyToAddress)
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Port</label>
+                                        @Html.TextBoxFor(c => c.Port, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.Port)
+                                    </div>
+                                    <div class="form-group">                                        
+                                        @Html.CheckBoxFor(c => c.RequireAuthentication)
+                                        <label>Required authentication </label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xs-12 left">
+                                    <div class="form-group">
+                                        <label>User name</label>
+                                        @Html.TextBoxFor(c => c.UserName, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.Port)
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <input class="form-control required" id="Password" name="Password" type="password" value="@Model.Password">
+                                        @Html.ValidationMessageFor(c => c.Port)
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Alias name</label>
+                                        @Html.TextBoxFor(c => c.AliasName, new { @class = "form-control" })
+                                    </div>
+                                    <div class="form-group">                                      
+                                        @Html.CheckBoxFor(c => c.RequiredSSL)
+                                        <label>Required SSL </label>
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            <button type="submit" class="btn-primary clear btnsave" style="display:inline-block">Save</button>
+                            @*<button type="button" class="btn-primary clear" style="display:inline-block">Test Connection</button>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    <link href="@Url.Content("~/Content/App/dropzone/dropzone.css")" rel="stylesheet" />
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/dropZone")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ('@ViewBag.ViewType' == "view") {
+                $("input,textarea").prop('disabled', true);
+                $(".btnsave").hide();
+            }
+        });
+    </script>
+}
+

@@ -1,0 +1,37 @@
+﻿@model Solaris.DAL.LacNotesGet_Result
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "ViewReport";
+    Layout = "";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1> LAC Notes</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;"><b> Name Of Child  </b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px"><b>Date</b></td>
+                <td>@Html.Raw(Model.ReportDate.ToString("d"))</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:250px;padding:10px;vertical-align:top;"><b>Staff Involved</b></td>
+                <td>@Html.Raw(Html.Encode(Model.StaffInvolved).Replace("\n", "<br />"))</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b> Care Professionals Involved</b></td>
+                <td>@Html.Raw(Model.CareProfessionalInvolved)</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:250px;padding:10px"><b> Details of LAC Review</b></td>
+                <td>@Html.Raw(Model.DetailsOfLacReview)</td>
+            </tr>
+            </tbody>
+    </table>
+</div>

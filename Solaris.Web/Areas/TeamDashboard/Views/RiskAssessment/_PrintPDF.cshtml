@@ -1,0 +1,1006 @@
+﻿@using Solaris.Web.Helpers;
+@model Solaris.DAL.RiskAssessmentGet_Result
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+}
+<style type="text/css">
+    @@media print {
+        thead {
+            display: table-row;
+        }
+    }
+</style>
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="4"><h1>Risk Assessment</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Name Of Child </b> </td>
+                <td colspan="3">@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Date of creation </b></td>
+                <td colspan="3">@Html.Raw(Model.CreatedDate.ToString("d"))</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>Created by</b></td>
+                <td colspan="3">@Html.Raw(Model.CreatedBy)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Harm to Self</b> </th>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Physical self Injury </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.PhysicalSelfInjuryRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.PhysicalSelfInjury).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Drug Abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk </b> 
+                                </td>
+                                <td style="text-align:left">
+                                    @Model.DrugAbuseRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.DrugAbuse).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Alcohol Abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.AlcoholAbuseRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.AlcoholAbuse).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Deliberate starvation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.DeliberateStarvationRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.DeliberateStarvation).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Deliberately missing </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.DeliberatelyMissingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.DeliberatelyMissing).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Self neglect </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.SelfNeglectRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.SelfNeglect).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Suicidal ideation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.SuicidalIdeationRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.SuicidalIdeation).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Suicidal behaviour </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.SuicidalNBehaviourRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.SuicidalNBehaviour).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Describe risk of harm to self</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;min-height:40px;">
+                            <tr>
+                                <td>
+                                    @Html.Raw(Html.Encode(Model.DescribeRiskOfHarmToSelf).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+           <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Risk management - risks to self</b> </th>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>People resources to manage risk </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.SelfPeopleResourcesToManageRisk).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b> Measures taken to manage risk</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.SelfMeasuresTakenToManageRiskSelf).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>Time frame to action risk measures </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.SelfTimeFrameToActionRiskMeasures).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+       <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Risk of harm/exploitation from others</b> </th>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Physical injury </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersPhysicalInjuryRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersPhysicalInjury).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Drug abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersDrugAbuseOtherRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersDrugAbuseOther).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Alcohol abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersAlcoholbuseOtherRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersAlcoholbuseOther).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Sexual exploitation/assault</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersSexualExploitationRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersSexualExploitation).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Criminalising </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersCriminalisingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersCriminalising).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Religious/political radicalisation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersReligiousRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersReligious).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Gang grooming/affiliation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersGangGroomingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersGangGrooming).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Stalking (relationships) </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OthersStalkingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OthersStalking).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Cyber bullying/identity theft </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OtherCyberBullyingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OtherCyberBullying).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Financial abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OtherFinancialAbuseRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OtherFinancialAbuse).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Psychological/emotional abuse - bullying </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.OtherPsychologicalRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.OtherPsychological).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Describe risks of harm /expoiltation by others</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;min-height:40px;">
+                            <tr>
+                                <td>
+                                    @Html.Raw(Html.Encode(Model.DescribeRisksOfHarmYP).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+       <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Risk management - risks to young person by others</b> </th>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>People resources to manage risk </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.YPPeopleResourcesToManageRisk).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b> Measures taken to manage risk</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.YPMeasuresTakenToManageRisk).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>Time frame to action risk measures</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.YPTimeFrameToActionRisk).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+       <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Risk of harm/exploitation to others</b> </th>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Physical injury </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskPhysicalHarmRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskPhysicalHarm).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Drug abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskGrugAbuseRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskGrugAbuse).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Alcohol abuse </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskAlcoholAbuseRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskAlcoholAbuse).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Cyber bullying/identity theft</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskCyberBullyingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskCyberBullying).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Criminalising </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskCriminalisingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskCriminalising).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Religious/political radicalisation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskReligiousRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskReligious).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Gang grooming/affiliation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskGangGroomingRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskGangGrooming).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Sexual exploitation/assault </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskSexualExploitationRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskSexualExploitation).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Financial exploitation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskFinancialExploitationRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskFinancialExploitation).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Arson/property damage </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskPropertyDamageRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskPropertyDamage).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Religious/political radicalisation </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskReligiousRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskReligious).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Theft </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;">
+                            <tr>
+                                <td style="width:250px;">
+                                    <b>Level of Risk</b>
+                                </td>
+                                <td>
+                                    @Model.RiskTheftRiskLevel
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    @Html.Raw(Html.Encode(Model.RiskTheft).Replace("\n", "<br />"))
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;" colspan="2"><b>Describe risks of harm /expoiltation by others</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;">
+                        <table style="width:100%;font-size:25px;min-height:40px;">
+                            <tr>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;">
+    <table style="width:100%;">
+       <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Risk management - Risks from young person to others</b> </th>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>People resources to manage risk </b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.YOPeopleResourcesToManageRisk).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>  Measures taken to manage risk</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.YOMeasuresTakenToRisk).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="padding:10px;"><b>Time frame to action risk measures</b> </td>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    <div style="border:solid #2EA3AB 1px;padding:10px;min-height:40px;">
+                        @Html.Raw(Html.Encode(Model.YOTimeToAction).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

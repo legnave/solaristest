@@ -1,0 +1,55 @@
+﻿@model Solaris.DAL.LocalAuthorityCareListGet_Result
+<div style="display:table;position:absolute;margin-left:-35px;font-family:'Roboto', sans-serif;" class="margin75">
+    <div id="MedicalRegistration" class="primaryoutcomes" style="width: 36px; border-radius: 5px; margin-top: -4px; background-color: #359298;">
+        <div style="width: 36px;padding: 8px;color: white;transform:rotate(-90deg);height:36px;border-radius:0px 10px 0px 0px;" onclick="SetPrimaryOutComes('#MedicalRegistration');">
+            @*<i class="fa @Html.Raw(Model.MedicalRegistration==1?" fa-check":"fa-times")"></i>*@
+            <input type="checkbox" style=" transform : scale(2);margin-top:4px" />
+        </div>
+        <div style="cursor:pointer;font-family:'Roboto', sans-serif;background-color:#359298;padding:10px;word-wrap: anywhere;color: white;writing-mode:vertical-rl;transform:rotate(180deg);border-radius: 0px 10px 0px 0px">
+            MEDICAL REGISTRATION
+            <i class="fa @Html.Raw(Model.MedicalRegistration==1?" fa-check":"fa-times")" style="transform: rotate(90deg)"></i>
+        </div>
+    </div>
+    <div id="InEducation" class="primaryoutcomes" style="width: 36px; border-radius: 5px; margin-top: 10px; background-color: #359298;" >
+        <div style="width: 36px;background-color: #359298;padding: 8px;color: white;transform:rotate(-90deg);height:36px;border-radius:0px 10px 0px 0px" onclick="SetPrimaryOutComes('#InEducation');">
+            <input type="checkbox" style=" transform : scale(2);margin-top:4px" />
+        </div>
+        <div style="cursor:pointer;font-family:'Roboto', sans-serif;background-color:#359298;padding:10px;word-wrap: anywhere;color: white;writing-mode:vertical-rl;transform:rotate(180deg);border-radius: 0px 10px 0px 0px">
+            IN EDUCATION
+            <i class="fa @Html.Raw(Model.InEducationTraining==1?" fa-check":"fa-times")" style="transform: rotate(90deg)"></i>
+
+        </div>
+    </div>
+    <div id="JobReady" class="primaryoutcomes" style="width: 36px; border-radius: 5px;  border-radius: 5px; margin-top: 10px; background-color: #359298; ">
+        <div style="width: 38px;padding: 8px 10px 10px 11px;color: white;transform:rotate(-90deg);height:36px;border-radius:0px 10px 0px 0px" onclick="SetPrimaryOutComes('#JobReady');">
+            <input type="checkbox" style="transform:scale(2);margin-top:2px"/>
+        </div>
+        <div style="cursor:pointer;font-family:'Roboto', sans-serif;background-color:#359298;padding:10px;word-wrap: anywhere;color: white;writing-mode:vertical-rl;transform:rotate(180deg);border-radius: 0px 10px 0px 0px">
+
+            JOB READY
+            <i class="fa @Html.Raw(Model.JobReady==1?" fa-check":"fa-times")" style="transform: rotate(90deg)"></i>
+
+        </div>
+    </div>
+    <div id="FullySelfDependent" class="primaryoutcomes" style="width: 36px; margin-top: 10px; border-radius: 5px; background-color: #359298; ">
+        <div style="background-color:#359298;width: 38px;padding: 8px 8px 10px 10px;color: white;transform:rotate(-90deg);height:36px;border-radius:0px 10px 0px 0px" onclick="SetPrimaryOutComes('#FullySelfDependent');">
+            <input type="checkbox" style=" transform : scale(2);margin-top:2px" />
+        </div>
+        <div style="cursor:pointer;font-family:'Roboto', sans-serif;background-color:#359298;padding:10px;word-wrap: anywhere;color: white;writing-mode:vertical-rl;transform:rotate(180deg);border-radius: 0px 10px 0px 0px">
+            FULLY SELF DEPENDENT
+            <i class="fa @Html.Raw(Model.FullIndependence==1?" fa-check":"fa-times")" style="transform: rotate(90deg)"></i>
+
+        </div>
+    </div>
+    <div id="RiskAssessed" class="primaryoutcomes" style="width: 36px; margin-top: 10px; border-radius: 5px; background-color: #359298; ">
+        <div style="background-color:#359298;width: 36px;padding: 8px;color: white;transform:rotate(-90deg);height:36px;border-radius:0px 10px 0px 0px"  onclick="SetPrimaryOutComes('#RiskAssessed');">
+            <input type="checkbox" style=" transform : scale(2);margin-top:4px" />
+
+        </div>
+        <div style="cursor:pointer;font-family:'Roboto', sans-serif;background-color:#359298;padding:10px;word-wrap: anywhere;color: white;writing-mode:vertical-rl;transform:rotate(180deg);border-radius: 0px 10px 0px 0px">
+
+            RISK ASSESSED
+            <i class="fa @Html.Raw(Model.Employed==1?" fa-check":"fa-times")" style="transform: rotate(90deg)"></i>
+        </div>
+    </div>
+</div>

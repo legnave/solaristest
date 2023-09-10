@@ -1,0 +1,486 @@
+﻿@model Solaris.DAL.SafetyPlanGet_Result
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string viewType = ViewBag.viewType;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Safety plan</h1>
+            <a href="@Url.Action("List", "SafetyPlan", new { @area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to List</a>
+            @*<img src="images/logo.png" class="img-responsive right" alt="" />*@
+        </div>
+    </div>
+    <div class="inner-content">
+        <div class="container">
+            <div class="right">
+                <a href="#" class="btn-primary clear" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</a>
+                <a href="@Url.Action("GeneratePDF", "Print", new {area="", @NewID = Model.ID, LocalAuthorityCareID = Model.LocalAuthorityCareID,type=Convert.ToInt32(enumReportType.SafetyPlan)})" class="btn-primary clear"><i class="fa fa-download"></i> Download</a>
+                @if (Model.ID > 0)
+                {
+                    if (viewType == "view")
+                    {
+                        <a href="#" class="btn-primary " onclick="print();"><i class="fa fa-print"></i> Print</a>
+                    }
+                }
+                @if (Model.ID > 0 && ViewBag.AllowDelete != null && Convert.ToBoolean(ViewBag.AllowDelete))
+                {
+                    <button type="button" class="btn-primary" onclick="Delete();">Delete</button>
+                }
+
+                @if (viewType != "view")
+                {
+                    <button type="button" class="btn-primary clear" onclick="SubmitForm();">Save</button>
+                    if ((UserSession.userDetails.IsSuperAdmin || Convert.ToBoolean(ViewBag.IsPublish) == true))
+                    {
+                        <button type="button" class="btn-primary" onclick="PublishForm();">Publish</button>
+                    }
+                }
+
+            </div>
+            <div class="row">
+                <div class="inner-forms profile-creator float lac-report" style="margin-top:10px;">
+                    @*@using (Html.BeginForm("Add", "SafetyPlan", FormMethod.Post, new { @id = "frmSafetyPlan" }))*@
+                    @using (Ajax.BeginForm("Add", "SafetyPlan", new AjaxOptions
+                    {//GetPatients is name of method in PatientController
+                        InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                        OnSuccess = "callback(data);"
+                        //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+                    }, new { @id = "frmSafetyPlan" }))
+                    {
+
+                        @Html.HiddenFor(c => c.ID)
+                        @Html.HiddenFor(c => c.LocalAuthorityCareID)
+                        @Html.HiddenFor(c => c.IsPublish, new { @id = "hdnIsPublish" })
+                        <input type="hidden" id="hdnIsAutoSave" value="false" />
+                        <div class="col-sm-12 col-xs-12 pull-left">
+                            <div class="form-group full-width">
+                                <div class="funkyradio radio-box lbl">
+                                    <h6>Current level of physical / emotional risk</h6>
+                                    <div class="funkyradio-default">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Minimal", new { @checked = "checked", @id = "CurrentLevelOfPhysicala" })
+
+                                        <label for="CurrentLevelOfPhysicala">Minimal</label>
+                                    </div>
+                                    <div class="funkyradio-primary">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Medium", new { @id = "CurrentLevelOfPhysicalb" })
+                                        <label for="CurrentLevelOfPhysicalb">Medium</label>
+                                    </div>
+                                    <div class="funkyradio-warning">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Severe", new { @id = "CurrentLevelOfPhysicalc" })
+                                        <label for="CurrentLevelOfPhysicalc">Severe</label>
+                                    </div>
+                                    <div class="funkyradio-danger">
+                                        @Html.RadioButtonFor(c => c.CurrentLevelOfPhysical, "Threat to life", new { @id = "CurrentLevelOfPhysicald" })
+                                        <label for="CurrentLevelOfPhysicald">Threat to life</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <div class="funkyradio radio-box lbl">
+                                    <h6>Physical /emotional risk without intervention</h6>
+                                    <div class="funkyradio-default">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Minimal", new { @checked = "checked", @id = "EmotionalRiskWithoutInterventiona" })
+
+                                        <label for="EmotionalRiskWithoutInterventiona">Minimal</label>
+                                    </div>
+                                    <div class="funkyradio-primary">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Medium", new { @id = "EmotionalRiskWithoutInterventionb" })
+                                        <label for="EmotionalRiskWithoutInterventionb">Medium</label>
+                                    </div>
+                                    <div class="funkyradio-warning">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Severe", new { @id = "EmotionalRiskWithoutInterventionc" })
+                                        <label for="EmotionalRiskWithoutInterventionc">Severe</label>
+                                    </div>
+                                    <div class="funkyradio-danger">
+                                        @Html.RadioButtonFor(c => c.EmotionalRiskWithoutIntervention, "Threat to life", new { @id = "EmotionalRiskWithoutInterventiond" })
+                                        <label for="EmotionalRiskWithoutInterventiond">Threat to life</label>
+                                    </div>
+                                    <div class="note-error float">
+                                        <strong>Staff guide:</strong>
+                                        Current level of physical / emotional risk . click colour coded box to choose level of risk
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group  full-width">
+                                <label>Created by</label>
+                                @Html.TextBoxFor(c => c.FullName, new { @class = "form-control required", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(c => c.FullName)
+                            </div>
+                            <div class="form-group  full-width">
+                                <label>Creation date</label>
+                                @Html.TextBoxFor(c => c.CreatedDate, "{0:d}", new { @class = "form-control required", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(c => c.CreatedDate)
+                            </div>
+                            <div class="form-group  full-width">
+                                <label>Name Of child</label>
+                                <label class="form-control" disabled>@UserSession.Current.Name</label>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Describe risk to safety</label>
+                                @Html.TextAreaFor(c => c.SafetyPlanForWhatRisk, new { @class = "form-control required datalimit", @maxlimit = "300" })
+                                <h6>Maximum 300 words</h6>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Client name</label>
+                                @Html.TextBoxFor(c => c.ClientName, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(c => c.ClientName)
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Date of review</label>
+                                @Html.TextBoxFor(c => c.DateOfReview, "{0:d}", new { @class = "form-control required date_picker", autocomplete = "off" })
+                                @Html.ValidationMessageFor(c => c.DateOfReview)
+                            </div>
+                            @*<div class="form-group right">
+                                    <label class="full-width">Report Due Date</label>
+                                    @Html.TextBoxFor(c => c.ReportDueDate, "{0:d}", new { @class = "form-control required date_picker" })
+                                    @Html.ValidationMessageFor(c => c.ReportDueDate)
+                                </div>*@
+                            <div class="form-group left">
+                                <label class="full-width">Key worker</label>
+                                @Html.TextBoxFor(c => c.KeyWorker, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.KeyWorkerEmail)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.KeyWorkerEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.KeyWorkerEmail)
+                            </div>
+                            <div class="form-group left">
+                                <label class="full-width">Social worker</label>
+                                @Html.TextBoxFor(c => c.SocialWorker, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.SocialWorker)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.SocialWorkerEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.SocialWorkerEmail)
+                            </div>
+                            <div class="form-group left">
+                                <label class="full-width">Solicitors contact</label>
+                                @Html.TextBoxFor(c => c.SolicitorsContact, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.SolicitorsContact)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.SolicitorsContactEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.SolicitorsContactEmail)
+                            </div>
+                            <div class="form-group left">
+                                <label class="full-width">GP</label>
+                                @Html.TextBoxFor(c => c.GP, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.GP)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.GpEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.GpEmail)
+                            </div>
+                            <div class="form-group left">
+                                <label class="full-width">Police contact</label>
+                                @Html.TextBoxFor(c => c.PoliceContact, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.PoliceContact)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.PoliceContactEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.PoliceContactEmail)
+                            </div>
+                            <div class="form-group left">
+                                <label class="full-width">Misper unit</label>
+                                @Html.TextBoxFor(c => c.MisperUnit, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.MisperUnit)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.MisperUnitEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.MisperUnitEmail)
+                            </div>
+                            <div class="form-group left">
+                                <label class="full-width">YOS</label>
+                                @Html.TextBoxFor(c => c.Yos, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.Yos)
+                            </div>
+                            <div class="form-group right">
+                                <label class="full-width">Email/phone</label>
+                                @Html.TextBoxFor(c => c.YosEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(c => c.YosEmail)
+                            </div>
+                            <h3>Current emotional state and general mood</h3>
+                            <div class="form-group full-width">
+                                <label class="full-width"></label>
+                                @Html.TextAreaFor(c => c.CurrentEmotionalRisk, new { @class = "form-control", @rows = "3" })
+                                <div class="note-error float">
+                                    <strong>Staff guide:</strong>
+                                    Describe here the current emotions and feelings of the child. Are they exhibiting low moods? Is their emotional state interfering with routine weekly activities such as attending classes, engaging with staff and other residents, attitude to support sleepless nights, restlessness or expressive depression.
+                                </div>
+                            </div>
+                            <h3>Current risk behaviour and effects on child</h3>
+                            <div class="form-group full-width">
+                                <label class="full-width"></label>
+                                @Html.TextAreaFor(c => c.CurrentRiskBahaviour, new { @class = "form-control", @rows = "3" })
+                                <div class="note-error float">
+                                    <strong>Staff guide:</strong>
+                                    Describe here the the type of risk the child is exposed to. Include the child's behaviour that is putting him or her at risk. Explain the source of risk and how such risk extends to the  young person
+                                </div>
+                            </div>
+                            <h3>Risk Management</h3>
+                            <div class="form-group full-width">
+                                <label class="full-width">People resources to manage risk</label>
+                                @Html.TextAreaFor(c => c.PeopleResourcesToRisk, new { @class = "form-control", @rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Measures taken to manage risk</label>
+                                @Html.TextAreaFor(c => c.MeasuresTakenToManageRisk, new { @class = "form-control", @rows = "3" })
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="full-width">Time frame to action risk measures</label>
+                                @Html.TextAreaFor(c => c.TimeFrameToActionRisk, new { @class = "form-control", @rows = "3" })
+                            </div>
+                            <div class="note-error float">
+                                <strong>Staff guide:</strong>
+                                This section describes the preventative actions or options to completely remove the risks to the child.  what support will the child receive to manage the risks? Where will the support come from? Add a time frame for the chosen course of action. How long will the situation be monitored
+                            </div>
+                            @if (viewType != "view")
+                            {
+                                <button type="button" class="btn-primary clear" style="display:inline-block" onclick="SubmitForm();">Save</button>
+                                if ((UserSession.userDetails.IsSuperAdmin || Convert.ToBoolean(ViewBag.IsPublish) == true))
+                                {
+                                    <button type="button" class="btn-primary clear" style="display:inline-block;" onclick="PublishForm();">Publish</button>
+                                }
+                            }
+                        </div>
+                    }
+                    @if (viewType == "view")
+                    {
+                        @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "SafetyPlan", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="NewID" type="hidden" value="@Model.LocalAuthorityCareID" />
+                <input name="ID" type="hidden" value="@Model.ID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.LocalAuthorityCareID" />
+                    <div class="modal-body" style="height:150px;">
+                        <div class="col-sm-12 col-xs-12 left">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label>Email ID</label>
+                                    <input name="ToEmail" type="text" class="form-control required" />
+                                    @Html.ValidationMessage("ToEmail")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-default">Send</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+            }
+        </div>
+    </div>
+</div>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+
+
+
+    <style type="text/css">
+        /*.funkyradio.radio-box.lbl {
+                margin: 0px;
+                height: 102px;
+            }*/
+
+        .funkyradio.radio-box.lbl.view {
+            height: auto;
+            margin-top: 10px;
+        }
+
+        .funkyradio.radio-box.lbl label {
+            padding: 0 12px 0 0px;
+            height: 36px;
+            width: auto;
+            font-size: 14px;
+            margin-top: 10px !important;
+        }
+
+        .funkyradio.radio-box.lbl h6 {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .funkyradio.radio-box.lbl.view h6 {
+            font-weight: 500;
+        }
+
+        .risk-assessment p.form-control {
+            min-height: 46px;
+        }
+
+        .funkyradio-primary input[type="radio"]:checked ~ label::before, .funkyradio-primary input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-primary label::before {
+            color: #fff;
+            background-color: #337ab7;
+        }
+
+        .funkyradio-warning input[type="radio"]:checked ~ label::before, .funkyradio-warning input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-warning label::before {
+            color: #fff;
+            background-color: #f0ad4e;
+        }
+
+        .funkyradio-danger input[type="radio"]:checked ~ label::before, .funkyradio-danger input[type="checkbox"]:checked ~ label::before, .funkyradio.radio-box.lbl .funkyradio-danger label::before {
+            color: #fff;
+            background-color: #d9534f;
+        }
+
+        .profile-creator .pull-left .form-group.full-width, .form-group.full-width {
+            width: 100%;
+        }
+
+        .full-width {
+            float: left;
+            width: 100%;
+        }
+
+        #frmCommentDetails .form-group {
+            width: 100%;
+        }
+    </style>
+}
+
+@section Scripts{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+        var commentType = "SafetyPlan";
+        var reportLink = window.location.href;
+        var reportContent = "";
+        function print() {
+            var win = window.open('@Html.Raw(Url.Action("Print", "SafetyPlan", new {area= "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID, viewType="print",ID=Model.ID}))', '_blank');
+            win.focus();
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        $(document).ready(function () {
+            $(".date_picker").datetimepicker({ format: dateFormat, timepicker: false,scrollMonth : false });
+            if ('@viewType'=="view") {
+                IsViewMode=true;
+                $("#frmSafetyPlan input,#frmSafetyPlan textarea").prop('disabled', true);
+                $('#frmSafetyPlan textarea').replaceWith(function () {
+                    return '<label class="lable-inline"  disabled>' + $(this).val() + '</p>';
+                });
+            }
+            SaveDataWithInterval();
+            //$(".date_picker").datepicker().datepicker("setDate", new Date());
+        });
+
+        function PublishForm() {
+            if ($("#frmSafetyPlan").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#hdnIsAutoSave").val("false");
+                $("#frmSafetyPlan").submit();
+            }
+        }
+
+        function SubmitForm() {
+            $("#hdnIsAutoSave").val("false");
+            $("#frmSafetyPlan").submit();
+        }
+
+        function Delete() {
+            if (confirm("Are you sure you want to delete this report?")) {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Delete", "SafetyPlan", new {area= "TeamDashboard" })",
+                    data: { ID: @Model.ID },
+                    cache: false,
+                    success: function (responce) {
+                        if (responce > 0)
+                            window.location.href='@Url.Action("List","SafetyPlan",new { LocalAuthorityCareID=Model.LocalAuthorityCareID})'
+                    }
+                });
+            }
+        }
+
+        $(".datalimit").keypress(function (event) {
+            var keyCode = event.keyCode;
+            if (keyCode == 8 || keyCode == 13 || (keyCode >= 37 && keyCode == 40) || keyCode == 46) {
+                return true;
+            }
+            else {
+                var words = this.value.split(/\s+/);
+                var numWords = words.length;
+                var maxWords = $(this).attr("maxlimit");
+                if (numWords > maxWords) {
+                    event.preventDefault(); // Cancel event
+                }
+            }
+        });
+
+        function callback(data) {
+            if (data.status == true) {
+                if ($("#hdnIsAutoSave").val() == "false") {
+                    if (IsAutoLogout === false) {
+                        window.location.href = '@Url.Action("List", "SafetyPlan", new { area= "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })'
+                    }
+                    IsAutoLogout = false;
+                    //showAlert("success", data.message);
+                }
+                else {
+                    $("#ID").val(data.id);
+                }
+            }
+            else {
+                showAlert("error", data.message);
+            }
+        }
+
+        function SubmitAutoSaveForm() {
+            if (IsViewMode == false) {
+                $("#frmSafetyPlan").submit();
+            }
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+    </script>
+}

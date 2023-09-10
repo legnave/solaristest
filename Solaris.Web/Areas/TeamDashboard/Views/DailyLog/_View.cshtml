@@ -1,0 +1,139 @@
+﻿@model Solaris.Modal.Models.DailyLogAddModel
+@using Solaris.Web.Helpers;
+@{
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+@*<span class="seprator float"></span>*@
+<div class="col-sm-12 col-xs-12 left">
+    @{
+        if (Model.lstDailyLog == null || Model.lstDailyLog.Count() == 0)
+        {
+            <div class="">
+                <div class="daily-log-content">
+                    <div class="float">
+                        <div class="col-sm-12 form-group">
+                            @if (Model.IsCurrentMissingLog)
+                            {
+                                <a href="@Url.Action("Add", "MissingAbsentLog", new { area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID, ID = Model.MissingLogID })" class="btn-primary btnyello">Manage missing / absent log</a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Add", "MissingAbsentLog", new { area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary btnyello">Manage missing / absent log</a>
+                            }
+                            <a href="@Url.Action("List", "Appointments", new { area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary btnyello">Manage / Create Appointment</a>
+                            @if (Model.IsCurrentAppointments)
+                            {
+                                <a href="@Url.Action("Add","Appointments",new { area="TeamDashboard",LocalAuthorityCareID=Model.LocalAuthorityCareID,ID=Model.AppintmentID})" class="btnred">APPOINTMENT ALERT</a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("List","Appointments",new { area="TeamDashboard",LocalAuthorityCareID=Model.LocalAuthorityCareID,ID=Model.AppintmentID})" class="btn-primary btnyello">APPOINTMENT ALERT</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            //bool isRoot = true;
+            foreach (var log in Model.lstDailyLog)
+            {
+                <div class="daily-log-content" id="log_@log.ID">
+                    <input type="hidden" id="hdnIsPublished" value="@log.IsPublish" />
+                    <input type="hidden" id="hdnCreatedDate" value="@log.LogDate.Value.ToString("d")" />
+                    <input type="hidden" id="hdnCreatedUserName" value="@Html.Raw(string.IsNullOrEmpty(log.FullName)?UserSession.userDetails.FullName:log.FullName)" />
+                    <span id="LogDate" style="display:none">
+                        @log.LogDate.Value.ToString("HH:mm")
+                    </span>
+                    <div class="headsec float">
+                        <div class="time-stamp">Time stamp : @log.LogDate.Value.ToString("HH:mm")</div>
+                        @*@if (log.ID > 0 && !Model.IsPrint && log.IsPublish == false && DateTime.Now.Date == log.LogDate.Value.Date && (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 2 && c.IsEdit == true).Count() > 0))*@
+                        @if(DateTime.Now.Date == log.LogDate.Value.Date)
+                        {
+                        <a href="javascript:void(0);" class="btn-primary" data-id="@log.ID" onclick="OpenEditModel(@log.ID);"><i class="fa fa-edit"></i> Edit information</a>
+                        }
+                        @if (log.ID > 0 && !Model.IsPrint)
+                        {
+                            <a href="javascript:void(0);" class="btn-primary" data-id="@log.ID" onclick="SetLogData(@log.ID,'false')"><i class="fa fa-envelope"></i> Email information</a>
+                        }
+                        @*<a href="#" class="btn-primary">Edit section</a>
+        <a href="#" class="btn-primary">Email section</a>*@
+                        <label class="chkbox">
+                            <input id="chkIsRelevent" name="check" type="checkbox" class="i-checks" disabled @Html.Raw(log.IsRelevent ? "checked" : "")> <span class="label-text">Relevant info for weekly report?</span>
+                        </label>
+                    </div>
+
+
+                    <div class="consec float">
+                        <div class="col-sm-12 form-group">
+                            @*<a href="@Url.Action("List","MissingAbsentLog",new { area="TeamDashboard",LocalAuthorityCareID=Model.LocalAuthorityCareID})" class="btn-primary btnyello" data-id="@log.ID">Manage missing / absent log</a>*@
+                            @*<a href="javascript:void(0)" class="btn-primary btnyello" data-id="@log.ID" data-careid="@log.LocalAuthorityCareID" onclick="showcontent(this)">Returned </a>*@
+                            @if (Model.IsCurrentMissingLog)
+                            {
+                                <a href="@Url.Action("Add", "MissingAbsentLog", new { area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID, ID = Model.MissingLogID })" class="btn-primary btnyello" data-id="@log.ID">Manage missing / absent log</a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Add", "MissingAbsentLog", new { area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary btnyello" data-id="@log.ID">Manage missing / absent log</a>
+                            }
+                            <a href="@Url.Action("List", "Appointments", new { area = "TeamDashboard", LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary btnyello" data-id="@log.ID">Manage / Create Appointment</a>
+                            @if (Model.IsCurrentAppointments)
+                            {
+                                <a href="@Url.Action("Add","Appointments",new { area="TeamDashboard",LocalAuthorityCareID=Model.LocalAuthorityCareID,ID=Model.AppintmentID})" class="btnred" data-id="@log.ID">APPOINTMENT ALERT</a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("List","Appointments",new { area="TeamDashboard",LocalAuthorityCareID=Model.LocalAuthorityCareID,ID=Model.AppintmentID})" class="btn-primary btnyello" data-id="@log.ID">APPOINTMENT ALERT</a>
+                            }
+                        </div>
+                        @*<div class="col-sm-6 col-xs-12"> Name : <span id="LogName">@Html.Raw(string.IsNullOrEmpty(log.LogName) ? "-" : log.LogName)</span></div>*@
+                        <div class="col-sm-6 col-xs-12"> Staff On duty : <span id="StaffOnDuty">@Html.Raw(string.IsNullOrEmpty(log.StaffOnDuty) ? "-" : log.StaffOnDuty)</span></div>                        
+                        <div class="col-sm-12 col-xs-10">
+                            <div class="row col-sm-12 col-xs-12">
+                                <h6 style="border-bottom:dashed black 1px;"><i>Add information</i></h6>
+                                <p id="Log_Description" style="">@log.Description</p>
+                            </div>
+                            <div class="row col-sm-12 col-xs-12">
+                                <div id="divContent" style="@Html.Raw(string.IsNullOrEmpty(log.ReturnContent)? "display:none" : "")">
+                                    <h6 style="border-bottom:dashed black 1px;"><i>Returned Content</i></h6>
+                                    <p id="log_content" style="white-space: pre-wrap;">@Html.Raw(string.IsNullOrEmpty(log.ReturnContent) ? "" : log.ReturnContent)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-2 col-xs-2">
+                            @if (!string.IsNullOrEmpty(log.FileName1) || !string.IsNullOrEmpty(log.FileName2))
+                            {
+                                <table style="width:100%;border-collapse: inherit;border-spacing: 0 10px;">
+                                    @if (!string.IsNullOrEmpty(log.FileName1))
+                                    {
+                                        <tr>
+                                            <td style="text-align:center;border:solid black 1px;border-radius:5px;">
+                                                <a class="thumbnails" href="#" data-image-id="4" data-toggle="modal" data-title="" data-image="@Url.Content("~/Content/Images/DailyLog/" + log.FileName1)" data-target="#image-gallery" style="margin-right:0px;">
+                                                    <img src="@Url.Content("~/Content/Images/DailyLog/" + log.FileName1)" style="max-height:150px;padding:10px;" class="img1" fname="@log.FileName1" oname="@log.OriginalFileName1" />
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                    @if (!string.IsNullOrEmpty(log.FileName2))
+                                    {
+                                        <tr>
+                                            <td style="padding:10px;text-align:center;border:solid black 1px;border-radius:5px;">
+                                                <a class="thumbnails" href="#" data-image-id="4" data-toggle="modal" data-title="" data-image="@Url.Content("~/Content/Images/DailyLog/" + log.FileName2)" data-target="#image-gallery" style="margin-right:0px;">
+                                                    <img src="@Url.Content("~/Content/Images/DailyLog/" + log.FileName2)" style="max-height:150px;padding:10px;" class="img2" fname="@log.FileName2" oname="@log.OriginalFileName2" />
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+        }
+    }
+</div>

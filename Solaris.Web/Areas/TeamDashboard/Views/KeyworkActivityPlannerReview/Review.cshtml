@@ -1,0 +1,737 @@
+﻿@model Solaris.Modal.Models.KeyworkActivtiyPlannerAddModel
+@using Solaris.Web.Helpers;
+@using Solaris.Modal.Models;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<section>
+    @*<div class="main-banner">
+            <div class="container">
+                <h1>Weekly report creator</h1>
+                <a href="@Url.Action("List", "WeeklyReport", new { @area = "TeamDashboard", localAuthorityCareID = Model.LocalAuthorityCareID,viewtype="edit" })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to List</a>
+            </div>
+        </div>*@
+    <div class="main-banner1" style="margin-top:150px;padding:10px;">
+        <div class="container">
+
+            <div class="banner-conn">
+                <div class="left">
+                    <h1 style="font-size:16px;font-family:Arial">Key work sessions review</h1><br />
+                    <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Logo) ? "" : "/Content/Images/localAuthorityLogo/" + Model.localAuthorityDetails.Logo)" class="img-responsive left" alt="Local Authority Logo" />
+                    <h1 style="font-size:14px;">@Model.localAuthorityDetails.Name  (Date : @Model.KeyworkActivityPlanDetails.FromDate.Value.ToString("d") - @Model.KeyworkActivityPlanDetails.ToDate.Value.ToString("d"))</h1>
+                </div>
+                <div class="right">
+                    <div class="my-pro">
+                        <img src="@Html.Raw(string.IsNullOrEmpty(Model.localAuthorityDetails.Photo) ? "/content/images/sample.jpg" : "/content/images/LocalAuthorityPhoto/" + Model.localAuthorityDetails.Photo) " class="img-responsive" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="myraw inner-content" style="padding-top:0px;">
+        <div class="container">
+            <div class="right">
+                <a href="@Url.Action("List", "KeyworkActivityPlanner", new { @area = "TeamDashboard", localAuthorityCareID = Model.KeyworkActivityPlanDetails.LocalAthorityCareID, viewtype = Model.type })" class="btn-primary" id=""><i class="fa fa-reply"></i>  Return to List</a>
+                <button class="btn-primary" data-toggle="modal" data-target="#emailModal"><i class="fa fa-envelope"></i> Email</button>
+                <button class="btn-primary" onclick="Download();"><i class="fa fa-download"></i> Download</button>
+                @if (Model.KeyworkActivityPlanReviewDetails != null && Model.KeyworkActivityPlanReviewDetails.ID != Guid.Empty)
+                {
+                    if (Model.AllowDelete)
+                    {
+                        <button type="button" class="btn-primary" onclick="Delete();">Delete</button>
+                    }
+                }
+                @if (Model.type != "view")
+                {
+                    <button type="submit" class="btn-primary" onclick="SubmitForm();">Save</button>
+                }
+                @*@if (Model.type != "view" && (UserSession.userDetails.IsSuperAdmin || !Model.KeyworkActivityPlanDetails.IsPublish))
+                    {
+                        <button type="button" class="btn-primary" onclick="PublishForm();">Publish</button>
+                    }*@
+            </div>
+            <div class="inner-forms float" style="margin-top:10px;">
+                <div class="row weekly-report">
+                    @*@using (Html.BeginForm("AddUpdate", "WeeklyReport", FormMethod.Post, new { @id = "frmActivityReport" }))*@
+                    @using (Ajax.BeginForm("AddUpdate", "KeyworkActivityPlannereview", new AjaxOptions
+                    {//GetPatients is name of method in PatientController
+                        InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                        OnSuccess = "callback(data);"
+                        //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+                    }, new { @id = "frmActivityReport" }))
+
+
+                    {
+                        @Html.HiddenFor(c => c.KeyworkActivityPlanReviewDetails.ID)
+                        @Html.HiddenFor(c => c.KeyworkActivityPlanReviewDetails.KeyworkActivityPlannerID)
+                        @Html.HiddenFor(c => c.KeyworkActivityPlanDetails.IsPublish, new { @id = "hdnIsPublish" })
+
+                        <input type="hidden" id="hdnIsAutoSave" value="false" />
+                        <div class="col-sm-12 col-xs-12 pull-left">
+                            <div class="col-sm-12 border-box">
+                                <div class="form-group">
+                                    <label>Key work session was delivered by ?</label>
+                                    @Html.TextBoxFor(c => c.KeyworkActivityPlanReviewDetails.DeleveredBy, new { @class = "form-control", autocomplete = "off" })
+                                    @Html.ValidationMessageFor(c => c.KeyworkActivityPlanDetails.ToDate)
+                                </div>
+                            </div>
+
+                            <div class="referral-raw float padding-zero border-box">
+                                <h2 style="border-bottom: dashed black 1px;padding: 10px;">Key work discussions for the week</h2>
+                                <div class="col-lg-12" style="padding-left:0px;padding-right:0px;">
+                                    <div class="col-lg-12 padding10 funkyradio border-box">
+                                        @if (Model.type == "edit")
+                                        {
+                                            <div class="col-lg-2">
+                                                <div style="display:inline-block;">
+                                                    @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsDiscussionDelivered", true, Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.Value == true ? true : false, new { @id = "radio_dis1" }) <label for="radio_dis1">Delivered</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div style="display:inline-block;">
+                                                    @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsDiscussionDelivered", false, Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.Value == false ? true : false, new { @id = "radio_dis2" }) <label for="radio_dis2">Not delivered</label>
+
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="col-lg-3">
+                                                <div style="display:inline-block;">
+                                                    @if (Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered == true)
+                                                    {
+                                                        @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsDiscussionDelivered", true, Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.Value == true ? true : false, new { @id = "radio_dis1" }) <label for="radio_dis1">Delivered</label>
+
+                                                    }
+                                                    else if (Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered == false)
+                                                    {
+                                                        @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsDiscussionDelivered", false, Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsDiscussionDelivered.Value == false ? true : false, new { @id = "radio_dis2" }) <label for="radio_dis2">Not delivered</label>
+
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+
+                                </div>
+                                @for (int i = 0; i < Model.lstKeyworkActivityPlanActivityDiscussion1.Count; i++)
+                                {
+                                    <h3>@Html.Raw(Model.lstKeyworkActivityPlanActivityDiscussion1[i].KeyworkActivityDiscussionID == 0 || Model.lstKeyworkActivityPlanActivityDiscussion1[i].KeyworkActivityDiscussionID >= 19 ? Model.lstKeyworkActivityPlanActivityDiscussion1[i].Title : Model.lstKeyworkActivityPlanActivityDiscussion1[i].Name)</h3>
+                                    <div class="border-box">
+                                        <div class="col-lg-12 padding0">
+                                            <div class="col-lg-12 padding10 funkyradio">
+                                                <div class="col-lg-3"><label style="border:0px;padding-top:20px;">Level of engagement :</label></div>
+                                                @if (Model.type == "edit")
+                                                {
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 1, new { @id = "radio1_" + i }) <label for="radio1_@i">High</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 2, new { @id = "radio2_" + i }) <label for="radio2_@i">Medium</label>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 3, new { @id = "radio3_" + i }) <label for="radio3_@i">Low</label>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 4, new { @id = "radio4_" + i }) <label for="radio4_@i">None</label>
+
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @if (Model.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel == 1)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 1, new { @id = "radio4_" + i }) <label for="radio4_@i">High</label>
+                                                            }
+                                                            else if (Model.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel == 2)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 2, new { @id = "radio4_" + i }) <label for="radio4_@i">Medium</label>
+                                                            }
+                                                            else if (Model.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel == 3)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 3, new { @id = "radio4_" + i }) <label for="radio4_@i">Low</label>
+                                                            }
+                                                            else if (Model.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel == 4)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].EngadementLevel, 4, new { @id = "radio4_" + i }) <label for="radio4_@i">None</label>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-12 padding0">
+                                            <div class="col-lg-6 padding0">
+                                                <div class="float  border-box" style="margin-right:5px;">
+                                                    <label class="col-lg-12" style="border-bottom: dashed black 1px;padding: 10px;">Reasons for low to none engagement. (Click a reason) <span class="fa fa-plus-square-o" title="Add More" onclick="AddDiscussionReview(this)" style="color: black; cursor: pointer; float: right; margin-top: -8px;font-size: 30px;"></span></label>
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsDiscussTheSubject == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.HiddenFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].ID)
+                                                            @Html.HiddenFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].KeyworkActivityDiscussionID)
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivityDiscussion1[" + i + "].IsDiscussTheSubject", Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsDiscussTheSubject ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Did not wish to discuss the subject - No reasons given</label>
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsImportanceOfDiscussion == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivityDiscussion1[" + i + "].IsImportanceOfDiscussion", Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsImportanceOfDiscussion ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Did not see the importance of the discussion</label>
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOwnInformedOpinion == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivityDiscussion1[" + i + "].IsOwnInformedOpinion", Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOwnInformedOpinion ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Own informed opinion - Not willing to discuss</label>
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivityDiscussion1[" + i + "].IsOther", Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther ?? false, new { @class = "i-checks discussion" })
+                                                            @Html.TextBoxFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].IsOtherTitle, new { @class = "col-lg-11 right" })
+
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther1 == true))
+                                                    {
+                                                        <div class="col-lg-12" id="divDiscussionOther1" style="margin-top:10px;@Html.Raw(Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther1==true    || !string.IsNullOrEmpty(Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther1Title)?"":"display:none")">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivityDiscussion1[" + i + "].IsOther1", Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther1 ?? false, new { @class = "i-checks discussion" })
+                                                            @Html.TextBoxFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther1Title, new { @class = "col-lg-11 right" })
+
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOTher2 == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;@Html.Raw(Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOTher2==true || !string.IsNullOrEmpty(Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther2Title)?"":"display:none")" id="divDiscussionOther2">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivityDiscussion1[" + i + "].IsOTher2", Model.lstKeyworkActivityPlanActivityDiscussion1[i].IsOTher2 ?? false, new { @class = "i-checks discussion" })
+                                                            @Html.TextBoxFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].IsOther2Title, new { @class = "col-lg-11 right" })
+
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 padding0">
+                                                <div class="float border-box" style="margin-left:5px;">
+                                                    <label class="col-lg-12" style="border-bottom: dashed black 1px;padding: 10px;">What steps will be taken to improve low or medium engagement./ How do you propose to maintain the high engagement already achieved </label>
+                                                    <div class="col-lg-12" style="margin-top:10px;">
+                                                        @Html.TextAreaFor(c => c.lstKeyworkActivityPlanActivityDiscussion1[i].StepsToBeTaken, new { @class = "form-control", @style = "height:110px;" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+
+                            </div>
+                            <div class="border-box" style="margin-top:10px;">
+                                <h2 style="border-bottom: dashed black 1px;padding: 10px;">Key work activities for the week</h2>
+                                <div class="col-lg-12" style="padding-left:0px;padding-right:0px;">
+                                    <div class="col-lg-12 padding10 funkyradio border-box">
+                                        @if (Model.type == "edit")
+                                        {
+                                            <div class="col-lg-2">
+                                                <div style="display:inline-block;">
+                                                    @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsActivityDelivered", true, Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered == true ? true : false, new { @id = "radio_acc1" }) <label for="radio_acc1">Delivered</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div style="display:inline-block;">
+                                                    @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsActivityDelivered", false, Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered == false ? true : false, new { @id = "radio_acc2" }) <label for="radio_acc2">Not delivered</label>
+
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="col-lg-3">
+                                                <div style="display:inline-block;">
+                                                    @if (Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered == true)
+                                                    {
+                                                        @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsActivityDelivered", true, Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered == true ? true : false, new { @id = "radio_acc1" }) <label for="radio_acc1">Delivered</label>
+                                                    }
+                                                    else if (Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered == false)
+                                                    {
+                                                        @Html.RadioButton("KeyworkActivityPlanReviewDetails.IsActivityDelivered", false, Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered.HasValue && Model.KeyworkActivityPlanReviewDetails.IsActivityDelivered == false ? true : false, new { @id = "radio_acc2" }) <label for="radio_acc2">Not delivered</label>
+
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                @for (int i = 0; i < Model.lstKeyworkActivityPlanActivity1.Count; i++)
+                                {
+                                    <h3>@Html.Raw(Model.lstKeyworkActivityPlanActivity1[i].KeyworkActivityID == 0 || Model.lstKeyworkActivityPlanActivity1[i].KeyworkActivityID >= 20 ? Model.lstKeyworkActivityPlanActivity1[i].Title : Model.lstKeyworkActivityPlanActivity1[i].Name)</h3>
+                                    <div class="border-box">
+                                        <div class="col-lg-12 padding0">
+                                            <div class="col-lg-12 padding10 funkyradio">
+                                                <div class="col-lg-3"><label style="border:0px;padding-top:20px;">Level of engagement :</label></div>
+                                                @if (Model.type == "edit")
+                                                {
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 1, new { @id = "radio11_" + i }) <label for="radio11_@i">High</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 2, new { @id = "radio21_" + i }) <label for="radio21_@i">Medium</label>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 3, new { @id = "radio31_" + i }) <label for="radio31_@i">Low</label>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 4, new { @id = "radio41_" + i }) <label for="radio41_@i">None</label>
+
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="col-lg-2">
+                                                        <div style="display:inline-block;">
+                                                            @if (Model.lstKeyworkActivityPlanActivity1[i].EngadementLevel == 1)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 1, new { @id = "radio11_" + i }) <label for="radio11_@i">High</label>
+                                                            }
+                                                            else if (Model.lstKeyworkActivityPlanActivity1[i].EngadementLevel == 2)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 2, new { @id = "radio21_" + i }) <label for="radio21_@i">Medium</label>
+                                                            }
+                                                            else if (Model.lstKeyworkActivityPlanActivity1[i].EngadementLevel == 3)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 3, new { @id = "radio31_" + i }) <label for="radio31_@i">Low</label>
+                                                            }
+                                                            else if (Model.lstKeyworkActivityPlanActivity1[i].EngadementLevel == 4)
+                                                            {
+                                                                @Html.RadioButtonFor(c => c.lstKeyworkActivityPlanActivity1[i].EngadementLevel, 4, new { @id = "radio41_" + i }) <label for="radio41_@i">None</label>
+                                                            }
+                                                        </div>
+                                                    </div>
+
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-12 padding0">
+                                            <div class="col-lg-6 padding0">
+                                                <div class="float  border-box" style="margin-right:5px;">
+                                                    <label class="col-lg-12" style="border-bottom: dashed black 1px;padding: 10px;">Reasons for low or none participation<span class="fa fa-plus-square-o" title="Add More" onclick="AddActivityReview(this)" style="color: black; cursor: pointer; float: right; margin-top: -8px;font-size: 30px;"></span></label>
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsPreferedToDoOwnThings == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.HiddenFor(c => c.lstKeyworkActivityPlanActivity1[i].ID)
+                                                            @Html.HiddenFor(c => c.lstKeyworkActivityPlanActivity1[i].KeyworkActivityID)
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsPreferedToDoOwnThings", Model.lstKeyworkActivityPlanActivity1[i].IsPreferedToDoOwnThings ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Preferred to do own thing</label>
+                                                        </div>
+                                                    }@if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsNotInTheMoodThatWeek == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsImportanceOfDiscussion", Model.lstKeyworkActivityPlanActivity1[i].IsNotInTheMoodThatWeek ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Not in the mood that week</label>
+                                                        </div>
+                                                    }@if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsNotFeeelingLikeAngaging == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsNotFeeelingLikeAngaging", Model.lstKeyworkActivityPlanActivity1[i].IsNotFeeelingLikeAngaging ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Not feeling like engaging with that particular activity</label>
+                                                        </div>
+                                                    }@if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsOngoingReUsual == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsOngoingReUsual", Model.lstKeyworkActivityPlanActivity1[i].IsOngoingReUsual ?? false, new { @class = "i-checks discussion" })
+                                                            <label>Ongoing refusal to engage in key work activities</label>
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsOther == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsOther", Model.lstKeyworkActivityPlanActivity1[i].IsOther ?? false, new { @class = "i-checks discussion" })
+                                                            @Html.TextBoxFor(c => c.lstKeyworkActivityPlanActivity1[i].OtherTitle, new { @class = "col-lg-11 right" })
+
+                                                        </div>
+                                                    }
+
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsOther1 == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;@Html.Raw(Model.lstKeyworkActivityPlanActivity1[i].IsOther1==true || !string.IsNullOrEmpty(Model.lstKeyworkActivityPlanActivity1[i].IsOther1Title)?"":"display:none")" id="divActivityOther1">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsOther1", Model.lstKeyworkActivityPlanActivity1[i].IsOther1 ?? false, new { @class = "i-checks discussion" })
+                                                            @Html.TextBoxFor(c => c.lstKeyworkActivityPlanActivity1[i].IsOther1Title, new { @class = "col-lg-11 right" })
+
+                                                        </div>
+                                                    }
+                                                    @if (Model.type == "edit" || (Model.type == "view" && Model.lstKeyworkActivityPlanActivity1[i].IsOTher2 == true))
+                                                    {
+                                                        <div class="col-lg-12" style="margin-top:10px;@Html.Raw(Model.lstKeyworkActivityPlanActivity1[i].IsOTher2==true || !string.IsNullOrEmpty(Model.lstKeyworkActivityPlanActivity1[i].IsOther2Title)?"":"display:none")" id="divActivityOther2">
+                                                            @Html.CheckBox("lstKeyworkActivityPlanActivity1[" + i + "].IsOTher2", Model.lstKeyworkActivityPlanActivity1[i].IsOTher2 ?? false, new { @class = "i-checks discussion" })
+                                                            @Html.TextBoxFor(c => c.lstKeyworkActivityPlanActivity1[i].IsOther2Title, new { @class = "col-lg-11 right" })
+
+                                                        </div>
+                                                    }
+                                                </div>
+
+                                            </div>
+                                            <div class="col-lg-6 padding0">
+                                                <div class="float border-box" style="margin-left:5px;">
+                                                    <label class="col-lg-12" style="border-bottom: dashed black 1px;padding: 10px;">What steps will be taken to improve low or medium engagement./ How do you propose to maintain the high engagement already achieved </label>
+                                                    <div class="col-lg-12" style="margin-top:10px;">
+                                                        @Html.TextAreaFor(c => c.lstKeyworkActivityPlanActivity1[i].StepsAreTaken, new { @class = "form-control", @style = "height:142px;" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+
+                            </div>
+                            <div class="row ">
+                                <div class="col-lg-12">
+                                    @if (Model.type != "view")
+                                    {
+                                        <button type="button" class="btn-primary clear" onclick="SubmitForm();" style="display: inline-block">Save</button>
+                                    }
+                                    @*@if (Model.type != "view" && (UserSession.userDetails.IsSuperAdmin || !Model.KeyworkActivityPlanDetails.IsPublish))
+                                        {
+                                            <button type="button" class="btn-primary" onclick="PublishForm();" style="display: inline-block">Publish</button>
+                                        }*@
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="emailModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Email Report</h4>
+            </div>
+            @using (Ajax.BeginForm("SendReport", "KeyworkActivityPlannerReview", new AjaxOptions
+            {//GetPatients is name of method in PatientController
+                InsertionMode = InsertionMode.ReplaceWith,//target element(#patientList) will be replaced
+                OnSuccess = "CloseEmailDailog(data);"
+                //,LoadingElementId = "loader" // div with .gif loader - that is shown when data are loading
+            }))
+            {
+                <input name="NewID" type="hidden" value="@Model.KeyworkActivityPlanDetails.ID" />
+                <input name="ID" type="hidden" value="@Model.KeyworkActivityPlanDetails.ID" />
+                <input id="hdnSearchDatess" name="logDate" type="hidden">
+                <input name="LocalAuthorityCareID" type="hidden" value="@Model.KeyworkActivityPlanDetails.LocalAthorityCareID" />
+                <div class="modal-body" style="height:150px;">
+                    <div class="col-sm-12 col-xs-12 left">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Email ID</label>
+                                <input name="ToEmail" type="text" class="form-control required" />
+                                @Html.ValidationMessage("ToEmail")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-default">Send</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Styles{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.default.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.common.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.common-bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Plugins/kendo/kendo.bootstrap.min.css")" rel="stylesheet" />
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.common-material.min.css" />
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.min.css" />
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.mobile.min.css" />
+
+
+
+    <style type="text/css">
+        h3 {
+            margin-bottom: 0px !important;
+        }
+
+        .funkyradio input[type="radio"]:checked ~ label::before, .funkyradio input[type="checkbox"]:checked ~ label::before {
+            content: '\2714';
+            text-indent: .4em;
+            color: black;
+            background-color: white;
+            border: solid black 1px;
+            font-size: 20px;
+        }
+
+        .funkyradio input[type="radio"]:empty ~ label::before {
+            background: white;
+            border: solid black 1px;
+            color: black;
+        }
+
+        .funkyradio input[type="radio"]:empty ~ label, .funkyradio input[type="checkbox"]:empty ~ label {
+            margin-top: 10px;
+            color: black;
+        }
+
+        .padding0 {
+            padding: 0px;
+        }
+
+        .padding10 {
+            padding: 10px;
+        }
+
+        .fa-remove {
+            font-size: 2em;
+            color: red;
+            padding-top: 5px;
+        }
+
+        .main-banner1 {
+            float: left;
+            width: 100%;
+            background: -moz-linear-gradient(top, rgba(221,221,221,1) 0%, rgba(221,221,221,0.4) 100%);
+            background: -webkit-linear-gradient(top, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(221,221,221,1) 0%,rgba(221,221,221,0.4) 100%);
+        }
+
+        .banner-conn {
+            float: left;
+            width: 100%;
+            text-align: left;
+        }
+
+            .banner-conn .my-pro {
+                /*width: 120px;*/
+                margin: 0;
+                position: relative;
+                bottom: -5px;
+            }
+
+            .banner-conn .my-pro {
+                /*width: 120px;*/
+                margin: 0;
+                position: relative;
+                bottom: -5px;
+            }
+
+                .banner-conn .my-pro img {
+                    height: 100%;
+                    width: 100%;
+                    padding: 0px;
+                    object-fit: cover;
+                }
+
+        .my-pro {
+            width: 150px;
+            height: 150px;
+            float: none;
+            margin: -40px auto 0;
+            display: inline-block;
+            border: 5px solid #ffffff;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -moz-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+            -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .banner-conn img {
+            height: 75px;
+        }
+
+        .banner-conn h1 {
+            font-size: 20px;
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            width: auto;
+            display: inline-block;
+            float: left;
+            clear: both;
+            padding: 10px 0;
+            text-transform: none;
+            color: #333333;
+        }
+    </style>
+}
+@section scripts
+{
+
+    @*<script src="~/Scripts/jquery-ui.min.js"></script>
+        <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>*@
+    @*<script src="https://kendo.cdn.telerik.com/2018.3.911/js/jquery.min.js"></script>*@
+
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/iCheck")
+    <script src="~/Scripts/Plugins/Kendo/kendo.all.min.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('#spnStaffGuide').hover(function (ev) {
+                $('#spnStaffGuideContent').stop(true, true).fadeIn();
+            }, function (ev) {
+                $('#spnStaffGuideContent').stop(true, true).fadeOut();
+            }).mousemove(function (ev) {
+                $('#spnStaffGuideContent').css({ left: ev.layerX + 10, top: ev.layerY + 10 });
+            });
+            InitiliseCheckbox();
+            $(".datepicker").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+
+            //$('.activity').change(function () {
+            //    console.log(1);
+            //});
+            if ('@Model.type' == "view") {
+                IsViewMode=true;
+                $("#frmActivityReport input,#frmActivityReport textarea").prop('disabled', true);
+                //$('#frmActivityReport textarea').replaceWith(function () {
+                //    return '<label class="lable-inline"  disabled>' + $(this).val() + '</p>';
+                //});
+            }
+            SaveDataWithInterval();
+            //$(".date_picker").datepicker().datepicker("setDate", new Date());
+
+        });
+
+        function InitiliseCheckbox() {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+
+            $('input').on('ifUnchecked', function (event) {
+                $('#activity_' + $(this).attr('accid')).hide();
+            });
+
+        }
+
+        function PublishForm() {
+            if ($("#frmActivityReport").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("#hdnIsAutoSave").val("false");
+                $("#frmActivityReport").submit();
+            }
+        }
+
+        function SubmitForm() {
+            $("#hdnIsAutoSave").val("false");
+            $("#frmActivityReport").submit();
+        }
+
+        function SubmitAutoSaveForm() {
+            //$("#frmActivityReport").submit();
+        }
+
+        function SaveDataWithInterval() {
+            setInterval(function () {
+                $("#hdnIsAutoSave").val("true");
+                SubmitAutoSaveForm();
+            }, autoSaveInterbal);
+        }
+
+
+        function callback(data)
+        {
+            if (data.result>0) {
+                if($("#hdnIsAutoSave").val()=="false")
+                {
+                    if(IsAutoLogout===false)
+                    {
+                        window.location.href='@Url.Action("List", "KeyworkActivityPlanner", new { area= "TeamDashboard", LocalAuthorityCareID = Model.KeyworkActivityPlanDetails.LocalAthorityCareID })'
+                    }
+                    IsAutoLogout=false;
+                }
+                else
+                {
+                    $("#KeyworkActivityPlanDetails_ID").val(data.data);
+                }
+                //showAlert("success", data.message);
+            }
+            else {
+                showAlert("error", data.message);
+            }
+
+        }
+
+        function CloseEmailDailog(responce) {
+            if (responce) {
+                $("#ToEmail").val("");
+                $('#emailModal').modal('hide');
+                showAlert("success", "Email sent successfully");
+            }
+            //$('#myModal').modal('hide');
+        }
+
+        function Delete()
+        {
+            if(confirm("Are you sure you want to delete this report?"))
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Delete", "KeyworkActivityPlannerReview", new {area= "TeamDashboard" })",
+                    data:{ID:'@Model.KeyworkActivityPlanDetails.ID'},
+                    cache: false,
+                    success: function (responce) {
+                        if(responce>0)
+                            window.location.href='@Url.Action("List", "KeyworkActivityPlanner", new { area = "TeamDashboard", LocalAuthorityCareID = Model.KeyworkActivityPlanDetails.LocalAthorityCareID, viewtype="deleted" })';
+                    }
+                });
+            }
+        }
+
+        function Download() {
+            window.location.href='@Html.Raw(Url.Action("GeneratePDF", "Print", new {area= "", ID = Model.KeyworkActivityPlanDetails.ID, LocalAuthorityCareID = Model.KeyworkActivityPlanDetails.LocalAthorityCareID, type=Convert.ToInt32(enumReportType.KeyworkReportReview)}))';
+        }
+
+        function AddDiscussionReview(e) {
+            if ($(e).closest(".col-lg-6").find("#divDiscussionOther1").is(":visible"))
+                $(e).closest(".col-lg-6").find("#divDiscussionOther2").show();
+            else
+                $(e).closest(".col-lg-6").find("#divDiscussionOther1").show();
+        }
+
+        function AddActivityReview(e) {
+            if ($(e).closest(".col-lg-6").find("#divActivityOther1").is(":visible"))
+                $(e).closest(".col-lg-6").find("#divActivityOther2").show();
+            else
+                $(e).closest(".col-lg-6").find("#divActivityOther1").show();
+
+        }
+    </script>
+}
+
+
+

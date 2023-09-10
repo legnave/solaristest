@@ -1,0 +1,598 @@
+﻿@using Solaris.Web.Helpers;
+@model  Solaris.Modal.Models.MonthlyReporsNewModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "";
+    string occuredOnce = "Occured once";
+    string occuredMultiple = "Occured more than once";
+}
+<div style="border:solid #2EA3AB 1px;">
+    <table style="width:100%;">
+        <thead>
+            <tr style="background-color:#2EA3AB;color:white;text-align:center;">
+                <th colspan="2"><h1>Monthly Report</h1> </th>
+            </tr>
+        </thead>
+        <tbody style="font-size:25px;">
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px;"><b>Name Of Child</b> </td>
+                <td>@UserSession.Current.Name</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>From Date</b></td>
+                <td>@Html.Raw(Model.monthlyReport.FromDate.HasValue ? Model.monthlyReport.FromDate.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:20px;">
+                <td style="width:300px;padding:10px"><b>To Date</b></td>
+                <td>@Html.Raw(Model.monthlyReport.ToDate.HasValue ? Model.monthlyReport.ToDate.Value.ToString("d") : "")</td>
+            </tr>
+            <tr style="padding:10px;">
+                <td style="width:300px;padding:10px"><b>Report Created By</b></td>
+                <td>@Model.monthlyReport.CreatedBy</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Side Notes</b> </th>
+            </tr>
+            <tr>
+                <td style="padding-left:10px">
+                    @Html.Raw(Html.Encode(Model.monthlyReport.SideNotes).Replace("\n", "<br />"))
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Skill Development</b> </th>
+            </tr>
+            <tr>
+                <td>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Self - Care / Personal Hygiene</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.PersonalHygiene).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.PersonalHygieneScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Cooking/Food Shopping</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.Cooking).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.CookingScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>General Budgeting</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.GeneralBudgeting).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.GeneralBudgetingScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Emotional wellbeing</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.EmotionalWelbeing).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.EmotionalWelbeingScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>CoOperation & Compilance</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.CoOperationCompilance).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.CoOperationCompilanceScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Social Interaction/Relationships</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.SocialInteraction).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.SocialInteractionScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Physical Health</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.PhysicalHealth).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.PhysicalHealthScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Knowledge Of Local Resources</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.KnowledgeOfLocalResources).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.KnowledgeOfLocalResourcesScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Education/Training</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.EducationTraining).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.EducationTrainingScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b>Employment</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.Employement).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px">Score achieved scale of 1-10</td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.EmployementScore)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;"><b>Keywork Session</b> </th>
+            </tr>
+            <tr>
+                <td>
+                    <div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+                        <table style="width:100%;">
+                            <tbody style="font-size:25px;">
+                                <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                                    <th style="font-size:30px;padding:10px;" colspan="4"><b> Details of Session</b> </th>
+                                </tr>
+                                <tr style="text-align:left;">
+                                    <td style="padding:10px;" colspan="4">
+                                        <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                                            @Html.Raw(Html.Encode(Model.monthlyReport.KeyworkSession).Replace("\n", "<br />"))
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;width:400px"> Delivered By </td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.KeyworkDeleveredBy)
+                                    </td>
+                                    <td style="padding:10px;width:400px"> How many hours across the week? </td>
+                                    <td style="padding-left:10px">
+                                        @Html.Raw(Model.monthlyReport.HoursAcrossWeek)
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="4"><b> Outcome of session</b> </th>
+            </tr>
+            <tr style="text-align:left;">
+                <td style="padding:10px;" colspan="4">
+                    <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                        @Html.Raw(Html.Encode(Model.monthlyReport.OutcomeAction).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="4"><b> Follow up action</b> </th>
+            </tr>
+            <tr style="text-align:left;">
+                <td style="padding:10px;" colspan="4">
+                    <div style="margin-top:10px;min-height:50px;border:solid #2EA3AB 1px;padding:10px;">
+                        @Html.Raw(Html.Encode(Model.monthlyReport.FollowupAction).Replace("\n", "<br />"))
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="4"><b>Appointments/Attendance</b> </th>
+            </tr>
+            <tr style="text-align:left;border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Date
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;width:500px">
+                    Appointment details
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Attended/Missed
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;"></td>
+            </tr>
+            @for (int i = 0; i < Model.lstAppointmentAttendance.Count(); i++)
+            {
+                <tr>
+                    <td style="padding:10px;">
+
+                        @Html.Raw(Model.lstAppointmentAttendance[i].AppointmentDate.HasValue ? Model.lstAppointmentAttendance[i].AppointmentDate.Value.ToString("d") : "")
+                    </td>
+                    <td style="padding:10px;">
+                        @Html.Raw(Model.lstAppointmentAttendance[i].Details)
+                    </td>
+                    <td style="padding:10px;">
+                        <img class="img-responsive ic-tick" src="@Html.Raw(Model.lstAppointmentAttendance[i].IsAttend.HasValue && Model.lstAppointmentAttendance[i].IsAttend.Value ? System.Configuration.ConfigurationManager.AppSettings["url"] + "/Content/Images/green-tick.png" : System.Configuration.ConfigurationManager.AppSettings["url"] + "/Content/Images/red-cross.png")" alt="" />
+                    </td>
+                </tr>
+            }
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;text-align:left;">
+                <th style="font-size:30px;padding:10px;" colspan="4"><b>Education/Training Attendance</b> </th>
+            </tr>
+            <tr style="text-align:left;border-bottom:solid black 1px;">
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Date
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;width:500px">
+                    Appointment details
+                </td>
+                <td style="padding:10px;border-bottom:solid black 1px;">
+                    Attended/Missed
+                </td>
+            </tr>
+            @for (int i = 0; i < Model.lstEducationAttendance.Count(); i++)
+            {
+                <tr>
+                    <td style="padding:10px;">
+                        @Html.Raw(Model.lstEducationAttendance[i].AppointmentDate.HasValue ? Model.lstEducationAttendance[i].AppointmentDate.Value.ToString("d") : "")
+                    </td>
+                    <td style="padding:10px;">
+                        @Html.Raw(Model.lstEducationAttendance[i].Details)
+                    </td>
+                    <td style="padding:10px;">
+                        <img class="img-responsive ic-tick" src="@Html.Raw(Model.lstEducationAttendance[i].IsAttend.HasValue && Model.lstEducationAttendance[i].IsAttend.Value ? System.Configuration.ConfigurationManager.AppSettings["url"] + "/Content/Images/green-tick.png" : System.Configuration.ConfigurationManager.AppSettings["url"] + "/Content/Images/red-cross.png")" alt="" />
+                    </td>
+                </tr>
+            }
+    </table>
+</div>
+<div style="border:solid #2EA3AB 1px;margin-top:20px;min-height:100px;">
+    <table style="width:100%;">
+        <tbody style="font-size:25px;">
+            <tr style="background-color:#2EA3AB;color:white;">
+                <th style="font-size:30px;padding:10px;text-align:left;"><b>Behaviour Statistics</b> </th>
+            </tr>
+            <tr>
+                <td>
+                    <table class="table table-bordered table-striped" style="width:100%;font-size:25px;font-size:25px;">
+                        <tbody>
+                            <tr valign="left">
+                                <th valign="left" style="border-bottom:solid black 1px;width:400px;text-align:left;"><strong>Behaviour Statistics</strong></th>
+                                <th valign="left" style="border-bottom:solid black 1px;width:200px;"><strong></strong></th>
+                                <th valign="left" style="border-bottom:solid black 1px;"><strong></strong></th>
+                            </tr>
+                            @if (Model.statisticBehavioursDetails.BullyingOnce || Model.statisticBehavioursDetails.BullyingMultiple)
+                            {
+                                <tr>
+                                    <td>Bullying</td>
+                                    <td>
+                                        @Html.Raw(Model.statisticBehavioursDetails.BullyingOnce ? occuredOnce : "-")
+                                    </td>
+                                    <td>
+                                        @Html.Raw(Model.statisticBehavioursDetails.BullyingMultiple ? occuredMultiple : "-")
+                                    </td>
+                                </tr>
+                            }
+
+                            @if (Model.statisticBehavioursDetails.FireSettingOnce || Model.statisticBehavioursDetails.FireSettingMutiple)
+                            {
+                                <tr>
+                                    <td>Fire Setting</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.FireSettingOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.FireSettingMutiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.CriminalOnce || Model.statisticBehavioursDetails.CriminalMultiple)
+                            {
+                                <tr>
+                                    <td>Criminal Damage</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.CriminalOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.CriminalMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.PropertyOnce || Model.statisticBehavioursDetails.PropertyMultiple)
+                            {
+                                <tr>
+                                    <td>Property Damage</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.PropertyOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.PropertyMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.DrugSubstanceUseOnce || Model.statisticBehavioursDetails.DrugSubstanceUseMultiple)
+                            {
+                                <tr>
+                                    <td>Drug/Substance Use</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.DrugSubstanceUseOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.DrugSubstanceUseMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.GrugDealingOnce || Model.statisticBehavioursDetails.GrugDealingMultiple)
+                            {
+                                <tr>
+                                    <td>Drug Dealing</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.GrugDealingOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.GrugDealingMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.RacialAbuseonce || Model.statisticBehavioursDetails.RacialAbuseMultiple)
+                            {
+                                <tr>
+                                    <td>Racial Abuse</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.RacialAbuseonce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.RacialAbuseMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.VerbalAbuseOnce || Model.statisticBehavioursDetails.VerbalAbuseMultiple)
+                            {
+                                <tr>
+                                    <td>Verbal Abuse</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.VerbalAbuseOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.VerbalAbuseMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.ArgumentOnce || Model.statisticBehavioursDetails.ArgumentMultiple)
+                            {
+                                <tr>
+                                    <td>Arguement or altercation</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.ArgumentOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.ArgumentMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.AssaultOnce || Model.statisticBehavioursDetails.AssaultMutiple)
+                            {
+                                <tr>
+                                    <td>Assault</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.AssaultOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.AssaultMutiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.NonCoOperationOnce || Model.statisticBehavioursDetails.NonCoOperationMutiple)
+                            {
+                                <tr>
+                                    <td>Non - cooperation or compliance</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.NonCoOperationOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.NonCoOperationMutiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.UnAthorisedAbsenceOnce || Model.statisticBehavioursDetails.UnAthorisedAbsenceMultiple)
+                            {
+                                <tr>
+                                    <td>Unauthorised absence</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.UnAthorisedAbsenceOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.UnAthorisedAbsenceMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.SexulisedOnce || Model.statisticBehavioursDetails.SexulisedMultiple)
+                            {
+                                <tr>
+                                    <td>Sexualised behaviour</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.SexulisedOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.SexulisedMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.IncitingTerroristOnce || Model.statisticBehavioursDetails.IncitingTerroristMultiple)
+                            {
+                                <tr>
+                                    <td>Inciting terrorist acts</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.IncitingTerroristOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.IncitingTerroristMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.SelfHarmOnce || Model.statisticBehavioursDetails.SelfHarmMultiple)
+                            {
+                                <tr>
+                                    <td>Self harm</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.SelfHarmOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.SelfHarmMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.SuicidalOnce || Model.statisticBehavioursDetails.SuicidalMultiple)
+                            {
+                                <tr>
+                                    <td>Suicidal ideation</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.SuicidalOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.SuicidalMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+                            }
+                            @if (Model.statisticBehavioursDetails.TheftOnce || Model.statisticBehavioursDetails.TheftMultiple)
+                            {
+                                <tr>
+                                    <td>Theft</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.TheftOnce ? occuredOnce : "-")</td>
+                                    <td>@Html.Raw(Model.statisticBehavioursDetails.TheftMultiple ? occuredMultiple : "-")</td>
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

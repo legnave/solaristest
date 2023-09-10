@@ -1,0 +1,100 @@
+﻿@model Solaris.Modal.Models.MissingChildAddModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Missing child resources list</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-xs-2">Address</th>
+                                        <th class="col-xs-2">Friend's phone no</th>
+                                        <th class="col-xs-2">Height</th>
+                                        <th class="col-xs-2">Eye color</th>
+                                        <th class="col-xs-2">Hair color</th>
+                                        <th class="col-xs-2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        if (Model != null && Model.lstMissingChildResourcesDetails.Count() > 0)
+                                        {
+                                            foreach (var data in Model.lstMissingChildResourcesDetails)
+                                            {
+                                                <tr>
+                                                    <td>@data.Address</td>
+                                                    <td>@data.FriendsPhoneNo</td>
+                                                    <td>@data.Height</td>
+                                                    <td><div style="height:20px;width:20px;background-color:#@data.EyeColor"></div></td>
+                                                    <td><div style="height:20px;width:20px;background-color:#@data.HairColor"></div></td>
+                                                    <td>
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 11 && c.IsEdit == true).Count() > 0)
+                                                        {
+                                                            <text>
+                                                                <a href="@Url.Action("Add", "MissingChildResources", new { @ID = data.NewID, LocalAuthorityCareID = data.LocalAuthorityCareID, viewType = "edit" })">Edit</a>&nbsp;|&nbsp;
+                                                            </text>
+                                                        }
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 11 && c.IsView == true).Count() > 0)
+                                                        {
+                                                            <a href="@Url.Action("Add", "MissingChildResources", new { @ID = data.NewID, LocalAuthorityCareID = data.LocalAuthorityCareID, viewType = "view" })">View</a> 
+                                                        }
+                                                        @if (userDetails.IsSuperAdmin || userPermission.Where(c => c.ModuleID == 11 && c.IsDelete == true).Count() > 0)
+                                                        {
+                                                            <a href="javascript:void(0)" onclick="Delete(@data.ID);">&nbsp;|&nbsp; Delete</a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="4" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@if (UserSession.Current.IsEndedPlacement == true)
+{
+    @Html.Partial("_EndedPlacement")
+}
+<script type="text/javascript">
+    function Delete(ID) {
+        if (confirm("Are you sure you want to delete this report?")) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Delete", "MissingChildResources", new {area= "TeamDashboard" })",
+                data: { ID: ID },
+                cache: false,
+                success: function (responce) {
+                    if (responce > 0)
+                        window.location.reload();
+                }
+            });
+        }
+    }
+</script>

@@ -1,0 +1,190 @@
+﻿@model Solaris.Modal.Models.UnitDetailsDataModel
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Add", "UnitDetails", FormMethod.Post, new { @autocomplete = "off" }))
+{
+
+    <section>
+        <div class="main-banner">
+            <div class="container ">
+                <h1>Unit creator<br></h1>
+                <div class="right">
+                    <a href="@Url.Action("List", "UnitDetails", new { area = "Administration" })" class="btn-primary"><i class="fa fa-reply"></i> Return to List</a>
+                </div>
+            </div>
+        </div>
+        <div class="myraw inner-content" style="padding-top:0px;">
+            <div class="container weekly-report">
+                <div class="right">
+                    @*<a href="@Url.Action("LocalAuthorityCareUnitDetails", "UnitDetails", new { area = "Administration" })" class="btn-primary">Daily Log</a>*@
+                    @if (Model.viewType != "view")
+                    {
+                        <button type="submit" class="btn-primary clear" onclick="SubmitForm();">Save</button>
+                    }
+                </div>
+                <div class="inner-forms float" style="margin-top:10px;">
+                    <div class="row">
+                        <div class="float">
+                            <div class="col-sm-12 col-xs-12 pull-left">
+                                @Html.HiddenFor(c => c.unitDetails.ID)
+                                <div class="col-sm-6 col-xs-12 pull-left">
+                                    <div class="form-group">
+                                        <input type="text" style="display:none">
+                                        <input type="password" style="display:none">
+                                        <label class="full-width">Name</label>
+                                        @Html.TextBoxFor(c => c.unitDetails.Name, new { @class = "form-control required", @value = "", @autocomplete = "off" })
+                                        @Html.ValidationMessageFor(c => c.unitDetails.Name)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">No. of bedrooms</label>
+                                        @Html.TextBoxFor(c => c.unitDetails.NumberOfBedrooms, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.unitDetails.NumberOfBedrooms)
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xs-12 pull-left">
+                                    <div class="form-group">
+                                        <label class="full-width">Postcode</label>
+                                        @Html.TextBoxFor(c => c.unitDetails.Postcode, new { @class = "form-control required", @autocomplete = "off" })
+                                        @Html.ValidationMessageFor(c => c.unitDetails.Postcode)
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">No. of vacant rooms</label>
+                                        @Html.TextBoxFor(c => c.unitDetails.NumberOfVacantRooms, new { @class = "form-control required" })
+                                        @Html.ValidationMessageFor(c => c.unitDetails.NumberOfVacantRooms)
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xs-12 pull-left">
+                                    <div class="form-group">
+                                        <label class="full-width">Remove residents</label>
+                                        @Html.TextBoxFor(c => c.unitDetails.RemoveResidents, new { @class = "form-control", @autocomplete = "off" })
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="full-width">Additional unit information</label>
+                                        @Html.TextAreaFor(c => c.unitDetails.Description, new { @class = "form-control", @autocomplete = "off" })
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Images</label>
+                                        <div id="ImageDropZone" class="dropzone text-center" tabindex="5">
+                                            <div id="ImageFilePreview" class="dropzone-previews"></div>
+                                            <div class="dz-message" data-dz-message><span>Upload file here</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.viewType != "view")
+                            {
+                                <button type="submit" class="btn-primary clear">Save</button>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+}
+
+
+@section Styles
+{
+    <link href="@Url.Content("~/Content/App/dropzone/basic.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/App/dropzone/dropzone.css")" rel="stylesheet" />
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+}
+
+@section scripts
+{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/iCheck")
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
+    <script type="text/javascript">
+
+        function SubmitForm() {
+            $("#frmLocationDetails").submit();
+        }
+
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+
+            $("#txtLogDate").datetimepicker({ format: dateFormat, timepicker: false, scrollMonth: false });
+            $('#ImageDropZone').dropzone({
+                url: "@Url.Action("UploadUnitDetailsImage", "File",new {area="" })",
+                autoProcessQueue: true,
+                addRemoveLinks: false,
+                maxFiles: 10,
+                maxFilesize: 100, // Unit : MB
+                parallelUploads: 1,
+                uploadMultiple: true,
+                dictRemoveFile: 'Remove File',
+                dictCancelUpload: 'Cancel Upload',
+                dictCancelUploadConfirmation: 'Are you sure you want to cancel upload?',
+                init: function () {
+                    attachmentDropzone = this;
+                    this.on("addedfile", function (file) {
+                        if (this.files.length) {
+                            var _i, _len, _ref = this.files.slice();
+                            for (_i = 0, _len = this.files.length; _i < _len - 1; _i++) // -1 to exclude current file
+                            {
+                                if (_ref[_i].name === file.name && _ref[_i].size === file.size) {
+                                    this.removeFile(_ref[_i]);
+                                }
+                            }
+                        }
+
+                        if (this.files.length > this.options.maxFiles) {
+                            this.removeFile(file);
+                            return false;
+                        }
+                        // check for size
+                        var filecount = this.files.length - 1;
+                        var ext = this.files[filecount].name.split('.').pop();
+                        if (ext.trim().toLowerCase() != "jpg" && ext.trim().toLowerCase() != "png" && ext.trim().toLowerCase() != "jpeg") {
+                            alert('Please upload valid file.');
+                            this.removeFile(file);
+                            return false;
+                        }
+                        else if (file.size > (this.options.maxFilesize / this.options.maxFiles) * 1024 * 1024) {
+                            alert('File size in increased.' + file.name);
+                            this.removeFile(file);
+                            return false;
+                        }
+
+                    });
+                    this.on("removedfile", function (file) {
+                        $("#hdnLogo").val("");
+                    });
+                    //this.on("complete", function (file) {
+                    //    this.removeAllFiles(true);
+                    //})
+                    this.on('resetFiles', function () {
+                        if (this.files.length != 0) {
+                            for (i = 0; i < this.files.length; i++) {
+                                this.files[i].previewElement.remove();
+                            }
+                            this.files.length = 0;
+                        }
+                    });
+                },
+                success: function (file, response) {
+                    file.previewElement.classList.add("dz-success");
+                }
+            });
+            if ('@Model.viewType' == 'view') {
+                $('input, textarea, button, select,file').attr('disabled', 'disabled');
+                $(".dz-hidden-input").prop("disabled", true);
+            }
+        });
+
+
+    </script>
+}
+

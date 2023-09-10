@@ -1,0 +1,228 @@
+﻿@model Solaris.Modal.Models.ProgressionTargetAddModel
+@{
+    ViewBag.Title = "ViewReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>View Progression<br>@*<span><strong>Date:</strong> August 2018</span>*@</h1>
+            <a href="@Url.Action("TeamDashboard", "Home", new { @area = "", localAuthorityCareID = Model.localAuthorityCareID })" class="btn-primary right" id=""><i class="fa fa-reply"></i>  Return to team dashboard</a>
+        </div>
+    </div>
+    <div class="myraw inner-content monthly-progression-raw">
+
+        <div class="container">
+
+            <p>This progression chart covers skills development cumulative for the last full month scored against agreed 3 month target and initial skills scores at the beginning of the placement which usually starts within the first 2 weeks of the actual placement start date.</p>
+            <div class="row">
+                <span class="seprator float"></span>
+                <div class="col-sm-12 col-xs-12">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th style="width:250px;"><h3>Progression Type :</h3></th>
+                                <th>
+                                    <select class="form-control" id="ddlProgressionType">
+                                        <option value="">Select Progression</option>
+                                        <option value="1">Three month progression</option>
+                                        <option value="2">Six months progression</option>
+                                        <option value="3">Twelve months progression</option>
+                                    </select>
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+                    <div id="progression-details">
+                        @*<div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th><h3>Skill Development</h3></th>
+                                            <th><h3>Score at start of placement</h3></th>
+                                            <th><h3>Agreed 3 Month Target</h3></th>
+                                            <th><h3>Achieved Targets</h3></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var data in Model.lstProgressionTargets)
+                                    {
+                                            <tr>
+                                                <td> @data.Name</td>
+                                                <td>@Html.Raw(data.ScoreAtPlacement * 10)%</td>
+                                                <td>@Html.Raw(data.ThreeMonthTarget * 10)%</td>
+                                                <td>50%</td>
+                                            </tr>
+                                    }
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td>Total</td>
+                                            <td>@Html.Raw(Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count() > 0 ? ((Model.lstProgressionTargets.Sum(c => c.ScoreAtPlacement) * 10) / Model.lstProgressionTargets.Count()) : 0)%</td>
+                                            <td>@Html.Raw(Model.lstProgressionTargets != null && Model.lstProgressionTargets.Count() > 0 ? ((Model.lstProgressionTargets.Sum(c => c.ThreeMonthTarget) * 10) / Model.lstProgressionTargets.Count()) : 0)%</td>
+                                            <td>50%</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="chart-raw float">
+                                <div id="chart" style="background: center no-repeat url('../content/shared/styles/world-map.png');">
+
+                                </div>
+                            </div>*@
+                        @Html.Partial("~/Areas/TeamDashboard/Views/ProgressionTargets/_ViewProgressionTargets.cshtml", Model)
+                    </div>
+                    @Html.Partial("~/Areas/TeamDashboard/Views/shared/_AuthorisedComment.cshtml")
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.default.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.common.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.common-bootstrap.min.css")" rel="stylesheet" />
+<link href="@Url.Content("~/Content/Plugins/kendo/kendo.bootstrap.min.css")" rel="stylesheet" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.common-material.min.css" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.min.css" />
+<link rel="stylesheet" href="https://kendo.cdn.telerik.com/2018.3.911/styles/kendo.material.mobile.min.css" />
+
+<script src="https://kendo.cdn.telerik.com/2018.3.911/js/jquery.min.js"></script>
+@section scripts{
+    <script src="@Url.Content("~/Scripts/Plugins/Kendo/kendo.all.min.js")"></script>
+    <script type="text/javascript">
+        var commentType = "ProgressionTargets";
+        var reportLink = window.location.href;
+        var refreshUrl='@Url.Action("ViewReport", "ProgressionTargets",new {area= "TeamDashboard", localAuthorityCareID=Model.localAuthorityCareID })'
+        var reportContent = "";
+        function createChart() {
+            $("#chart").kendoChart({
+                chartArea: {
+                    height: 500
+                },
+                title: {
+                    @if(Model.ProgressionType==1)
+                    {
+                        <text>text:"Three months progression"</text>
+                    }
+                    else if(Model.ProgressionType==2)
+            {
+                <text>text:"Six months progression"</text>
+            }
+            else if(Model.ProgressionType==3)
+            {
+                <text>text:"Twelve months progression"</text>
+            }
+
+                },
+                legend: {
+                    position: "top",
+                    visible: true
+                },
+                seriesDefaults: {
+                    type: "column",
+                    labels: {
+                        visible: false,
+                        background: "transparent",
+                        format: "{0:n2}%"
+                    }
+                    //stack: {
+                    //    type: "100%"
+                    //}
+                },
+                series: [
+                    {
+                        name: "Score at start of placement",
+                        data: [@{
+                            foreach (var data in Model.lstProgressionTargets)
+                            {
+                                <text>@Html.Raw(data.ScoreAtPlacement*10),</text>
+                            }
+                        }]
+                    },
+                    {
+                        @*name: "Agreed 3 Month Target",
+                        data: [@{
+                            foreach (var data in Model.lstProgressionTargets)
+                            {
+                                <text>@Html.Raw(data.ThreeMonthTarget * 10),</text>
+                            }
+                        }]*@
+                        @if (Model.ProgressionType == 1)
+                            {
+                                <text>
+                        name: "Agreed 3 Month Target",
+                        data: [@{
+                                    foreach (var data in Model.lstProgressionTargets)
+                                    {
+                                        <text> @Html.Raw(data.ThreeMonthTarget * 10),</text>
+                                    }
+                                }]
+                        </text>
+                            }
+                        else if (Model.ProgressionType ==2)
+                            {
+                                <text>
+                        name: "Agreed 6 Month Target",
+            data: [@{
+                                    foreach (var data in Model.lstProgressionTargets)
+                                    {
+                                        <text> @Html.Raw(data.SixMonthTarget * 10),</text>
+                                    }
+                                }]
+            </text>
+                            }
+                        else if (Model.ProgressionType ==3)
+                            {
+                                <text>
+            name: "Agreed 12 Month Target",
+            data: [@{
+                                    foreach (var data in Model.lstProgressionTargets)
+                                    {
+                                        <text> @Html.Raw(data.TwelveMonthTarget * 10),</text>
+                                    }
+                                }]
+            </text>
+                            }
+        },
+        {
+        name: "Achieved Target",
+            //data: [@Html.Raw(Model.weeklyReportScore.PersonalHygieneScore*10),@Html.Raw(Model.weeklyReportScore.CookingScore*10),@Html.Raw(Model.weeklyReportScore.EmotionalWelbeingScore*10),@Html.Raw(Model.weeklyReportScore.SocialInteractionScore*10),@Html.Raw(Model.weeklyReportScore.PhysicalHealthScore*10),@Html.Raw(Model.weeklyReportScore.EmployementScore*10), @Html.Raw(Model.weeklyReportScore.KnowledgeOfLocalResourcesScore*10), @Html.Raw(Model.weeklyReportScore.EducationTrainingScore * 10), 0, 0,@Html.Raw(Model.weeklyReportScore.CoOperationCompilanceScore * 10)]
+        data: [@Html.Raw(Model.weeklyReportScore.PersonalHygieneScore*10),@Html.Raw(Model.weeklyReportScore.CookingScore * 10),@Html.Raw(Model.weeklyReportScore.GeneralBudgetingScore * 10), @Html.Raw(Model.weeklyReportScore.EmotionalWelbeingScore * 10),@Html.Raw(Model.weeklyReportScore.CoOperationCompilanceScore * 10),@Html.Raw(Model.weeklyReportScore.SocialInteractionScore * 10), @Html.Raw(Model.weeklyReportScore.PhysicalHealthScore * 10),@Html.Raw(Model.weeklyReportScore.KnowledgeOfLocalResourcesScore * 10),@Html.Raw(Model.weeklyReportScore.EducationTrainingScore * 10), @Html.Raw(Model.weeklyReportScore.EmployementScore * 10),@Model.weeklyReportScore.AppointmentAttendanceScore,@Model.weeklyReportScore.GeneralAttendanceScore],
+        }
+        ],
+        valueAxis: {
+                line: {
+                    visible: true
+                },
+            minorGridLines: {
+                    visible: true
+            }
+        },
+        categoryAxis: {
+            categories: ["Self-Care/\nPersonal\nHygiene","Cooking/\nFood\nShopping","General\nBudgeting","Emotional\nWellbeing","Cooperation &\nCompliance","Social\nInteraction/\nRelationships","Physical\nhealth","Knowledge Of\nLocal\nResources","Education/\nTraining","Employment","Education/\nTraining\nAttendance","Appointment\nAttendance"],
+                //categories: ['Self-Care/\nPersonal\nHygiene', 'Cooking/\nBudgeting', 'Emotional\nWellbeing', 'Social\nInteraction/\nRelationships', 'Physical\nHealth', 'Employment', 'Knowledge Of\nLocal\nResources', 'Education/\nTraining ', 'Education/\nTraining\nAttendance ', 'Appointments/\nAttendance', 'Cooperation &\nCompliance'],
+                majorGridLines: {
+                visible: false
+                },
+            labels: {
+                    font: "13px Arial,Helvetica,sans-serif"
+            }
+        },
+        tooltip: {
+                visible: true,
+                template: "#= series.name #: #= value #%"
+        }
+        });
+        }
+
+        $(document).ready(createChart);
+        $(document).bind("kendo:skinChange", createChart);
+        $("#ddlProgressionType").val(@Model.ProgressionType);
+        $("#ddlProgressionType").change(function(){
+            window.location.href=refreshUrl+"&ProgressionType="+$("#ddlProgressionType").val();
+        });
+    </script>
+}

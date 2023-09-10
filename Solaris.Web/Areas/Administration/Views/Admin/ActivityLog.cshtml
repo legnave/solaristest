@@ -1,0 +1,95 @@
+﻿
+@using Solaris.Web.Helpers;
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var userDetails = UserSession.userDetails;
+    var userPermission = UserSession.userPermissionDetails;
+}
+
+<section>
+    <div class="main-banner">
+        <div class="container">
+            <h1>Activity list</h1>
+            <a href="@Url.Action("AdminCenter", "Admin", new { @area = "Administration"})" class="btn-primary shadownone right"><i class="fa fa-reply"></i> Return to Admin Center</a>
+        </div>
+    </div>
+    <div class="myraw inner-content">
+        <div class="container">
+            <div class="row">
+                <div class="profile-creator float lac-report">
+                    <div class="col-sm-12 col-xs-12 pull-left">
+                        <div class="table-responsive" style="overflow-x:initial">
+                            <table class="table" id="tblActivityList"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Styles
+{
+    <link href="~/Content/Plugins/dataTables/datatables.min.css" rel="stylesheet" />
+}
+@section scripts
+{
+    <script src="~/Scripts/Plugins/dataTables/datatables.min.js"></script>
+    <script type="text/javascript">
+        var ROOTPath ="";
+        $(document).ready(function () {
+            GetList();
+        });
+
+        function GetList() {
+            $(`#tblPreapprentice tbody`).empty();
+
+            var URL = ROOTPath + '/Administration/Admin/ActivityLog';
+            var PostData = { filterText: "" };
+            var dataObjectColumns = [
+                {
+                    name: "UserFullName", title: "User", "data": "UserFullName", width: '20%'
+                },
+                {
+                    name: "ModuleName", title: "Report", "data": "ModuleName", width: '15%'
+                },
+                {
+                    name: "ActivityDescription", title: "Action", "data": "ActivityDescription", width: '15%'
+                },
+                {
+                    name: "strLogDate", title: "Date", "data": "strLogDate", width: '15%'
+                },
+                {
+                    name: "ProfileName", title: "Client name", "data": "ProfileName", width: '20%'
+                }
+            ];
+
+            DataTableCommon("tblActivityList", URL, PostData, dataObjectColumns);
+            $('#tblActivityList_wrapper').removeClass('form-inline');
+        }
+
+        function DeleteLocalAuthority(ID) {
+            if (confirm("Are you sure you want to delete this record")) {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("Delete", "LocalAthorities", new {area= "Administration" })",
+                    data: { "ID": ID },
+                    //contentType: "application/json",
+                    cache: false,
+                    success: function (responce) {
+                        if (responce.status == true) {
+                            showAlert("success", "Record deleted successfully!");
+                            window.location.reload();
+                        }
+                        else if (responce.result == -401) {
+                            showAlert("error", "Record not deleted becuase child exist");
+                        }
+                    }
+                });
+            }
+        }
+
+        
+    </script>
+}
+

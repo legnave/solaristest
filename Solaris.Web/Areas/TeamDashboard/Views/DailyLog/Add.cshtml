@@ -1,0 +1,134 @@
+﻿@model Solaris.Modal.Models.DailyLogAddModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("Add", "DailyLog", FormMethod.Post))
+{
+
+    <section class="">
+        <div class="main-banner">
+            <div class="container">
+                <h1>DAILY LOG<br></h1>
+                <a href="@Url.Action("TeamDashboard", "Home", new { area="", @LocalAuthorityCareID = Model.LocalAuthorityCareID })" class="btn-primary right"><i class="fa fa-reply"></i> Return to team dashboard</a>
+            </div>
+        </div>
+        <div class="myraw inner-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-9 col-xs-12">
+                        <div class="funkyradio care-sts">
+                            <a href="#" class="btn-primary shadownone"><i class="fa fa-file-text"></i> Create Incident Report</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-xs-12 left text-center">
+                        <div class="my-pro">
+                            <img src="@Html.Raw(string.IsNullOrEmpty(Model.Photo)?Url.Content("~/Content/Images/user.svg"):Url.Content("~/Content/Images/LocalAuthorityPhoto/" + Model.Photo))" class="img-responsive" alt="" />
+                            <h5>@Model.Name</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <span class="seprator float"></span>
+                    @{ Html.RenderPartial("~/Areas/TeamDashboard/Views/DailyLog/_Add.cshtml", Model);}
+                </div>
+                @*<div class="row">
+                                <span class="seprator float"></span>
+                                <div class="col-sm-12 col-xs-12 left">
+                                    <div class="row">
+                                        <div class="form-group" style="text-align:right">
+                                            <div class="form-check">
+                                                <label>
+                                                    <input type="hidden" name="dailyLog.IsRelevent" />
+                                                    <input name="dailyLog.IsRelevent" checked="" type="checkbox" />
+
+                            <span class="label-text">Relevant info for weekly report?</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        @Html.TextBoxFor(c => c.dailyLog.LogDate, new { @class = "form-control required", @id = "txtLogDate" })
+                        @Html.ValidationMessageFor(c => c.dailyLog.LogDate)
+                    </div>
+
+                                        <div class="form-group">
+                                            <label>Information</label>
+                                            @Html.TextAreaFor(c => c.dailyLog.Description, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(c => c.dailyLog.Description)
+
+                                        </div>
+                                        <button type="submit" class="btn-primary">Save Log</button>
+                                        <button type="button" class="btn-primary" onclick="window.location.href='/Home/LocalAuthorityCareList?localAuthorityID=1'">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>*@
+            </div>
+        </div>
+    </section>
+                        }
+
+@section Styles
+{
+    @Styles.Render("~/Content/plugins/JqueryDatetimePicker/JqueryDatetimePickerStyles")
+    @Styles.Render("~/Content/plugins/iCheck/ichecks")
+    <link href="https://fonts.googleapis.com/css?family=Patrick+Hand" rel="stylesheet">
+    <style type="text/css">
+            .form-check label {
+                cursor: pointer;
+                color: #327e83;
+                font-family: 'Roboto', sans-serif;
+                font-size: 14px;
+                line-height: 151%;
+                font-weight: 600;
+            }
+
+            /*.form-check input[type="checkbox"] + .label-text::before {
+            content: "\f096";
+            font-family: "FontAwesome";
+            speak: none;
+            font-size: 24px;
+            font-style: normal;
+            font-weight: normal;
+            font-variant: normal;
+            text-transform: none;
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+            width: 1em;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .form-check input[type="checkbox"]:checked + .label-text::before {
+            content: "\f14a";
+            color: #327e83;
+            animation: effect 250ms ease-in;
+            font-size: 24px;
+        }
+
+        .form-check input[type="checkbox"] {
+            position: absolute;
+            right: 9000px;
+        }*/
+    </style>
+}
+@section scripts
+{
+    @Scripts.Render("~/plugins/JqueryDatetimePicker")
+    @Scripts.Render("~/plugins/iCheck")
+    <script type="text/javascript">
+        $(function () {
+            $("#txtLogDate").datetimepicker({ dateFormat: 'mm/dd/yy H:i', scrollMonth: false });
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+        });
+
+        function PublishForm() {
+            if ($("form").valid()) {
+                $("#hdnIsPublish").val("true");
+                $("form").submit();
+            }
+        }
+    </script>
+}
